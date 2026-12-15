@@ -1126,7 +1126,7 @@
     "href": "weeks/06-categorical-outcomes/index.html",
     "title": "Week 6: Categorical outcomes",
     "section": "",
-    "text": "Session 1, Chi-square and Fisher’s tests. By the end of this session you should be able to:\nSession 2, Logistic regression. By the end of this session you should be able to:",
+    "text": "Session 1: Chi-square and Fisher’s tests. By the end of this session you should be able to:\nSession 2: Logistic regression. By the end of this session you should be able to:",
     "crumbs": [
       "Week 6 · Categorical outcomes",
       "Overview"
@@ -1148,7 +1148,7 @@
     "href": "weeks/06-categorical-outcomes/index.html#session-1-chi-square-and-fishers-tests",
     "title": "Week 6: Categorical outcomes",
     "section": "Session 1: Chi-square and Fisher’s tests",
-    "text": "Session 1: Chi-square and Fisher’s tests\n\nBefore\nWork through the session 1 pre-session page. Everything runs in your browser.\n\n\nDuring\nOpen week-06-session-1-workbook.qmd from the Files pane in RStudio and work through the activities, with the Guide to R 10 open alongside. (Web version of the workbook.)",
+    "text": "Session 1: Chi-square and Fisher’s tests\n\nBefore\nWork through the session 1 pre-session page. Everything runs in your browser. Answer the questions on MyBeckett.\n\n\nDuring\nOpen week-06-session-1-workbook.qmd from the Files pane in RStudio and work through the activities, with the Guide to R 10 open alongside. (Web version of the workbook.)",
     "crumbs": [
       "Week 6 · Categorical outcomes",
       "Overview"
@@ -1159,7 +1159,7 @@
     "href": "weeks/06-categorical-outcomes/index.html#session-2-logistic-regression",
     "title": "Week 6: Categorical outcomes",
     "section": "Session 2: Logistic regression",
-    "text": "Session 2: Logistic regression\n\nBefore\nWork through the session 2 pre-session page.\n\n\nDuring\nOpen week-06-session-2-workbook.qmd, with the Guide to R 11 open alongside. (Web version of the workbook.)\n\n\nAfter the week\nRender both workbooks and check that the web pages they produce contain all your answers. Week 7 is online: it brings everything together by asking how to choose the right test for a question, so it’s worth looking back over the “Choosing a test” tables at the end of each guide so far.",
+    "text": "Session 2: Logistic regression\n\nBefore\nWork through the session 2 pre-session page. Answer the questions on MyBeckett.\n\n\nDuring\nOpen week-06-session-2-workbook.qmd, with the Guide to R 11 open alongside. (Web version of the workbook.)\n\n\nAfter the week\nRender both workbooks and check that the web pages they produce contain all your answers. Week 7 is online: it brings everything together by asking how to choose the right test for a question, so it’s worth looking back over the “Choosing a test” tables at the end of each guide so far.",
     "crumbs": [
       "Week 6 · Categorical outcomes",
       "Overview"
@@ -2039,7 +2039,7 @@
     "href": "weeks/04-comparing-groups/index.html",
     "title": "Week 4: Comparing groups",
     "section": "",
-    "text": "Session 1, t-tests and their non-parametric alternatives. By the end of this session you should be able to:\nSession 2, ANOVA and its non-parametric alternatives. By the end of this session you should be able to:",
+    "text": "Session 1: t-tests and their non-parametric alternatives. By the end of this session you should be able to:\nSession 2: ANOVA and its non-parametric alternatives. By the end of this session you should be able to:",
     "crumbs": [
       "Week 4 · Comparing groups",
       "Overview"
@@ -2061,7 +2061,7 @@
     "href": "weeks/04-comparing-groups/index.html#session-1-t-tests-and-their-non-parametric-alternatives",
     "title": "Week 4: Comparing groups",
     "section": "Session 1: t-tests and their non-parametric alternatives",
-    "text": "Session 1: t-tests and their non-parametric alternatives\n\nBefore\nWork through the session 1 pre-session page. Everything runs in your browser.\n\n\nDuring\nOpen week-04-session-1-workbook.qmd from the Files pane in RStudio and work through the activities, with the Guide to R 06 open alongside. You’ll return to the COVID-19 and diabetes trial data from week 2, and test the differences you described then. (Web version of the workbook.)",
+    "text": "Session 1: t-tests and their non-parametric alternatives\n\nBefore\nWork through the session 1 pre-session page. Everything runs in your browser. Answer the questions on MyBeckett.\n\n\nDuring\nOpen week-04-session-1-workbook.qmd from the Files pane in RStudio and work through the activities, with the Guide to R 06 open alongside. You’ll return to the COVID-19 and diabetes trial data from week 2, and test the differences you described then. (Web version of the workbook.)",
     "crumbs": [
       "Week 4 · Comparing groups",
       "Overview"
@@ -2072,7 +2072,7 @@
     "href": "weeks/04-comparing-groups/index.html#session-2-anova-and-its-non-parametric-alternatives",
     "title": "Week 4: Comparing groups",
     "section": "Session 2: ANOVA and its non-parametric alternatives",
-    "text": "Session 2: ANOVA and its non-parametric alternatives\n\nBefore\nWork through the session 2 pre-session page.\n\n\nDuring\nOpen week-04-session-2-workbook.qmd, with the Guide to R 07 open alongside. (Web version of the workbook.)\n\n\nAfter the week\nRender both workbooks and check that the web pages they produce contain all your answers. If you have time, try the optional ANCOVA activity at the end of the session 2 workbook, and read the “going further” section of Guide to R 07: both prepare you for linear regression in week 5.",
+    "text": "Session 2: ANOVA and its non-parametric alternatives\n\nBefore\nWork through the session 2 pre-session page. Answer the questions on MyBeckett.\n\n\nDuring\nOpen week-04-session-2-workbook.qmd, with the Guide to R 07 open alongside. (Web version of the workbook.)\n\n\nAfter the week\nRender both workbooks and check that the web pages they produce contain all your answers. If you have time, try the optional ANCOVA activity at the end of the session 2 workbook, and read the “going further” section of Guide to R 07: both prepare you for linear regression in week 5.",
     "crumbs": [
       "Week 4 · Comparing groups",
       "Overview"
@@ -2952,7 +2952,7 @@
     "href": "weeks/02-data-into-shape/index.html#session-1-tidy-data-and-wrangling",
     "title": "Week 2: Getting data into shape",
     "section": "Session 1: Tidy data and wrangling",
-    "text": "Session 1: Tidy data and wrangling\n\nBefore\nWork through the session 1 pre-session page. Everything runs in your browser.\n\n\nDuring\nOpen week-02-session-1-workbook.qmd from the Files pane in RStudio and work through the activities, with the Guide to R 03 open alongside. You’ll need to install one new package, janitor; the workbook tells you how. (Web version of the workbook.)",
+    "text": "Session 1: Tidy data and wrangling\n\nBefore\nWork through the session 1 pre-session page. Everything runs in your browser. Answer the questions in MyBeckett.\n\n\nDuring\nOpen week-02-session-1-workbook.qmd from the Files pane in RStudio and work through the activities, with the Guide to R 03 open alongside. You’ll need to install one new package, janitor; the workbook tells you how. (Web version of the workbook.)",
     "crumbs": [
       "Week 2 · Getting data into shape",
       "Overview"
@@ -2963,7 +2963,7 @@
     "href": "weeks/02-data-into-shape/index.html#session-2-descriptive-statistics-and-graphs",
     "title": "Week 2: Getting data into shape",
     "section": "Session 2: Descriptive statistics and graphs",
-    "text": "Session 2: Descriptive statistics and graphs\n\nBefore\nWork through the session 2 pre-session page.\n\n\nDuring\nOpen week-02-session-2-workbook.qmd, with the Guide to R 04 open alongside. This session needs one more new package, flextable. (Web version of the workbook.)\n\n\nAfter the week\nRender both workbooks and check that the web pages they produce contain all your answers. If you finished session 1 early, Activity 10 is a whole cleaning job to do on your own, with no code given: good practice before the assessment.",
+    "text": "Session 2: Descriptive statistics and graphs\n\nBefore\nWork through the session 2 pre-session page then answer the questions in MyBeckett.\n\n\nDuring\nOpen week-02-session-2-workbook.qmd, with the Guide to R 04 open alongside. This session needs one more new package, flextable. (Web version of the workbook.)\n\n\nAfter the week\nRender both workbooks and check that the web pages they produce contain all your answers. If you finished session 1 early, Activity 10 is a whole cleaning job to do on your own, with no code given: good practice before the assessment.",
     "crumbs": [
       "Week 2 · Getting data into shape",
       "Overview"
@@ -3611,7 +3611,7 @@
     "href": "index.html#how-each-session-works",
     "title": "R for Biomedical Science",
     "section": "How each session works",
-    "text": "How each session works\n\nBefore the session\nWork through the pre-session page for that session. The code boxes on the page run R inside your web browser, so you can try everything out on a laptop, tablet or phone without installing anything. If you get stuck, every exercise has hints and a worked solution.\n\n\nIn the session\nAt the start of each week, download the week’s student pack from the week page and unzip it (the week 1 page shows how, step by step), then copy the workbooks into your module project folder and the data files into its data folder (each week page explains how). The pack contains a workbook for each session and any data you need. Open the workbook in RStudio and write your answers and your code directly into it. The guide for the session is your reference while you work; it explains each idea in more detail than the workbook does.\n\n\nAfter the session\nPress Render on your workbook. RStudio will turn it into a single web page containing your notes, your code and its output. By the end of the module you will have a complete, searchable record of everything you did, and the habit of keeping your analysis and your write-up together, which you will need for your research project.",
+    "text": "How each session works\n\nBefore the session\nWork through the pre-session page for that session. The code boxes on the page run R inside your web browser, so you can try everything out on a laptop, tablet or phone without installing anything. If you get stuck, every exercise has hints and a worked solution. After completing the pre-session materials, answer the questions in MyBeckett. These will contribute towards your Data Analysios assessment mark.\n\n\nIn the session\nAt the start of each week, download the week’s student pack from the week page and unzip it (the week 1 page shows how, step by step), then copy the workbooks into your module project folder and the data files into its data folder (each week page explains how). The pack contains a workbook for each session and any data you need. Open the workbook in RStudio and write your answers and your code directly into it. The guide for the session is your reference while you work; it explains each idea in more detail than the workbook does.\n\n\nAfter the session\nPress Render on your workbook. RStudio will turn it into a single web page containing your notes, your code and its output. By the end of the module you will have a complete, searchable record of everything you did, and the habit of keeping your analysis and your write-up together, which you will need for your research project.",
     "crumbs": [
       "Home"
     ]
@@ -3621,7 +3621,7 @@
     "href": "index.html#schedule",
     "title": "R for Biomedical Science",
     "section": "Schedule",
-    "text": "Schedule\n\nDraft schedule for 2026/27. Weeks link to their materials as they are released.\n\n\n\n\n\n\n\n\nWeek\nTheme\nSession 1\nSession 2\n\n\n\n\n1\nGetting started\nR and RStudio basics\nProjects, importing data and a first plot\n\n\n2\nGetting data into shape\nTidy data and wrangling\nDescriptive statistics and graphs\n\n\n3\nWhen things go wrong (online)\nDebugging and getting help\nDrop-in clinic (optional)\n\n\n4\nComparing groups\nt-tests\nANOVA\n\n\n5\nRelationships\nCorrelation and linear regression\nCurve fitting: growth curves, enzyme kinetics and dose–response\n\n\n6\nCategorical outcomes\nChi-square tests\nLogistic regression\n\n\n7\nChoosing and justifying (online)\nChoosing the right test\nWriting an analysis plan (optional)\n\n\n8\nTime to event, and the whole process\nSurvival analysis\nData analysis walkthrough\n\n\n9\nOn your own\nIndependent analysis\nIndependent analysis",
+    "text": "Schedule\n\nDraft schedule for 2026/27. Weeks link to their materials as they are released.\n\n\n\n\n\n\n\n\nWeek\nTheme\nSession 1\nSession 2\n\n\n\n\n1\nGetting started\nR and RStudio basics\nProjects, importing data and a first plot\n\n\n2\nGetting data into shape\nTidy data and wrangling\nDescriptive statistics and graphs\n\n\n3\nWhen things go wrong (online)\nDebugging and getting help\n\n\n\n4\nComparing groups\nt-tests\nANOVA\n\n\n5\nRelationships\nCorrelation and linear regression\nCurve fitting: growth curves, enzyme kinetics and dose–response\n\n\n6\nCategorical outcomes\nChi-square tests\nLogistic regression\n\n\n7\nChoosing and justifying (online)\nChoosing the right test\n\n\n\n8\nTime to event, and the whole process\nSurvival analysis\nData analysis walkthrough\n\n\n9\nOn your own\nIndependent analysis\nIndependent analysis",
     "crumbs": [
       "Home"
     ]
@@ -3740,7 +3740,7 @@
     "href": "weeks/01-getting-started/index.html",
     "title": "Week 1: Getting started",
     "section": "",
-    "text": "Session 1, R and RStudio basics. By the end of this session you should be able to:\nSession 2, Projects, importing data and a first plot. By the end of this session you should be able to:",
+    "text": "Session 1: R and RStudio basics. By the end of this session you should be able to:\nSession 2: Projects, importing data and a first plot. By the end of this session you should be able to:",
     "crumbs": [
       "Week 1 · Getting started",
       "Overview"
@@ -3762,7 +3762,7 @@
     "href": "weeks/01-getting-started/index.html#session-1-r-and-rstudio-basics",
     "title": "Week 1: Getting started",
     "section": "Session 1: R and RStudio basics",
-    "text": "Session 1: R and RStudio basics\n\nBefore\nWork through the session 1 pre-session page. Everything runs in your browser.\n\n\nDuring\nOpen week-01-session-1-workbook.qmd from the extracted folder in RStudio (File › Open File…) and work through the activities, with the Guide to R 01 open alongside. There is also a web version of the workbook if you want to read ahead.",
+    "text": "Session 1: R and RStudio basics\n\nBefore\nWork through the session 1 pre-session page. Everything runs in your browser. Answer the questions in MyBeckett.\n\n\nDuring\nOpen week-01-session-1-workbook.qmd from the extracted folder in RStudio (File › Open File…) and work through the activities, with the Guide to R 01 open alongside. There is also a web version of the workbook if you want to read ahead.",
     "crumbs": [
       "Week 1 · Getting started",
       "Overview"
@@ -3773,7 +3773,7 @@
     "href": "weeks/01-getting-started/index.html#session-2-projects-importing-data-and-a-first-plot",
     "title": "Week 1: Getting started",
     "section": "Session 2: Projects, importing data and a first plot",
-    "text": "Session 2: Projects, importing data and a first plot\n\nBefore\nWork through the session 2 pre-session page.\n\n\nDuring\nOpen week-01-session-2-workbook.qmd and start with Activity 1, which sets up the project folder you’ll use for the rest of the module. Keep the Guide to R 02 open alongside. (Web version of the workbook.)\n\n\nAfter the week\nMake sure both workbooks are saved in your R_module project folder, then click Render on each one and check that the web pages it produces contain all your answers.",
+    "text": "Session 2: Projects, importing data and a first plot\n\nBefore\nWork through the session 2 pre-session page then answer the questions on MyBeckett.\n\n\nDuring\nOpen week-01-session-2-workbook.qmd and start with Activity 1, which sets up the project folder you’ll use for the rest of the module. Keep the Guide to R 02 open alongside. (Web version of the workbook.)\n\n\nAfter the week\nMake sure both workbooks are saved in your R_module project folder, then click Render on each one and check that the web pages it produces contain all your answers.",
     "crumbs": [
       "Week 1 · Getting started",
       "Overview"
@@ -4433,7 +4433,7 @@
     "href": "weeks/03-when-things-go-wrong/index.html",
     "title": "Week 3: When things go wrong",
     "section": "",
-    "text": "This week is online. There is one workshop on Collaborate, followed later in the week by an optional drop-in clinic. Everything else works as usual: a page to work through before the workshop, a guide, and a workbook you complete in RStudio during the workshop.\nWorkshop: Debugging and getting help. By the end of this week you should be able to:",
+    "text": "This week is online. There is one workshop on Teams. Everything else works as usual: a page to work through before the workshop, a guide, and a workbook you complete in RStudio during the workshop.\nWorkshop: Debugging and getting help. By the end of this week you should be able to:",
     "crumbs": [
       "Week 3 · When things go wrong (online)",
       "Overview"
@@ -4455,18 +4455,7 @@
     "href": "weeks/03-when-things-go-wrong/index.html#the-workshop",
     "title": "Week 3: When things go wrong",
     "section": "The workshop",
-    "text": "The workshop\n\nBefore\nWork through the pre-workshop page. You’ll fix five broken pieces of code in your browser.\n\n\nDuring\nJoin the workshop on Collaborate with RStudio open. Open week-03-workbook.qmd from the Files pane and work through it as the workshop goes, with the Guide to R 05 open alongside. When you ask for help in the chat, paste the error message as text. (Web version of the workbook.)\n\n\nAfter\nFinish any activities you didn’t reach, then restart R, run everything, and render the workbook. Start your error diary (Activity 10) and keep adding to it for the rest of the module.",
-    "crumbs": [
-      "Week 3 · When things go wrong (online)",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "weeks/03-when-things-go-wrong/index.html#drop-in-clinic-optional",
-    "href": "weeks/03-when-things-go-wrong/index.html#drop-in-clinic-optional",
-    "title": "Week 3: When things go wrong",
-    "section": "Drop-in clinic (optional)",
-    "text": "Drop-in clinic (optional)\n\nAny problem from weeks 1 to 3\nBring a workbook that won’t render, an error you can’t get past, or a topic you’d like explained again. The clinic page says how to prepare, so that you get help quickly, and has six more bugs to practise on.",
+    "text": "The workshop\n\nBefore\nWork through the pre-workshop page. You’ll fix five broken pieces of code in your browser. Answer the questions on MyBeckett.\n\n\nDuring\nJoin the workshop on Collaborate with RStudio open. Open week-03-workbook.qmd from the Files pane and work through it as the workshop goes, with the Guide to R 05 open alongside. When you ask for help in the chat, paste the error message as text. (Web version of the workbook.)\n\n\nAfter\nFinish any activities you didn’t reach, then restart R, run everything, and render the workbook. Start your error diary (Activity 10) and keep adding to it for the rest of the module.",
     "crumbs": [
       "Week 3 · When things go wrong (online)",
       "Overview"
@@ -5368,7 +5357,7 @@
     "href": "weeks/05-relationships/guide-1.html#step-3-check-the-model",
     "title": "Guide to R 08: Correlation and linear regression",
     "section": "Step 3: Check the model",
-    "text": "Step 3: Check the model\naugment(), from broom, adds each patient’s fitted value and residual to the data, along with two numbers used for checking: the standardised residual and Cook’s distance.\n\nhr_check &lt;- augment(hr_model)\nhr_check\n\n# A tibble: 100 × 8\n   Systolic_BP Heart_Rate .fitted  .resid   .hat .sigma  .cooksd .std.resid\n         &lt;dbl&gt;      &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;    &lt;dbl&gt;      &lt;dbl&gt;\n 1         137         69    144.  -6.76  0.0158   9.78 0.00391     -0.698 \n 2         149         73    146.   3.43  0.0110   9.80 0.000698     0.354 \n 3         153         91    154.  -0.697 0.0374   9.81 0.000103    -0.0728\n 4         145         76    147.  -1.92  0.0100   9.81 0.000198    -0.198 \n 5         138         76    147.  -8.92  0.0100   9.77 0.00426     -0.919 \n 6         156         92    154.   1.85  0.0412   9.81 0.000807     0.194 \n 7         142         80    149.  -6.73  0.0120   9.78 0.00292     -0.694 \n 8         124         62    141. -16.6   0.0334   9.66 0.0518      -1.73  \n 9         140         68    143.  -3.31  0.0176   9.80 0.00105     -0.342 \n10         155         71    145.  10.3   0.0129   9.75 0.00745      1.07  \n# ℹ 90 more rows\n\n\n\n\n\n\n\n\n\nColumn\nWhat it is\n\n\n\n\n.fitted\nThe value of SBP the line predicts for that patient.\n\n\n.resid\nThe residual: observed SBP minus .fitted.\n\n\n.std.resid\nThe residual divided by an estimate of its standard deviation. About 95% of standardised residuals should lie between −2 and 2; values beyond ±3 are unusual and worth a look.\n\n\n.cooksd\nCook’s distance: how much the whole line would change if that patient were left out.\n\n\n.hat, .sigma\nTwo more measures of each point’s influence, not needed here.\n\n\n\nLinearity and equal spread. Plot the residuals against the fitted values:\n\nggplot(hr_check, aes(x = .fitted, y = .resid)) +\n  geom_point(colour = \"#753bbd\", alpha = 0.7) +\n  geom_hline(yintercept = 0, linetype = \"dashed\") +\n  labs(title = \"Residuals against fitted values\",\n       x = \"Fitted SBP (mmHg)\", y = \"Residual (mmHg)\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\nIf the model is right, the points form a shapeless band around the dashed line. A curve would mean the relationship isn’t linear; a funnel (spread widening from one side to the other) would mean the spread isn’t constant. Here there’s no curve, and although the spread is a little wider at the lower fitted values, there’s no clear funnel. One point sits far above the others, at a residual of +33.\nNormality. A Q–Q plot of the standardised residuals, and a Shapiro–Wilk test of the residuals:\n\nggplot(hr_check, aes(sample = .std.resid)) +\n  stat_qq(colour = \"#753bbd\") +\n  stat_qq_line() +\n  labs(title = \"Normal Q-Q plot of the standardised residuals\",\n       x = \"Theoretical quantiles\", y = \"Standardised residual\") +\n  theme_minimal()\n\n\n\n\n\n\n\nshapiro.test(hr_check$.resid)\n\n\n    Shapiro-Wilk normality test\n\ndata:  hr_check$.resid\nW = 0.97575, p-value = 0.06181\n\n\nThe points follow the line closely except at the top right, where the largest residuals sit above it: a slight right skew. The Shapiro–Wilk test is not significant (p = 0.062), so the residuals are close enough to normal, especially with 100 patients: with large samples, regression is quite robust to mild non-normality.\nOutliers and influential points. List the patients with a standardised residual beyond ±3, or a Cook’s distance above 4/n, a common screening threshold:\n\nhr_check |&gt;\n  filter(abs(.std.resid) &gt; 3)\n\n# A tibble: 1 × 8\n  Systolic_BP Heart_Rate .fitted .resid   .hat .sigma .cooksd .std.resid\n        &lt;dbl&gt;      &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;      &lt;dbl&gt;\n1         175         65    142.   33.0 0.0244   9.20   0.147       3.43\n\nhr_check |&gt;\n  filter(.cooksd &gt; 4 / nrow(hr_check)) |&gt;\n  select(Heart_Rate, Systolic_BP, .fitted, .std.resid, .cooksd)\n\n# A tibble: 6 × 5\n  Heart_Rate Systolic_BP .fitted .std.resid .cooksd\n       &lt;dbl&gt;       &lt;dbl&gt;   &lt;dbl&gt;      &lt;dbl&gt;   &lt;dbl&gt;\n1         62         124    141.      -1.73  0.0518\n2         62         125    141.      -1.63  0.0457\n3         97         143    156.      -1.42  0.0685\n4         83         173    150.       2.37  0.0457\n5         65         175    142.       3.43  0.147 \n6         68         165    143.       2.24  0.0450\n\n\nOne patient has a standardised residual above 3 (3.43): an SBP of 175 mmHg, the highest in the dataset, at a heart rate of 65 bpm, when the line predicts 142 mmHg. Six patients, including this one, have a Cook’s distance above 4/100 = 0.04; the largest is 0.15, for the same patient. All are far below 1, the usual threshold for serious concern. The 4/n rule is a screening rule: it picks out patients worth a look, not patients to remove.\nAn SBP of 175 mmHg is entirely plausible, so this patient stays in. To see whether they affect the conclusion, refit without them, a sensitivity analysis as in Pearson’s Step 6: the slope becomes 0.50 instead of 0.45, and it is still clearly significant. The conclusion doesn’t depend on one patient.\n\n\n\n\n\n\nNoteIndependence of the residuals, and the Durbin–Watson test\n\n\n\nIndependence (assumption 3) is mostly a question of design: one measurement per person, and people who aren’t related to each other (not, for example, several measurements on the same patient, or patients from the same family). Think about how the data were collected.\nOne specific kind of dependence can be tested. When the rows are in a meaningful order, such as the order in which the measurements were made, neighbouring residuals can be correlated: for example, if a blood pressure monitor drifted during a study, consecutive patients’ residuals would tend to be similar. The Durbin–Watson test, durbinWatsonTest() from car, checks for this:\n\ndurbinWatsonTest(hr_model)\n\n lag Autocorrelation D-W Statistic p-value\n   1      -0.1254232      2.233096    0.24\n Alternative hypothesis: rho != 0\n\n\nThe D-W statistic is between 0 and 4; a value near 2 (here 2.23) means no correlation between neighbouring residuals, and the p-value is well above 0.05. car calculates the p-value by simulation, so it changes slightly each time you run the test; that’s normal.\nThe test only makes sense if the order of the rows means something. If the rows have been sorted, or are in no particular order (as in the workbook’s diabetes data), the test is meaningless, so don’t run it; say instead why the observations are independent.",
+    "text": "Step 3: Check the model\naugment(), from broom, adds each patient’s fitted value and residual to the data, along with two numbers used for checking: the standardised residual and Cook’s distance.\n\nhr_check &lt;- augment(hr_model)\nhr_check\n\n# A tibble: 100 × 8\n   Systolic_BP Heart_Rate .fitted  .resid   .hat .sigma  .cooksd .std.resid\n         &lt;dbl&gt;      &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;    &lt;dbl&gt;      &lt;dbl&gt;\n 1         137         69    144.  -6.76  0.0158   9.78 0.00391     -0.698 \n 2         149         73    146.   3.43  0.0110   9.80 0.000698     0.354 \n 3         153         91    154.  -0.697 0.0374   9.81 0.000103    -0.0728\n 4         145         76    147.  -1.92  0.0100   9.81 0.000198    -0.198 \n 5         138         76    147.  -8.92  0.0100   9.77 0.00426     -0.919 \n 6         156         92    154.   1.85  0.0412   9.81 0.000807     0.194 \n 7         142         80    149.  -6.73  0.0120   9.78 0.00292     -0.694 \n 8         124         62    141. -16.6   0.0334   9.66 0.0518      -1.73  \n 9         140         68    143.  -3.31  0.0176   9.80 0.00105     -0.342 \n10         155         71    145.  10.3   0.0129   9.75 0.00745      1.07  \n# ℹ 90 more rows\n\n\n\n\n\n\n\n\n\nColumn\nWhat it is\n\n\n\n\n.fitted\nThe value of SBP the line predicts for that patient.\n\n\n.resid\nThe residual: observed SBP minus .fitted.\n\n\n.std.resid\nThe residual divided by an estimate of its standard deviation. About 95% of standardised residuals should lie between −2 and 2; values beyond ±3 are unusual and worth a look.\n\n\n.cooksd\nCook’s distance: how much the whole line would change if that patient were left out.\n\n\n.hat, .sigma\nTwo more measures of each point’s influence, not needed here.\n\n\n\nLinearity and equal spread. Plot the residuals against the fitted values:\n\nggplot(hr_check, aes(x = .fitted, y = .resid)) +\n  geom_point(colour = \"#753bbd\", alpha = 0.7) +\n  geom_hline(yintercept = 0, linetype = \"dashed\") +\n  labs(title = \"Residuals against fitted values\",\n       x = \"Fitted SBP (mmHg)\", y = \"Residual (mmHg)\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\nIf the model is right, the points form a shapeless band around the dashed line. A curve would mean the relationship isn’t linear; a funnel (spread widening from one side to the other) would mean the spread isn’t constant. Here there’s no curve, and although the spread is a little wider at the lower fitted values, there’s no clear funnel. One point sits far above the others, at a residual of +33.\nNormality. A Q–Q plot of the standardised residuals, and a Shapiro–Wilk test of the residuals:\n\nggplot(hr_check, aes(sample = .std.resid)) +\n  stat_qq(colour = \"#753bbd\") +\n  stat_qq_line() +\n  labs(title = \"Normal Q-Q plot of the standardised residuals\",\n       x = \"Theoretical quantiles\", y = \"Standardised residual\") +\n  theme_minimal()\n\n\n\n\n\n\n\nshapiro.test(hr_check$.resid)\n\n\n    Shapiro-Wilk normality test\n\ndata:  hr_check$.resid\nW = 0.97575, p-value = 0.06181\n\n\nThe points follow the line closely except at the top right, where the largest residuals sit above it: a slight right skew. The Shapiro–Wilk test is not significant (p = 0.062), so the residuals are close enough to normal, especially with 100 patients: with large samples, regression is quite robust to mild non-normality.\nOutliers and influential points. List the patients with a standardised residual beyond ±3, or a Cook’s distance above 4/n, a common screening threshold:\n\nhr_check |&gt;\n  filter(abs(.std.resid) &gt; 3)\n\n# A tibble: 1 × 8\n  Systolic_BP Heart_Rate .fitted .resid   .hat .sigma .cooksd .std.resid\n        &lt;dbl&gt;      &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;      &lt;dbl&gt;\n1         175         65    142.   33.0 0.0244   9.20   0.147       3.43\n\nhr_check |&gt;\n  filter(.cooksd &gt; 4 / nrow(hr_check)) |&gt;\n  select(Heart_Rate, Systolic_BP, .fitted, .std.resid, .cooksd)\n\n# A tibble: 6 × 5\n  Heart_Rate Systolic_BP .fitted .std.resid .cooksd\n       &lt;dbl&gt;       &lt;dbl&gt;   &lt;dbl&gt;      &lt;dbl&gt;   &lt;dbl&gt;\n1         62         124    141.      -1.73  0.0518\n2         62         125    141.      -1.63  0.0457\n3         97         143    156.      -1.42  0.0685\n4         83         173    150.       2.37  0.0457\n5         65         175    142.       3.43  0.147 \n6         68         165    143.       2.24  0.0450\n\n\nOne patient has a standardised residual above 3 (3.43): an SBP of 175 mmHg, the highest in the dataset, at a heart rate of 65 bpm, when the line predicts 142 mmHg. Six patients, including this one, have a Cook’s distance above 4/100 = 0.04; the largest is 0.15, for the same patient. All are far below 1, the usual threshold for serious concern. The 4/n rule is a screening rule: it picks out patients worth a look, not patients to remove.\nAn SBP of 175 mmHg is entirely plausible, so this patient stays in. To see whether they affect the conclusion, refit without them, a sensitivity analysis as in Pearson’s Step 6: the slope becomes 0.50 instead of 0.45, and it is still clearly significant. The conclusion doesn’t depend on one patient.\n\n\n\n\n\n\nNoteIndependence of the residuals, and the Durbin–Watson test\n\n\n\nIndependence (assumption 3) is mostly a question of design: one measurement per person, and people who aren’t related to each other (not, for example, several measurements on the same patient, or patients from the same family). Think about how the data were collected.\nOne specific kind of dependence can be tested. When the rows are in a meaningful order, such as the order in which the measurements were made, neighbouring residuals can be correlated: for example, if a blood pressure monitor drifted during a study, consecutive patients’ residuals would tend to be similar. The Durbin–Watson test, durbinWatsonTest() from car, checks for this:\n\ndurbinWatsonTest(hr_model)\n\n lag Autocorrelation D-W Statistic p-value\n   1      -0.1254232      2.233096   0.252\n Alternative hypothesis: rho != 0\n\n\nThe D-W statistic is between 0 and 4; a value near 2 (here 2.23) means no correlation between neighbouring residuals, and the p-value is well above 0.05. car calculates the p-value by simulation, so it changes slightly each time you run the test; that’s normal.\nThe test only makes sense if the order of the rows means something. If the rows have been sorted, or are in no particular order (as in the workbook’s diabetes data), the test is meaningless, so don’t run it; say instead why the observations are independent.",
     "crumbs": [
       "Week 5 · Relationships",
       "Session 1 · Guide"
@@ -5456,7 +5445,7 @@
     "href": "weeks/05-relationships/index.html",
     "title": "Week 5: Relationships",
     "section": "",
-    "text": "Session 1, Correlation and linear regression. By the end of this session you should be able to:\nSession 2, Curve fitting. By the end of this session you should be able to:",
+    "text": "Session 1: Correlation and linear regression. By the end of this session you should be able to:\nSession 2: Curve fitting. By the end of this session you should be able to:",
     "crumbs": [
       "Week 5 · Relationships",
       "Overview"
@@ -5478,7 +5467,7 @@
     "href": "weeks/05-relationships/index.html#session-1-correlation-and-linear-regression",
     "title": "Week 5: Relationships",
     "section": "Session 1: Correlation and linear regression",
-    "text": "Session 1: Correlation and linear regression\n\nBefore\nWork through the session 1 pre-session page. Everything runs in your browser.\n\n\nDuring\nOpen week-05-session-1-workbook.qmd from the Files pane in RStudio and work through the activities, with the Guide to R 08 open alongside. (Web version of the workbook.)",
+    "text": "Session 1: Correlation and linear regression\n\nBefore\nWork through the session 1 pre-session page. Everything runs in your browser. Answer the questions on MyBeckett.\n\n\nDuring\nOpen week-05-session-1-workbook.qmd from the Files pane in RStudio and work through the activities, with the Guide to R 08 open alongside. (Web version of the workbook.)",
     "crumbs": [
       "Week 5 · Relationships",
       "Overview"
@@ -5489,7 +5478,7 @@
     "href": "weeks/05-relationships/index.html#session-2-curve-fitting",
     "title": "Week 5: Relationships",
     "section": "Session 2: Curve fitting",
-    "text": "Session 2: Curve fitting\n\nBefore\nWork through the session 2 pre-session page.\n\n\nDuring\nOpen week-05-session-2-workbook.qmd, with the Guide to R 09 open alongside. (Web version of the workbook.)\n\n\nAfter the week\nRender both workbooks and check that the web pages they produce contain all your answers. If you’ll be running immunoassays in your project, try the optional ELISA standard-curve activity at the end of the session 2 workbook.",
+    "text": "Session 2: Curve fitting\n\nBefore\nWork through the session 2 pre-session page. Answer the questions on MyBeckett.\n\n\nDuring\nOpen week-05-session-2-workbook.qmd, with the Guide to R 09 open alongside. (Web version of the workbook.)\n\n\nAfter the week\nRender both workbooks and check that the web pages they produce contain all your answers. If you’ll be running immunoassays in your project, try the optional ELISA standard-curve activity at the end of the session 2 workbook.",
     "crumbs": [
       "Week 5 · Relationships",
       "Overview"
@@ -6226,7 +6215,7 @@
     "href": "weeks/07-choosing-and-justifying/index.html",
     "title": "Week 7: Choosing and justifying",
     "section": "",
-    "text": "This week is online. There is one workshop on Collaborate, followed later in the week by an optional session on writing an analysis plan. Weeks 4 to 6 each introduced a family of tests. This week brings them together: given a question and a dataset, how do you decide which test or model to use, how do you check that it suits the data, and how do you justify the choice in writing? It also prepares you directly for the data analysis assessment, which asks you to justify every decision you make.\nWorkshop: Choosing the right test. By the end of this week you should be able to:\nOptional session: Writing an analysis plan. By the end of this session you should be able to:",
+    "text": "This week is online. There is one workshop on Teams. Weeks 4 to 6 each introduced a family of tests. This week brings them together: given a question and a dataset, how do you decide which test or model to use, how do you check that it suits the data, and how do you justify the choice in writing? It also prepares you directly for the data analysis assessment, which asks you to justify every decision you make.\nWorkshop: Choosing the right test. By the end of this week you should be able to:\nOptional session: Writing an analysis plan. By the end of this session you should be able to:",
     "crumbs": [
       "Week 7 · Choosing and justifying (online)",
       "Overview"
@@ -6248,18 +6237,7 @@
     "href": "weeks/07-choosing-and-justifying/index.html#the-workshop-choosing-the-right-test",
     "title": "Week 7: Choosing and justifying",
     "section": "The workshop: Choosing the right test",
-    "text": "The workshop: Choosing the right test\n\nBefore\nWork through the pre-workshop page. You’ll choose tests for some short questions, calculate an effect size and see what happens when paired data are analysed as if they weren’t. Everything runs in your browser.\n\n\nDuring\nJoin the workshop on Collaborate with RStudio open. Open week-07-session-1-workbook.qmd from the Files pane and work through it as the workshop goes, with the Guide to R 12 open alongside. (Web version of the workbook.)\n\n\nAfter\nFinish any activities you didn’t reach, then restart R, run everything, and render the workbook. If you haven’t yet chosen your dataset for the data analysis assessment, look at the three in the assessment brief and choose one.",
-    "crumbs": [
-      "Week 7 · Choosing and justifying (online)",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "weeks/07-choosing-and-justifying/index.html#optional-session-writing-an-analysis-plan",
-    "href": "weeks/07-choosing-and-justifying/index.html#optional-session-writing-an-analysis-plan",
-    "title": "Week 7: Choosing and justifying",
-    "section": "Optional session: Writing an analysis plan",
-    "text": "Optional session: Writing an analysis plan\n\nBefore\nRead the Guide to R 13, which explains what goes in an analysis plan and works through an example. Download your chosen assessment dataset from MyBeckett and save it in your project’s data folder.\n\n\nDuring\nOpen week-07-session-2-workbook.qmd. It is a template for your own analysis plan: fill in as much as you can before the session, and bring the sections you’re unsure about. (Web version of the template.)\n\n\nAfter the week\nKeep your plan in your project and follow it when you analyse the data, recording any change and the reason for it in the plan’s last section. Week 8 covers survival analysis, and then walks through a complete data analysis from start to finish.",
+    "text": "The workshop: Choosing the right test\n\nBefore\nWork through the pre-workshop page. You’ll choose tests for some short questions, calculate an effect size and see what happens when paired data are analysed as if they weren’t. Everything runs in your browser. Answer the questions on MyBeckett.\n\n\nDuring\nJoin the workshop on Collaborate with RStudio open. Open week-07-session-1-workbook.qmd from the Files pane and work through it as the workshop goes, with the Guide to R 12 open alongside. (Web version of the workbook.)\n\n\nAfter\nFinish any activities you didn’t reach, then restart R, run everything, and render the workbook. If you haven’t yet chosen your dataset for the data analysis assessment, look at the three in the assessment brief and choose one.",
     "crumbs": [
       "Week 7 · Choosing and justifying (online)",
       "Overview"
@@ -6523,7 +6501,7 @@
     "href": "weeks/08-time-to-event/index.html",
     "title": "Week 8: Time to event, and the whole process",
     "section": "",
-    "text": "Session 1, Survival analysis. By the end of this session you should be able to:\nSession 2, Data analysis walkthrough. By the end of this session you should be able to:",
+    "text": "Session 1: Survival analysis. By the end of this session you should be able to:\nSession 2: Data analysis walkthrough. By the end of this session you should be able to:",
     "crumbs": [
       "Week 8 · Time to event, and the whole process",
       "Overview"
@@ -6545,7 +6523,7 @@
     "href": "weeks/08-time-to-event/index.html#session-1-survival-analysis",
     "title": "Week 8: Time to event, and the whole process",
     "section": "Session 1: Survival analysis",
-    "text": "Session 1: Survival analysis\n\nBefore\nWork through the pre-session page. You’ll work out a survival curve by hand, then with R, and meet the log-rank test and the hazard ratio. Everything runs in your browser.\n\n\nDuring\nOpen week-08-session-1-workbook.qmd from the Files pane in RStudio and work through the activities, with the Guide to R 14 open alongside. (Web version of the workbook.)",
+    "text": "Session 1: Survival analysis\n\nBefore\nWork through the pre-session page. You’ll work out a survival curve by hand, then with R, and meet the log-rank test and the hazard ratio. Everything runs in your browser. Answer the questions on MyBeckett.\n\n\nDuring\nOpen week-08-session-1-workbook.qmd from the Files pane in RStudio and work through the activities, with the Guide to R 14 open alongside. (Web version of the workbook.)",
     "crumbs": [
       "Week 8 · Time to event, and the whole process",
       "Overview"
@@ -6556,7 +6534,7 @@
     "href": "weeks/08-time-to-event/index.html#session-2-data-analysis-walkthrough",
     "title": "Week 8: Time to event, and the whole process",
     "section": "Session 2: Data analysis walkthrough",
-    "text": "Session 2: Data analysis walkthrough\n\nBefore\nRead the Guide to R 15, which explains how to organise a complete analysis and produce tables and figures for Word. Re-read your assessment brief, and bring your analysis plan from week 7 if you wrote one.\n\n\nDuring\nOpen week-08-session-2-workbook.qmd. It takes a practice dataset through all five of the assessment’s questions, in the same order, from the raw file to a Word document. (Web version of the workbook.)\n\n\nAfter the week\nRender both workbooks, and finish the writing activities in session 2 (Activities 7 and 11) if you didn’t reach them. Week 9 is for your own analysis: bring your chosen dataset, your analysis plan, and any questions.",
+    "text": "Session 2: Data analysis walkthrough\n\nBefore\nRead the Guide to R 15, which explains how to organise a complete analysis and produce tables and figures for Word. Re-read your assessment brief and answer the questions on MyBeckett.\n\n\nDuring\nOpen week-08-session-2-workbook.qmd. It takes a practice dataset through all five of the assessment’s questions, in the same order, from the raw file to a Word document. (Web version of the workbook.)\n\n\nAfter the week\nRender both workbooks, and finish the writing activities in session 2 (Activities 7 and 11) if you didn’t reach them. Week 9 is for your own analysis: bring your chosen dataset, your analysis plan, and any questions.",
     "crumbs": [
       "Week 8 · Time to event, and the whole process",
       "Overview"
@@ -6743,7 +6721,7 @@
     "href": "weeks/09-on-your-own/index.html#before-you-start",
     "title": "Week 9: On your own",
     "section": "Before you start",
-    "text": "Before you start\nDownload the week 9 student pack and unzip it. It contains one file, a progress log (week-09-workbook.qmd): copy it into the top level of your R_module project folder. You’ll fill it in at the start and end of each session. There is no new data and no new package this week.\nBring to both sessions:\n\nyour analysis document (the .qmd file), in your R_module project, with your chosen dataset in the data folder;\nyour analysis plan from week 7, if you wrote one;\nthe assessment brief; and\na specific question or two. “I’m stuck” is hard to help with; “my Shapiro–Wilk test and my histogram seem to disagree, and I don’t know which test to choose” is easy.\n\n\n\n\n\n\n\nImportantUnzip the pack before you open anything\n\n\n\nThe student pack is a zip file: one compressed file that holds several files and folders. You need to extract (unzip) it before RStudio can use what’s inside.\nOn Windows\n\nFind the zip file you downloaded. It’s usually in your Downloads folder.\nRight-click it and choose Extract All….\nClick Extract. A new, ordinary folder appears next to the zip, with the same name but without “.zip” on the end.\nOpen that new folder. You should see the workbook file(s) and a folder called data.\n\nOn a Mac\nDouble-click the zip file. It unzips automatically into a folder with the same name, next to the zip.\nThen, in RStudio, choose File › Open File…, go into the extracted folder, and open the workbook.\nDon’t open the workbook from inside the zip. Windows lets you look inside a zip file as if it were a folder, but a workbook opened that way can’t reliably save your answers and can’t find its data. If the folder you’re looking at has a zip (zipper) icon, or “.zip” in its name in the address bar, you’re still inside the zip: go back and use Extract All… first.",
+    "text": "Before you start\nDownload the week 9 student pack and unzip it. It contains one file, a progress log (week-09-workbook.qmd): copy it into the top level of your R_module project folder. You’ll fill it in at the start and end of each session. There is no new data and no new package this week.\nBring to both sessions:\n\nyour analysis document (the .qmd file), in your R_module project, with your chosen dataset in the data folder;\nthe assessment brief; and\na specific question or two. “I’m stuck” is hard to help with; “my Shapiro–Wilk test and my histogram seem to disagree, and I don’t know which test to choose” is better.\n\n\n\n\n\n\n\nImportantUnzip the pack before you open anything\n\n\n\nThe student pack is a zip file: one compressed file that holds several files and folders. You need to extract (unzip) it before RStudio can use what’s inside.\nOn Windows\n\nFind the zip file you downloaded. It’s usually in your Downloads folder.\nRight-click it and choose Extract All….\nClick Extract. A new, ordinary folder appears next to the zip, with the same name but without “.zip” on the end.\nOpen that new folder. You should see the workbook file(s) and a folder called data.\n\nOn a Mac\nDouble-click the zip file. It unzips automatically into a folder with the same name, next to the zip.\nThen, in RStudio, choose File › Open File…, go into the extracted folder, and open the workbook.\nDon’t open the workbook from inside the zip. Windows lets you look inside a zip file as if it were a folder, but a workbook opened that way can’t reliably save your answers and can’t find its data. If the folder you’re looking at has a zip (zipper) icon, or “.zip” in its name in the address bar, you’re still inside the zip: go back and use Extract All… first.",
     "crumbs": [
       "Week 9 · On your own",
       "Overview"
