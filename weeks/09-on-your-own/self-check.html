@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Assessment self-check – R for Biomedical Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../weeks/09-on-your-own/problems.html" rel="next">
+<link href="../../weeks/09-on-your-own/index.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-a1f79b07cc658047d019327afef43822.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../weeks/09-on-your-own/index.html">Week 9 · On your own</a></li><li class="breadcrumb-item"><a href="../../weeks/09-on-your-own/self-check.html">Assessment self-check</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">R for Biomedical Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 1 · Getting started</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 2 · Getting data into shape</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 3 · When things go wrong (online)</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/prep.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before the workshop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/workbook.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/clinic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Drop-in clinic</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 4 · Comparing groups</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 5 · Relationships</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 6 · Categorical outcomes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 7 · Choosing and justifying (online)</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/prep.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before the workshop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workshop · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workshop · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis plan · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis plan · Template</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 8 · Time to event, and the whole process</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/prep.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before session 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 9 · On your own</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/09-on-your-own/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/09-on-your-own/self-check.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Assessment self-check</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/09-on-your-own/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Common problems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/09-on-your-own/workbook.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Progress log</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true">
+ <span class="menu-text">Reference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/startup-troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Guide to R 00: Start-up and troubleshooting</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#before-anything-else-is-it-reproducible" id="toc-before-anything-else-is-it-reproducible" class="nav-link active" data-scroll-target="#before-anything-else-is-it-reproducible">Before anything else: is it reproducible?</a></li>
+  <li><a href="#question-1-data-preparation-quality-and-summary" id="toc-question-1-data-preparation-quality-and-summary" class="nav-link" data-scroll-target="#question-1-data-preparation-quality-and-summary">Question 1: Data preparation, quality and summary</a></li>
+  <li><a href="#question-2-comparison-between-two-independent-groups" id="toc-question-2-comparison-between-two-independent-groups" class="nav-link" data-scroll-target="#question-2-comparison-between-two-independent-groups">Question 2: Comparison between two independent groups</a></li>
+  <li><a href="#question-3-biological-explanation" id="toc-question-3-biological-explanation" class="nav-link" data-scroll-target="#question-3-biological-explanation">Question 3: Biological explanation</a></li>
+  <li><a href="#question-4-outcome-prediction" id="toc-question-4-outcome-prediction" class="nav-link" data-scroll-target="#question-4-outcome-prediction">Question 4: Outcome prediction</a></li>
+  <li><a href="#question-5-biological-interpretation-and-critical-evaluation" id="toc-question-5-biological-interpretation-and-critical-evaluation" class="nav-link" data-scroll-target="#question-5-biological-interpretation-and-critical-evaluation">Question 5: Biological interpretation and critical evaluation</a></li>
+  <li><a href="#presentation-and-submission" id="toc-presentation-and-submission" class="nav-link" data-scroll-target="#presentation-and-submission">Presentation and submission</a></li>
+  <li><a href="#if-something-isnt-ticked" id="toc-if-something-isnt-ticked" class="nav-link" data-scroll-target="#if-something-isnt-ticked">If something isn’t ticked</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../weeks/09-on-your-own/index.html">Week 9 · On your own</a></li><li class="breadcrumb-item"><a href="../../weeks/09-on-your-own/self-check.html">Assessment self-check</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Assessment self-check</h1>
+<p class="subtitle lead">What each part of the data analysis assessment needs, with links to the guides</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Use this page to check your analysis question by question. It follows the order of the 2026–27 assessment brief, but <strong>the brief is the authority</strong>: if anything here differs from it, follow the brief. Each item links to the guide that shows how to do it.</p>
+<p>Any ticks you make on this page aren’t saved: they disappear when you reload it. To keep track, copy the items you still need to do into your progress log.</p>
+<section id="before-anything-else-is-it-reproducible" class="level2">
+<h2 class="anchored" data-anchor-id="before-anything-else-is-it-reproducible">Before anything else: is it reproducible?</h2>
+<ul class="task-list">
+<li><label><input type="checkbox">The whole analysis is in one Quarto document in your <code>R_module</code> project, reading the <strong>raw</strong> data file from the <code>data</code> folder (<a href="../../weeks/08-time-to-event/guide-2.html">Guide to R 15</a>).</label></li>
+<li><label><input type="checkbox">The raw file hasn’t been edited by hand; every change is made in code (<a href="../../weeks/02-data-into-shape/guide-1.html">Guide to R 03</a>).</label></li>
+<li><label><input type="checkbox">Every package is loaded with <code>library()</code> in the first chunk.</label></li>
+<li><label><input type="checkbox">After <strong>Session › Restart R</strong>, the document renders from top to bottom without errors.</label></li>
+<li><label><input type="checkbox">Nothing the document needs was created only in the Console.</label></li>
+</ul>
+</section>
+<section id="question-1-data-preparation-quality-and-summary" class="level2">
+<h2 class="anchored" data-anchor-id="question-1-data-preparation-quality-and-summary">Question 1: Data preparation, quality and summary</h2>
+<ul class="task-list">
+<li><label><input type="checkbox">You have checked every column for each problem the brief lists, and given each problem you found a <strong>rule</strong>: inconsistent labels, incorrect data types, duplicate records, missing values, non-standard lab results, unit inconsistencies and implausible values (<a href="../../weeks/08-time-to-event/guide-2.html">Guide to R 15</a>; <a href="../../weeks/02-data-into-shape/guide-1.html">Guide to R 03</a>).</label></li>
+<li><label><input type="checkbox">Plausible ranges were decided before you looked at results, and you can say where they come from.</label></li>
+<li><label><input type="checkbox"><strong>Extreme but plausible values are kept.</strong> Nothing was removed just because it was extreme or because it weakened a result (<a href="../../weeks/07-choosing-and-justifying/guide-1.html">Guide to R 12</a>).</label></li>
+<li><label><input type="checkbox">Unit conversions use a stated factor from a reliable source, and you checked the converted values afterwards.</label></li>
+<li><label><input type="checkbox">A cleaning log lists each rule and the number of values it changed.</label></li>
+<li><label><input type="checkbox">You have explained the most important decisions, and how they affect the validity or completeness of the analysis (for example, how many patients each later analysis can use).</label></li>
+<li><label><input type="checkbox">The summary describes the sample, the outcome, the variables central to Questions 2 and 4, the missing data, and any important patterns or data-quality limitations (<a href="../../weeks/02-data-into-shape/guide-2.html">Guide to R 04</a>).</label></li>
+<li><label><input type="checkbox">Each measurement is summarised in a way that suits its shape: mean and SD if roughly symmetric, median and IQR if skewed.</label></li>
+</ul>
+</section>
+<section id="question-2-comparison-between-two-independent-groups" class="level2">
+<h2 class="anchored" data-anchor-id="question-2-comparison-between-two-independent-groups">Question 2: Comparison between two independent groups</h2>
+<ul class="task-list">
+<li><label><input type="checkbox">The hypotheses are stated, in words, for your dataset’s question.</label></li>
+<li><label><input type="checkbox">You looked at the distribution in <strong>each group</strong> (histograms, Q–Q plots) before choosing the test, and you can justify the choice (<a href="../../weeks/04-comparing-groups/guide-1.html">Guide to R 06</a>; <a href="../../weeks/07-choosing-and-justifying/guide-1.html">Guide to R 12</a>).</label></li>
+<li><label><input type="checkbox">The test was chosen by its assumptions, not by which one gave the smaller p-value.</label></li>
+<li><label><input type="checkbox">Descriptive statistics are reported for each group, matching the test (means and SDs for a t-test; medians and IQRs for a Mann–Whitney test).</label></li>
+<li><label><input type="checkbox">There is a suitable figure or table, numbered and titled, and referred to in the text.</label></li>
+<li><label><input type="checkbox">The test result is reported in full: the statistic, its degrees of freedom where there are any, and the p-value.</label></li>
+<li><label><input type="checkbox">An <strong>effect size</strong> is reported with its confidence interval: the mean difference and Cohen’s <em>d</em>, or the location shift (<a href="../../weeks/07-choosing-and-justifying/guide-1.html">Guide to R 12</a>).</label></li>
+<li><label><input type="checkbox">The interpretation covers the <strong>size, direction and uncertainty</strong> of the difference, and you have checked which group R subtracted from which.</label></li>
+</ul>
+</section>
+<section id="question-3-biological-explanation" class="level2">
+<h2 class="anchored" data-anchor-id="question-3-biological-explanation">Question 3: Biological explanation</h2>
+<ul class="task-list">
+<li><label><input type="checkbox">The explanation relates the measured variable to the disease process, physiology or microbiology.</label></li>
+<li><label><input type="checkbox">It offers plausible explanations for the result you actually got, significant or not.</label></li>
+<li><label><input type="checkbox">It distinguishes statistical association from causation.</label></li>
+<li><label><input type="checkbox">It is supported by academic literature, cited in the Harvard style the brief specifies.</label></li>
+<li><label><input type="checkbox">It is within the brief’s word limit for this question.</label></li>
+</ul>
+</section>
+<section id="question-4-outcome-prediction" class="level2">
+<h2 class="anchored" data-anchor-id="question-4-outcome-prediction">Question 4: Outcome prediction</h2>
+<ul class="task-list">
+<li><label><input type="checkbox">The outcome is coded so that the model predicts the event (the event is the <strong>second</strong> factor level), and you have checked it with <code>levels()</code> (<a href="../../weeks/06-categorical-outcomes/guide-2.html">Guide to R 11</a>).</label></li>
+<li><label><input type="checkbox">Exactly <strong>three</strong> predictors from the list for your dataset are used.</label></li>
+<li><label><input type="checkbox">Each is justified by biological or clinical relevance, published evidence, data quality, and availability when the outcome would be predicted. None was chosen only because it was significant (<a href="../../weeks/07-choosing-and-justifying/guide-2.html">Guide to R 13</a>).</label></li>
+<li><label><input type="checkbox">You know how many patients the model uses, and how many events, and the events per predictor is reasonable.</label></li>
+<li><label><input type="checkbox">The model’s assumptions are checked: linearity in the logit for each continuous predictor, multicollinearity, and outliers and influential points (<a href="../../weeks/06-categorical-outcomes/guide-2.html">Guide to R 11</a>).</label></li>
+<li><label><input type="checkbox">Adjusted odds ratios are reported with 95% confidence intervals and p-values, for <strong>all three</strong> predictors, in units that make sense (per 10 years, per doubling, and so on).</label></li>
+</ul>
+</section>
+<section id="question-5-biological-interpretation-and-critical-evaluation" class="level2">
+<h2 class="anchored" data-anchor-id="question-5-biological-interpretation-and-critical-evaluation">Question 5: Biological interpretation and critical evaluation</h2>
+<ul class="task-list">
+<li><label><input type="checkbox">The direction and size of each adjusted association is explained in context, <strong>including any non-significant ones</strong>, and compared with the literature.</label></li>
+<li><label><input type="checkbox"><strong>Discrimination</strong> is reported (the AUC with its confidence interval) and interpreted (<a href="../../weeks/06-categorical-outcomes/guide-2.html">Guide to R 11</a>).</label></li>
+<li><label><input type="checkbox"><strong>Calibration</strong> is assessed (for example, with a calibration plot by groups of predicted risk) and interpreted.</label></li>
+<li><label><input type="checkbox">Any classification table uses a threshold you can justify, with sensitivity and specificity.</label></li>
+<li><label><input type="checkbox">The evaluation considers each issue the brief lists: data quality, missing data, outcome balance, sample size, measurement limitations, residual confounding, discrimination, calibration, and association versus causation.</label></li>
+<li><label><input type="checkbox">It says whether the model is reliable and useful enough to be clinically or biologically informative, and why.</label></li>
+<li><label><input type="checkbox">It is within the brief’s word limit for this question.</label></li>
+</ul>
+</section>
+<section id="presentation-and-submission" class="level2">
+<h2 class="anchored" data-anchor-id="presentation-and-submission">Presentation and submission</h2>
+<ul class="task-list">
+<li><label><input type="checkbox">Every table and figure has a number and a short, informative title that says what it shows, not what kind of display it is (<a href="../../weeks/08-time-to-event/guide-2.html">Guide to R 15</a>).</label></li>
+<li><label><input type="checkbox">Table titles are <strong>above</strong> tables; figure titles are <strong>beneath</strong> figures.</label></li>
+<li><label><input type="checkbox">Every table and figure is referred to, and briefly interpreted, in the text.</label></li>
+<li><label><input type="checkbox">Numbers in the text match the output, with units, denominators and confidence intervals, and no <em>p</em> = 0.000.</label></li>
+<li><label><input type="checkbox">Raw R output isn’t pasted into the answers: results are reported in sentences and formatted tables.</label></li>
+<li><label><input type="checkbox">References are in the Harvard format the brief specifies, in the text and in the reference list.</label></li>
+<li><label><input type="checkbox">The whole document is within the overall word limit. Check the brief for exactly what counts towards it.</label></li>
+<li><label><input type="checkbox">Everything else the brief requires is included. Check its submission section for the file format and the required declaration and link, and its presentation section.</label></li>
+</ul>
+</section>
+<section id="if-something-isnt-ticked" class="level2">
+<h2 class="anchored" data-anchor-id="if-something-isnt-ticked">If something isn’t ticked</h2>
+<p>Most unticked boxes need one of three things: another look at a guide, a decision written down with its reason, or a question for a tutor. The <strong><a href="../../weeks/09-on-your-own/problems.html">common problems</a></strong> page covers the technical snags people hit most often with their own data.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../weeks/09-on-your-own/index.html" class="pagination-link" aria-label="Overview">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Overview</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../weeks/09-on-your-own/problems.html" class="pagination-link" aria-label="Common problems">
+        <span class="nav-page-text">Common problems</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>R for Biomedical Science · 2026/27</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

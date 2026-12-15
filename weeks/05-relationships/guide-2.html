@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Guide to R 09: Fitting curves – R for Biomedical Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../weeks/05-relationships/workbook-2.html" rel="next">
+<link href="../../weeks/05-relationships/prep-2.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-a1f79b07cc658047d019327afef43822.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../weeks/05-relationships/index.html">Week 5 · Relationships</a></li><li class="breadcrumb-item"><a href="../../weeks/05-relationships/guide-2.html">Session 2 · Guide</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">R for Biomedical Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 1 · Getting started</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 2 · Getting data into shape</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 3 · When things go wrong (online)</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/prep.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before the workshop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/workbook.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/clinic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Drop-in clinic</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 4 · Comparing groups</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 5 · Relationships</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/guide-2.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 6 · Categorical outcomes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 7 · Choosing and justifying (online)</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/prep.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before the workshop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workshop · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workshop · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis plan · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis plan · Template</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 8 · Time to event, and the whole process</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/prep.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before session 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 9 · On your own</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/09-on-your-own/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/09-on-your-own/self-check.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Assessment self-check</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/09-on-your-own/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Common problems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/09-on-your-own/workbook.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Progress log</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true">
+ <span class="menu-text">Reference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/startup-troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Guide to R 00: Start-up and troubleshooting</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#packages-and-data" id="toc-packages-and-data" class="nav-link active" data-scroll-target="#packages-and-data">Packages and data</a></li>
+  <li><a href="#why-fit-curves" id="toc-why-fit-curves" class="nav-link" data-scroll-target="#why-fit-curves">Why fit curves?</a></li>
+  <li><a href="#enzyme-kinetics-the-michaelismenten-equation" id="toc-enzyme-kinetics-the-michaelismenten-equation" class="nav-link" data-scroll-target="#enzyme-kinetics-the-michaelismenten-equation">Enzyme kinetics: the Michaelis–Menten equation</a>
+  <ul class="collapse">
+  <li><a href="#step-1-plot-the-data" id="toc-step-1-plot-the-data" class="nav-link" data-scroll-target="#step-1-plot-the-data">Step 1: Plot the data</a></li>
+  <li><a href="#step-2-fit-the-model" id="toc-step-2-fit-the-model" class="nav-link" data-scroll-target="#step-2-fit-the-model">Step 2: Fit the model</a></li>
+  <li><a href="#step-3-confidence-intervals" id="toc-step-3-confidence-intervals" class="nav-link" data-scroll-target="#step-3-confidence-intervals">Step 3: Confidence intervals</a></li>
+  <li><a href="#step-4-draw-the-fitted-curve" id="toc-step-4-draw-the-fitted-curve" class="nav-link" data-scroll-target="#step-4-draw-the-fitted-curve">Step 4: Draw the fitted curve</a></li>
+  <li><a href="#step-5-check-the-fit" id="toc-step-5-check-the-fit" class="nav-link" data-scroll-target="#step-5-check-the-fit">Step 5: Check the fit</a></li>
+  <li><a href="#step-6-report" id="toc-step-6-report" class="nav-link" data-scroll-target="#step-6-report">Step 6: Report</a></li>
+  </ul></li>
+  <li><a href="#doseresponse-curves-and-standard-curves" id="toc-doseresponse-curves-and-standard-curves" class="nav-link" data-scroll-target="#doseresponse-curves-and-standard-curves">Dose–response curves and standard curves</a>
+  <ul class="collapse">
+  <li><a href="#step-1-plot-the-standards" id="toc-step-1-plot-the-standards" class="nav-link" data-scroll-target="#step-1-plot-the-standards">Step 1: Plot the standards</a></li>
+  <li><a href="#step-2-fit-the-curve-and-choose-between-3-and-4-parameters" id="toc-step-2-fit-the-curve-and-choose-between-3-and-4-parameters" class="nav-link" data-scroll-target="#step-2-fit-the-curve-and-choose-between-3-and-4-parameters">Step 2: Fit the curve, and choose between 3 and 4 parameters</a></li>
+  <li><a href="#step-3-the-ec50" id="toc-step-3-the-ec50" class="nav-link" data-scroll-target="#step-3-the-ec50">Step 3: The EC<sub>50</sub></a></li>
+  <li><a href="#step-4-draw-the-curve" id="toc-step-4-draw-the-curve" class="nav-link" data-scroll-target="#step-4-draw-the-curve">Step 4: Draw the curve</a></li>
+  <li><a href="#step-5-read-a-samples-concentration-from-the-curve" id="toc-step-5-read-a-samples-concentration-from-the-curve" class="nav-link" data-scroll-target="#step-5-read-a-samples-concentration-from-the-curve">Step 5: Read a sample’s concentration from the curve</a></li>
+  <li><a href="#step-6-report-1" id="toc-step-6-report-1" class="nav-link" data-scroll-target="#step-6-report-1">Step 6: Report</a></li>
+  </ul></li>
+  <li><a href="#bacterial-growth-curves" id="toc-bacterial-growth-curves" class="nav-link" data-scroll-target="#bacterial-growth-curves">Bacterial growth curves</a>
+  <ul class="collapse">
+  <li><a href="#step-1-import-and-plot-the-data" id="toc-step-1-import-and-plot-the-data" class="nav-link" data-scroll-target="#step-1-import-and-plot-the-data">Step 1: Import and plot the data</a></li>
+  <li><a href="#step-2-fit-logistic-curves" id="toc-step-2-fit-logistic-curves" class="nav-link" data-scroll-target="#step-2-fit-logistic-curves">Step 2: Fit logistic curves</a></li>
+  <li><a href="#step-3-compare-the-strains" id="toc-step-3-compare-the-strains" class="nav-link" data-scroll-target="#step-3-compare-the-strains">Step 3: Compare the strains</a></li>
+  <li><a href="#step-4-check-the-fit" id="toc-step-4-check-the-fit" class="nav-link" data-scroll-target="#step-4-check-the-fit">Step 4: Check the fit</a></li>
+  <li><a href="#step-5-report" id="toc-step-5-report" class="nav-link" data-scroll-target="#step-5-report">Step 5: Report</a></li>
+  </ul></li>
+  <li><a href="#when-nls-wont-fit" id="toc-when-nls-wont-fit" class="nav-link" data-scroll-target="#when-nls-wont-fit">When <code>nls()</code> won’t fit</a></li>
+  <li><a href="#choosing-a-curve" id="toc-choosing-a-curve" class="nav-link" data-scroll-target="#choosing-a-curve">Choosing a curve</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="guide-2.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../weeks/05-relationships/index.html">Week 5 · Relationships</a></li><li class="breadcrumb-item"><a href="../../weeks/05-relationships/guide-2.html">Session 2 · Guide</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Guide to R 09: Fitting curves</h1>
+<p class="subtitle lead">R for Biomedical Science · Leeds Beckett University</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How to use this guide
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This guide is your reference for week 5, session 2. Session 1 fitted straight lines. This guide fits curves whose shape comes from biology: the Michaelis–Menten curve of enzyme kinetics, the S-shaped dose–response and standard curves of pharmacology and immunoassays, and the logistic curve of bacterial growth. All three use the same tool, non-linear regression, and the same routine: plot the data, choose a model, fit it, check the fit, then interpret and report the parameters. Every piece of output on this page was produced by running the code when the page was built.</p>
+</div>
+</div>
+<section id="packages-and-data" class="level2">
+<h2 class="anchored" data-anchor-id="packages-and-data">Packages and data</h2>
+<p>This session uses the tidyverse, broom (installed with the tidyverse) and one new package, <strong>growthcurver</strong>, for bacterial growth curves. Install growthcurver once, in the Console:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"growthcurver"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(growthcurver)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 55%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Data</th>
+<th>What it contains</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Puromycin</code> (built into R)</td>
+<td>Initial rates of an enzyme reaction at six substrate concentrations, for an enzyme treated with puromycin and an untreated one (Treloar, 1974)</td>
+<td>Michaelis–Menten kinetics</td>
+</tr>
+<tr class="even">
+<td><code>DNase</code> (built into R)</td>
+<td>Optical densities from 11 runs of an ELISA for the protein DNase in rat serum, each with standards at eight known concentrations</td>
+<td>Dose–response and standard curves</td>
+</tr>
+<tr class="odd">
+<td><code>growth_data.csv</code></td>
+<td>Optical density of a wild-type and a plasmid-bearing strain of <em>E. coli</em> over 24 hours</td>
+<td>Bacterial growth curves</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="why-fit-curves" class="level1">
+<h1>Why fit curves?</h1>
+<p>Linear regression fits a straight line, and a straight line is often a reasonable description of how one measurement changes with another over a limited range. But many biological processes have a shape that a straight line can’t follow. An enzyme’s rate levels off as it becomes saturated with substrate. A drug’s effect rises in an S-shape as the dose increases. A bacterial culture grows exponentially, then stops when it runs out of nutrients. For these, you fit the curve the biology predicts, and its <strong>parameters</strong> have biological meanings: a maximum rate, a half-maximal concentration, a carrying capacity.</p>
+<p><strong>Non-linear regression</strong> fits such a curve by least squares, just as <code>lm()</code> does: it finds the parameter values that make the sum of the squared residuals as small as possible. The difference is that, for a curve, there’s no formula that gives the answer directly. R’s function <code>nls()</code> (<strong>n</strong>on-linear <strong>l</strong>east <strong>s</strong>quares) starts from a guess for each parameter and improves it step by step until the fit can’t be improved. That has two practical consequences:</p>
+<ul>
+<li>you usually have to give <code>nls()</code> <strong>starting values</strong>, and if they’re far from the answer, it can fail; and</li>
+<li>for common curves, R has <strong>self-starting</strong> functions that work out sensible starting values for you.</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 35%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Self-starting function</th>
+<th>Curve</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SSmicmen(x, Vm, K)</code></td>
+<td>Michaelis–Menten: rises and levels off</td>
+<td><code>Vm</code>, the maximum; <code>K</code>, the x value at half the maximum</td>
+</tr>
+<tr class="even">
+<td><code>SSlogis(x, Asym, xmid, scal)</code></td>
+<td>Logistic: S-shaped, from 0 to a maximum</td>
+<td><code>Asym</code>, the maximum; <code>xmid</code>, the x value at half the maximum; <code>scal</code>, the steepness</td>
+</tr>
+<tr class="odd">
+<td><code>SSfpl(x, A, B, xmid, scal)</code></td>
+<td>Four-parameter logistic: S-shaped, between two levels</td>
+<td><code>A</code>, the lower level; <code>B</code>, the upper level; <code>xmid</code> and <code>scal</code> as above</td>
+</tr>
+</tbody>
+</table>
+<p>The names after <code>x</code> are your choice: they are what R will call the parameters in the output.</p>
+<p>The assumptions are those of linear regression, applied to the residuals: the curve is the right shape, and the residuals are independent, roughly normal and roughly equally spread. With the small datasets typical of laboratory experiments, the most useful checks are plots: the fitted curve over the data, and the residuals.</p>
+</section>
+<section id="enzyme-kinetics-the-michaelismenten-equation" class="level1">
+<h1>Enzyme kinetics: the Michaelis–Menten equation</h1>
+<p>The <strong>Michaelis–Menten equation</strong> describes the initial rate (v) of an enzyme reaction at substrate concentration [S]:</p>
+<blockquote class="blockquote">
+<p>v = V<sub>max</sub> × [S] / (K<sub>m</sub> + [S])</p>
+</blockquote>
+<ul>
+<li><strong>V<sub>max</sub></strong> is the maximum rate, reached when the enzyme is saturated with substrate.</li>
+<li><strong>K<sub>m</sub></strong>, the <strong>Michaelis constant</strong>, is the substrate concentration at which the rate is half of V<sub>max</sub>. It is a measure of the enzyme’s affinity for its substrate: the lower K<sub>m</sub>, the lower the concentration needed to reach half the maximum rate.</li>
+</ul>
+<p><strong>Example.</strong> <code>Puromycin</code> records the initial rate of a reaction (counts of radioactive product per minute, per minute) at six substrate concentrations, in parts per million (ppm). This example uses the enzyme treated with puromycin; in the workbook you’ll analyse the untreated enzyme and compare them.</p>
+<section id="step-1-plot-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="step-1-plot-the-data">Step 1: Plot the data</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>treated <span class="ot">&lt;-</span> Puromycin <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(state <span class="sc">==</span> <span class="st">"treated"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>treated</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   conc rate   state
+1  0.02   76 treated
+2  0.02   47 treated
+3  0.06   97 treated
+4  0.06  107 treated
+5  0.11  123 treated
+6  0.11  139 treated
+7  0.22  159 treated
+8  0.22  152 treated
+9  0.56  191 treated
+10 0.56  201 treated
+11 1.10  207 treated
+12 1.10  200 treated</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(treated, <span class="fu">aes</span>(<span class="at">x =</span> conc, <span class="at">y =</span> rate)) <span class="sc">+</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#4b2479"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Enzyme treated with puromycin"</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Substrate concentration (ppm)"</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Initial rate (counts/min/min)"</span>) <span class="sc">+</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="guide-2_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>There are twelve measurements: two at each concentration. The rate rises steeply up to about 0.2 ppm, then more and more slowly, levelling off at a little over 200. That is the Michaelis–Menten shape. Reading the plot gives starting values: V<sub>max</sub> is a little over 200, and the rate is about half of that (100) at a concentration of about 0.06 ppm.</p>
+</section>
+<section id="step-2-fit-the-model" class="level2">
+<h2 class="anchored" data-anchor-id="step-2-fit-the-model">Step 2: Fit the model</h2>
+<p>Write the equation into the formula, with names for the parameters, and give <code>nls()</code> a starting value for each:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>mm_model <span class="ot">&lt;-</span> <span class="fu">nls</span>(rate <span class="sc">~</span> Vm <span class="sc">*</span> conc <span class="sc">/</span> (K <span class="sc">+</span> conc),</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>                <span class="at">data =</span> treated,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">start =</span> <span class="fu">list</span>(<span class="at">Vm =</span> <span class="dv">200</span>, <span class="at">K =</span> <span class="fl">0.06</span>))</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(mm_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Formula: rate ~ Vm * conc/(K + conc)
+
+Parameters:
+    Estimate Std. Error t value Pr(&gt;|t|)    
+Vm 2.127e+02  6.947e+00  30.615 3.24e-11 ***
+K  6.412e-02  8.281e-03   7.743 1.57e-05 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 10.93 on 10 degrees of freedom
+
+Number of iterations to convergence: 5 
+Achieved convergence tolerance: 9.686e-07</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 62%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>rate ~ Vm * conc / (K + conc)</code></td>
+<td>The Michaelis–Menten equation. <code>rate</code> and <code>conc</code> are columns of the data; <code>Vm</code> and <code>K</code> aren’t, so <code>nls()</code> treats them as parameters to estimate.</td>
+</tr>
+<tr class="even">
+<td><code>start = list(Vm = 200, K = 0.06)</code></td>
+<td>A starting value for every parameter, read from the plot.</td>
+</tr>
+<tr class="odd">
+<td><code>summary(mm_model)</code></td>
+<td>The estimates, with their standard errors, t values and p-values, and the residual standard error.</td>
+</tr>
+</tbody>
+</table>
+<p>The self-starting version gives the same answer with no starting values:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>mm_model <span class="ot">&lt;-</span> <span class="fu">nls</span>(rate <span class="sc">~</span> <span class="fu">SSmicmen</span>(conc, Vm, K), <span class="at">data =</span> treated)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(mm_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>          Vm            K 
+212.68370727   0.06412123 </code></pre>
+</div>
+</div>
+<p>V<sub>max</sub> = 212.7 counts/min/min and K<sub>m</sub> = 0.064 ppm. The p-values in the <code>Parameters</code> table test whether each parameter is 0, which is rarely an interesting question for a curve like this; the useful information is the estimates and their uncertainty.</p>
+</section>
+<section id="step-3-confidence-intervals" class="level2">
+<h2 class="anchored" data-anchor-id="step-3-confidence-intervals">Step 3: Confidence intervals</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(mm_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Waiting for profiling to be done...</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           2.5%        97.5%
+Vm 197.30212762 229.29006416
+K    0.04692517   0.08615995</code></pre>
+</div>
+</div>
+<p>R prints “Waiting for profiling to be done…” because, for a non-linear model, it calculates <strong>profile</strong> confidence intervals. These are more accurate than the estimate ± 2 standard errors, and needn’t be symmetric around the estimate. The 95% confidence interval for V<sub>max</sub> is 197.3 to 229.3 counts/min/min, and for K<sub>m</sub> 0.047 to 0.086 ppm.</p>
+</section>
+<section id="step-4-draw-the-fitted-curve" class="level2">
+<h2 class="anchored" data-anchor-id="step-4-draw-the-fitted-curve">Step 4: Draw the fitted curve</h2>
+<p><code>geom_smooth()</code> can’t draw an <code>nls()</code> curve, so make a grid of concentrations, predict the rate at each, and draw the predictions as a line over the points:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>mm_grid <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">conc =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">1.1</span>, <span class="at">length.out =</span> <span class="dv">200</span>))</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>mm_grid <span class="ot">&lt;-</span> mm_grid <span class="sc">|&gt;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">rate =</span> <span class="fu">predict</span>(mm_model, <span class="at">newdata =</span> mm_grid))</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(treated, <span class="fu">aes</span>(<span class="at">x =</span> conc, <span class="at">y =</span> rate)) <span class="sc">+</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#4b2479"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> mm_grid, <span class="at">colour =</span> <span class="st">"#753bbd"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fu">coef</span>(mm_model)[[<span class="st">"Vm"</span>]], <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fu">coef</span>(mm_model)[[<span class="st">"K"</span>]], <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Michaelis-Menten fit, enzyme treated with puromycin"</span>,</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Substrate concentration (ppm)"</span>,</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Initial rate (counts/min/min)"</span>) <span class="sc">+</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="guide-2_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>seq(0, 1.1, length.out = 200)</code></td>
+<td>200 evenly spaced concentrations across the range of the data.</td>
+</tr>
+<tr class="even">
+<td><code>predict(mm_model, newdata = mm_grid)</code></td>
+<td>The fitted rate at each concentration in the grid.</td>
+</tr>
+<tr class="odd">
+<td><code>geom_line(data = mm_grid, ...)</code></td>
+<td>Draws the curve from the grid instead of from the data the rest of the plot uses.</td>
+</tr>
+<tr class="even">
+<td><code>coef(mm_model)[["Vm"]]</code></td>
+<td>Picks out one estimate by name, here to draw V<sub>max</sub> as a dashed line (and K<sub>m</sub> as a dotted one).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="step-5-check-the-fit" class="level2">
+<h2 class="anchored" data-anchor-id="step-5-check-the-fit">Step 5: Check the fit</h2>
+<p><code>augment()</code>, from broom, works for <code>nls()</code> models as it does for <code>lm()</code> models, adding the fitted values and residuals to the data:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>mm_check <span class="ot">&lt;-</span> <span class="fu">augment</span>(mm_model)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mm_check, <span class="fu">aes</span>(<span class="at">x =</span> .fitted, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#753bbd"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Fitted rate"</span>, <span class="at">y =</span> <span class="st">"Residual"</span>) <span class="sc">+</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="guide-2_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(mm_check<span class="sc">$</span>.resid)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Shapiro-Wilk normality test
+
+data:  mm_check$.resid
+W = 0.92901, p-value = 0.3698</code></pre>
+</div>
+</div>
+<p>The residuals lie on both sides of zero across the whole range, with no curve, so the Michaelis–Menten shape fits. The largest residual, +25, belongs to one of the two measurements at the lowest concentration (76, where its duplicate was 47): the two replicates disagree more than any other pair, a reminder that rates measured at low substrate concentrations are often the least precise. The Shapiro–Wilk test is not significant (<em>p</em> = 0.37), although with twelve residuals it can’t say much either way.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Don’t linearise: fit the curve
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Before computers made non-linear fitting easy, the Michaelis–Menten equation was turned into a straight line, most often by plotting 1/rate against 1/[S] (the <strong>Lineweaver–Burk</strong> plot), and fitted by linear regression. It’s still in textbooks, but it distorts the errors: taking reciprocals magnifies the least precise measurements, at the lowest concentrations, so they dominate the fit. Fit the curve directly with <code>nls()</code>, and use a Lineweaver–Burk plot, if at all, only to display the data.</p>
+</div>
+</div>
+</section>
+<section id="step-6-report" class="level2">
+<h2 class="anchored" data-anchor-id="step-6-report">Step 6: Report</h2>
+<blockquote class="blockquote">
+<p>The Michaelis–Menten equation was fitted to the initial rates by non-linear least squares (<code>nls()</code> in R). For the enzyme treated with puromycin, V<sub>max</sub> was 212.7 counts/min/min (95% CI 197.3 to 229.3) and K<sub>m</sub> was 0.064 ppm (95% CI 0.047 to 0.086); the residual standard error was 10.9 counts/min/min on 10 degrees of freedom, and the residuals showed no systematic pattern.</p>
+</blockquote>
+</section>
+</section>
+<section id="doseresponse-curves-and-standard-curves" class="level1">
+<h1>Dose–response curves and standard curves</h1>
+<p>Plotted against the <strong>logarithm</strong> of the dose, many responses follow an S-shape: little effect at low doses, a steep rise, then a plateau. The usual model is the <strong>four-parameter logistic</strong> (4PL) curve:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 64%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>In <code>SSfpl()</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bottom</td>
+<td><code>A</code></td>
+<td>The response at very low doses (the background).</td>
+</tr>
+<tr class="even">
+<td>Top</td>
+<td><code>B</code></td>
+<td>The response at very high doses (the maximum).</td>
+</tr>
+<tr class="odd">
+<td>Midpoint</td>
+<td><code>xmid</code></td>
+<td>The log dose at which the response is halfway between bottom and top. <code>exp(xmid)</code> is the <strong>EC<sub>50</sub></strong>, the half-maximal effective concentration (for an inhibitor, the <strong>IC<sub>50</sub></strong>).</td>
+</tr>
+<tr class="even">
+<td>Scale</td>
+<td><code>scal</code></td>
+<td>How spread out the rise is: the smaller <code>scal</code>, the steeper the curve.</td>
+</tr>
+</tbody>
+</table>
+<p>If the bottom is 0, the simpler <strong>three-parameter logistic</strong>, <code>SSlogis()</code>, has <code>Asym</code> (the top), <code>xmid</code> and <code>scal</code>.</p>
+<p>The same curve is used for <strong>standard curves</strong> in immunoassays such as ELISA: standards of known concentration are measured on the same plate as the samples, a curve is fitted to the standards, and the curve is then used backwards to convert each sample’s optical density into a concentration.</p>
+<p><strong>Example.</strong> <code>DNase</code> comes from the development of an ELISA for the recombinant protein DNase in rat serum (Davidian and Giltinan, 1995). It contains 11 runs of the assay; each has standards at eight known concentrations, each measured in duplicate. This example uses run 1. (The dataset’s documentation doesn’t give the concentration units.)</p>
+<section id="step-1-plot-the-standards" class="level2">
+<h2 class="anchored" data-anchor-id="step-1-plot-the-standards">Step 1: Plot the standards</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>dnase1 <span class="ot">&lt;-</span> DNase <span class="sc">|&gt;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Run <span class="sc">==</span> <span class="st">"1"</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>dnase1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 16 × 3
+   Run      conc density
+   &lt;ord&gt;   &lt;dbl&gt;   &lt;dbl&gt;
+ 1 1      0.0488   0.017
+ 2 1      0.0488   0.018
+ 3 1      0.195    0.121
+ 4 1      0.195    0.124
+ 5 1      0.391    0.206
+ 6 1      0.391    0.215
+ 7 1      0.781    0.377
+ 8 1      0.781    0.374
+ 9 1      1.56     0.614
+10 1      1.56     0.609
+11 1      3.12     1.02 
+12 1      3.12     1.00 
+13 1      6.25     1.33 
+14 1      6.25     1.36 
+15 1     12.5      1.73 
+16 1     12.5      1.71 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(dnase1, <span class="fu">aes</span>(<span class="at">x =</span> conc, <span class="at">y =</span> density)) <span class="sc">+</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#4b2479"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"DNase ELISA, run 1"</span>,</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"DNase concentration (log scale)"</span>,</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Optical density"</span>) <span class="sc">+</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="guide-2_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><code>as_tibble()</code> turns <code>DNase</code> into an ordinary tibble: R stores it in a special format belonging to another package (nlme), which isn’t needed here. On the log scale, the points rise in an S-shape, steeply in the middle of the range. The optical density hasn’t quite levelled off at the highest standard, so the top of the curve will be partly an extrapolation.</p>
+</section>
+<section id="step-2-fit-the-curve-and-choose-between-3-and-4-parameters" class="level2">
+<h2 class="anchored" data-anchor-id="step-2-fit-the-curve-and-choose-between-3-and-4-parameters">Step 2: Fit the curve, and choose between 3 and 4 parameters</h2>
+<p>Fit the four-parameter curve first. The x variable is the <strong>log</strong> of the concentration:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>dnase_4pl <span class="ot">&lt;-</span> <span class="fu">nls</span>(density <span class="sc">~</span> <span class="fu">SSfpl</span>(<span class="fu">log</span>(conc), A, B, xmid, scal), <span class="at">data =</span> dnase1)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dnase_4pl)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Formula: density ~ SSfpl(log(conc), A, B, xmid, scal)
+
+Parameters:
+      Estimate Std. Error t value Pr(&gt;|t|)    
+A    -0.007897   0.017200  -0.459    0.654    
+B     2.377239   0.109516  21.707 5.35e-11 ***
+xmid  1.507403   0.102080  14.767 4.65e-09 ***
+scal  1.062579   0.056996  18.643 3.16e-10 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.01981 on 12 degrees of freedom
+
+Number of iterations to convergence: 0 
+Achieved convergence tolerance: 4.039e-07</code></pre>
+</div>
+</div>
+<p>The bottom, <code>A</code>, is estimated as −0.008, with a standard error twice as large, and is far from significant (<em>p</em> = 0.65): the background is indistinguishable from 0. That suggests the three-parameter curve, which fixes the bottom at 0, may be enough. Fit it, and compare the two with <code>anova()</code>, which tests whether the extra parameter improves the fit significantly:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>dnase_3pl <span class="ot">&lt;-</span> <span class="fu">nls</span>(density <span class="sc">~</span> <span class="fu">SSlogis</span>(<span class="fu">log</span>(conc), Asym, xmid, scal), <span class="at">data =</span> dnase1)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dnase_3pl)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Formula: density ~ SSlogis(log(conc), Asym, xmid, scal)
+
+Parameters:
+     Estimate Std. Error t value Pr(&gt;|t|)    
+Asym  2.34518    0.07815   30.01 2.17e-13 ***
+xmid  1.48309    0.08135   18.23 1.22e-10 ***
+scal  1.04146    0.03227   32.27 8.51e-14 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.01919 on 13 degrees of freedom
+
+Number of iterations to convergence: 0 
+Achieved convergence tolerance: 8.273e-06</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(dnase_3pl, dnase_4pl)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Analysis of Variance Table
+
+Model 1: density ~ SSlogis(log(conc), Asym, xmid, scal)
+Model 2: density ~ SSfpl(log(conc), A, B, xmid, scal)
+  Res.Df Res.Sum Sq Df     Sum Sq F value Pr(&gt;F)
+1     13  0.0047896                             
+2     12  0.0047073  1 8.2314e-05  0.2098 0.6551</code></pre>
+</div>
+</div>
+<p>The F-test is far from significant (<em>F</em>(1, 12) = 0.21, <em>p</em> = 0.66): the fourth parameter doesn’t improve the fit, so use the simpler, three-parameter curve. (You can only compare models like this when one is a special case of the other: here, the 4PL curve with A = 0.) In other runs the background isn’t zero, and the four-parameter curve is better; the workbook has an example.</p>
+</section>
+<section id="step-3-the-ec50" class="level2">
+<h2 class="anchored" data-anchor-id="step-3-the-ec50">Step 3: The EC<sub>50</sub></h2>
+<p>The EC<sub>50</sub> is <code>exp(xmid)</code>: <code>xmid</code> is on the log scale, and <code>exp()</code> converts it back. Its confidence interval comes from the interval for <code>xmid</code>, converted in the same way:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(dnase_3pl)[[<span class="st">"xmid"</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4.406548</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">confint</span>(dnase_3pl)[<span class="st">"xmid"</span>, ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Waiting for profiling to be done...</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    2.5%    97.5% 
+3.748868 5.358861 </code></pre>
+</div>
+</div>
+<p>The optical density reaches half its maximum at a concentration of 4.41 (95% CI 3.75 to 5.36).</p>
+</section>
+<section id="step-4-draw-the-curve" class="level2">
+<h2 class="anchored" data-anchor-id="step-4-draw-the-curve">Step 4: Draw the curve</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>dnase_grid <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">conc =</span> <span class="dv">10</span><span class="sc">^</span><span class="fu">seq</span>(<span class="fu">log10</span>(<span class="fl">0.04</span>), <span class="fu">log10</span>(<span class="dv">13</span>), <span class="at">length.out =</span> <span class="dv">200</span>))</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>dnase_grid <span class="ot">&lt;-</span> dnase_grid <span class="sc">|&gt;</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">density =</span> <span class="fu">predict</span>(dnase_3pl, <span class="at">newdata =</span> dnase_grid))</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(dnase1, <span class="fu">aes</span>(<span class="at">x =</span> conc, <span class="at">y =</span> density)) <span class="sc">+</span></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#4b2479"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> dnase_grid, <span class="at">colour =</span> <span class="st">"#753bbd"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fu">exp</span>(<span class="fu">coef</span>(dnase_3pl)[[<span class="st">"xmid"</span>]]), <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"DNase ELISA standard curve, run 1"</span>,</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"DNase concentration (log scale)"</span>,</span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Optical density"</span>) <span class="sc">+</span></span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="guide-2_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>For a log axis, the grid needs to be evenly spaced on the log scale: <code>10^seq(log10(0.04), log10(13), length.out = 200)</code> makes 200 values from 0.04 to 13 that are evenly spaced as logarithms. The curve passes through both members of almost every pair of standards; the residuals are all smaller than 0.04.</p>
+</section>
+<section id="step-5-read-a-samples-concentration-from-the-curve" class="level2">
+<h2 class="anchored" data-anchor-id="step-5-read-a-samples-concentration-from-the-curve">Step 5: Read a sample’s concentration from the curve</h2>
+<p>Rearranging the logistic equation gives the log concentration for any optical density between 0 and <code>Asym</code>:</p>
+<blockquote class="blockquote">
+<p>log(concentration) = xmid − scal × log(Asym / OD − 1)</p>
+</blockquote>
+<p>For a sample on the same plate with an optical density of 0.9:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">coef</span>(dnase_3pl)</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>sample_od <span class="ot">&lt;-</span> <span class="fl">0.9</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(p[[<span class="st">"xmid"</span>]] <span class="sc">-</span> p[[<span class="st">"scal"</span>]] <span class="sc">*</span> <span class="fu">log</span>(p[[<span class="st">"Asym"</span>]] <span class="sc">/</span> sample_od <span class="sc">-</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.690866</code></pre>
+</div>
+</div>
+<p>The sample’s concentration is 2.69. Read concentrations only from standards run on the same plate, and only within the range of the standards: near the top and bottom of the curve, a small error in optical density becomes a large error in concentration.</p>
+</section>
+<section id="step-6-report-1" class="level2">
+<h2 class="anchored" data-anchor-id="step-6-report-1">Step 6: Report</h2>
+<blockquote class="blockquote">
+<p>A three-parameter logistic curve was fitted to the standards’ optical densities against log concentration with <code>nls()</code> in R; a four-parameter curve did not fit significantly better (<em>F</em>(1, 12) = 0.21, <em>p</em> = 0.66). The upper asymptote was 2.35 (95% CI 2.19 to 2.54), and the EC<sub>50</sub> was 4.41 (95% CI 3.75 to 5.36). The residual standard error was 0.019.</p>
+</blockquote>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Dose–response analysis in practice
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For pharmacological dose–response studies, especially with several compounds or replicate experiments, the specialist R package is <strong>drc</strong>, which fits these and related curves with less work and calculates EC<sub>50</sub>s and their ratios directly. The principles are the same as here.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="bacterial-growth-curves" class="level1">
+<h1>Bacterial growth curves</h1>
+<p>A bacterial culture inoculated into fresh medium typically passes through three phases: a <strong>lag phase</strong>, while the cells adjust and hardly divide; an <strong>exponential phase</strong>, when the population doubles at a steady rate; and a <strong>stationary phase</strong>, when nutrients run out and growth stops. Measured as optical density (OD) over time, the result is an S-shaped curve. The simplest model of it is the <strong>logistic</strong> curve, which growthcurver writes as</p>
+<blockquote class="blockquote">
+<p>N(t) = K / (1 + ((K − N<sub>0</sub>) / N<sub>0</sub>) × e<sup>−rt</sup>)</p>
+</blockquote>
+<p>where N(t) is the population size (here, the OD) at time t. Its parameters, and the other numbers growthcurver calculates from them, summarise the curve:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 78%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>In growthcurver</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>k</code></td>
+<td>The <strong>carrying capacity</strong>: the OD the culture levels off at, the maximum population the environment supports.</td>
+</tr>
+<tr class="even">
+<td><code>n0</code></td>
+<td>The population size (OD) at the start, as estimated by the curve.</td>
+</tr>
+<tr class="odd">
+<td><code>r</code></td>
+<td>The <strong>growth rate</strong> (per hour): how fast the population grows while it is still small, in the exponential phase.</td>
+</tr>
+<tr class="even">
+<td><code>t_gen</code></td>
+<td>The <strong>doubling time</strong> (or generation time), ln(2)/r: the shortest time the population takes to double. In the printed summary it is called <code>DT</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>t_mid</code></td>
+<td>The time of the curve’s <strong>inflection point</strong>, when the population reaches half its carrying capacity and is growing fastest.</td>
+</tr>
+<tr class="even">
+<td><code>auc_l</code></td>
+<td>The area under the fitted logistic curve, from the first time point to the last.</td>
+</tr>
+<tr class="odd">
+<td><code>auc_e</code></td>
+<td>The area under the observed data (“empirical”), calculated directly from the readings without using the model.</td>
+</tr>
+<tr class="even">
+<td><code>sigma</code></td>
+<td>The residual standard error: the typical distance of a reading from the fitted curve.</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>area under the curve</strong> (AUC) combines everything about a curve (how soon it starts, how fast it rises, how high it goes) into one number, the total growth over the experiment. Growth curves are often used to measure <strong>fitness</strong>, for example the cost to a bacterium of carrying a resistance gene or a plasmid. <strong>Relative fitness</strong> is usually expressed as a ratio, such as the growth rate or AUC of the strain of interest divided by that of the reference strain: 1 means equal fitness, below 1 a fitness cost, above 1 a benefit.</p>
+<p><strong>Example.</strong> Does carrying a tetracycline-resistance plasmid impose a fitness cost on <em>E. coli</em> growing without the antibiotic? <code>growth_data.csv</code> has the OD at 600 nm (OD<sub>600</sub>) of a wild-type strain and a plasmid-bearing strain, grown in antibiotic-free medium and measured every 30 minutes for 24 hours.</p>
+<section id="step-1-import-and-plot-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="step-1-import-and-plot-the-data">Step 1: Import and plot the data</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>growth <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/growth_data.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 49 Columns: 3
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+dbl (3): Time, WT_OD600, Plasmid_OD600
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(growth)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 49
+Columns: 3
+$ Time          &lt;dbl&gt; 0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5…
+$ WT_OD600      &lt;dbl&gt; 0.025, 0.021, 0.038, 0.052, 0.047, 0.050, 0.072, 0.080, …
+$ Plasmid_OD600 &lt;dbl&gt; 0.022, 0.023, 0.010, 0.023, 0.047, 0.043, 0.061, 0.063, …</code></pre>
+</div>
+</div>
+<p>There are 49 rows, one per time point from 0 to 24 hours, with the OD of each strain in its own column. To plot both curves, put them in one column with <code>pivot_longer()</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>growth_long <span class="ot">&lt;-</span> growth <span class="sc">|&gt;</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">c</span>(WT_OD600, Plasmid_OD600),</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>               <span class="at">names_to =</span> <span class="st">"strain"</span>, <span class="at">values_to =</span> <span class="st">"od"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">strain =</span> <span class="fu">factor</span>(strain,</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>                         <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"WT_OD600"</span>, <span class="st">"Plasmid_OD600"</span>),</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>                         <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Wild type"</span>, <span class="st">"Plasmid-bearing"</span>)))</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(growth_long, <span class="fu">aes</span>(<span class="at">x =</span> Time, <span class="at">y =</span> od, <span class="at">colour =</span> strain)) <span class="sc">+</span></span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Wild type"</span> <span class="ot">=</span> <span class="st">"#b48fe0"</span>,</span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a>                                 <span class="st">"Plasmid-bearing"</span> <span class="ot">=</span> <span class="st">"#4b2479"</span>)) <span class="sc">+</span></span>
+<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Growth of wild-type and plasmid-bearing E. coli"</span>,</span>
+<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Time (hours)"</span>, <span class="at">y =</span> <span class="fu">expression</span>(OD[<span class="dv">600</span>]), <span class="at">colour =</span> <span class="st">"Strain"</span>) <span class="sc">+</span></span>
+<span id="cb38-15"><a href="#cb38-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="guide-2_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pivot_longer(c(WT_OD600, Plasmid_OD600), ...)</code></td>
+<td>Stacks the two OD columns into one, <code>od</code>, with a column <code>strain</code> saying which strain each reading belongs to.</td>
+</tr>
+<tr class="even">
+<td><code>factor(strain, levels = ..., labels = ...)</code></td>
+<td>Makes <code>strain</code> a factor, with the wild type first, and gives the levels readable names for the legend.</td>
+</tr>
+<tr class="odd">
+<td><code>geom_point()</code> and <code>geom_line()</code></td>
+<td>Draws each reading, and joins the readings of each strain in time order.</td>
+</tr>
+<tr class="even">
+<td><code>expression(OD[600])</code></td>
+<td>Writes the axis label as OD with a subscript 600.</td>
+</tr>
+</tbody>
+</table>
+<p>Both cultures start at an OD of about 0.02. The wild type starts to rise after about 2 to 3 hours, grows fastest between about 5 and 10 hours, and levels off at an OD of about 0.50 to 0.57 from 12 hours. The plasmid-bearing strain rises later and more slowly, and levels off lower, at about 0.42 to 0.47, from about 16 hours. By eye, the plasmid costs the bacteria both speed and yield. The next step puts numbers on that.</p>
+</section>
+<section id="step-2-fit-logistic-curves" class="level2">
+<h2 class="anchored" data-anchor-id="step-2-fit-logistic-curves">Step 2: Fit logistic curves</h2>
+<p><code>SummarizeGrowth()</code> fits the logistic curve to one culture: give it the times and the ODs.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>wt_fit <span class="ot">&lt;-</span> <span class="fu">SummarizeGrowth</span>(growth<span class="sc">$</span>Time, growth<span class="sc">$</span>WT_OD600)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>plasmid_fit <span class="ot">&lt;-</span> <span class="fu">SummarizeGrowth</span>(growth<span class="sc">$</span>Time, growth<span class="sc">$</span>Plasmid_OD600)</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>wt_fit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Fit data to K / (1 + ((K - N0) / N0) * exp(-r * t)): 
+    K   N0  r
+  val:  0.527   0.01    0.556
+  Residual standard error: 0.01517827 on 46 degrees of freedom
+
+Other useful metrics:
+  DT    1 / DT  auc_l   auc_e
+  1.25  8e-01   8.87    8.86</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>plasmid_fit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Fit data to K / (1 + ((K - N0) / N0) * exp(-r * t)): 
+    K   N0  r
+  val:  0.437   0.012   0.407
+  Residual standard error: 0.01538923 on 46 degrees of freedom
+
+Other useful metrics:
+  DT    1 / DT  auc_l   auc_e
+  1.7   5.9e-01 6.65    6.65</code></pre>
+</div>
+</div>
+<p>Printing a fit shows K, N0 and r, the residual standard error, and the doubling time (<code>DT</code>), its reciprocal and the two areas under the curve. For all the results, look at the fit’s <code>vals</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>wt_fit<span class="sc">$</span>vals</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>k   k_se    k_p n0  n0_se   n0_p
+0.527   0.003   1e-64   0.01    0.001   7e-09
+
+r   r_se    r_p sigma   df  t_mid
+0.556   0.02    2e-30   0.015   46  7.148
+
+t_gen   auc_l   auc_e
+1.247   8.871   8.86</code></pre>
+</div>
+</div>
+<p><code>vals</code> also gives each parameter’s standard error and p-value (<code>k_se</code>, <code>k_p</code>, and so on), and <code>t_mid</code>. To pick out one value, add its name: <code>wt_fit$vals$r</code> is the wild type’s growth rate.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>growthcurver subtracts a background before fitting
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>By default, <code>SummarizeGrowth()</code> subtracts the <strong>lowest reading</strong> in each curve from every reading, to remove the background OD of the medium and the plate, so that the curve starts close to zero. The parameters describe the corrected data, which is why <code>k</code> (0.527 for the wild type) is a little below the highest OD you can see on the plot.</p>
+<p>This is quick, but it relies on a single reading. The plasmid-bearing strain’s lowest reading, 0.010 at 1 hour, is less than half of the readings either side of it (0.023), so it may be a misreading, and it is what gets subtracted. You can change the correction with the <code>bg_correct</code> argument: <code>bg_correct = "none"</code> fits the raw ODs, and <code>bg_correct = "blank", blank = ...</code> subtracts the readings of a blank well (medium with no bacteria), which is the best option if your plate has blanks. With <code>bg_correct = "none"</code>, every parameter changes a little (the growth rates become 0.510 and 0.388 per hour, for example), though the conclusions don’t. Decide on the correction before you look at the results, and say in your methods which one you used.</p>
+</div>
+</div>
+</section>
+<section id="step-3-compare-the-strains" class="level2">
+<h2 class="anchored" data-anchor-id="step-3-compare-the-strains">Step 3: Compare the strains</h2>
+<p>Collect the parameters side by side, and calculate the relative fitness of the plasmid-bearing strain:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>growth_results <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">strain =</span> <span class="fu">c</span>(<span class="st">"Wild type"</span>, <span class="st">"Plasmid-bearing"</span>),</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">k =</span> <span class="fu">c</span>(wt_fit<span class="sc">$</span>vals<span class="sc">$</span>k, plasmid_fit<span class="sc">$</span>vals<span class="sc">$</span>k),</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">r =</span> <span class="fu">c</span>(wt_fit<span class="sc">$</span>vals<span class="sc">$</span>r, plasmid_fit<span class="sc">$</span>vals<span class="sc">$</span>r),</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">t_gen =</span> <span class="fu">c</span>(wt_fit<span class="sc">$</span>vals<span class="sc">$</span>t_gen, plasmid_fit<span class="sc">$</span>vals<span class="sc">$</span>t_gen),</span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">t_mid =</span> <span class="fu">c</span>(wt_fit<span class="sc">$</span>vals<span class="sc">$</span>t_mid, plasmid_fit<span class="sc">$</span>vals<span class="sc">$</span>t_mid),</span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">auc_l =</span> <span class="fu">c</span>(wt_fit<span class="sc">$</span>vals<span class="sc">$</span>auc_l, plasmid_fit<span class="sc">$</span>vals<span class="sc">$</span>auc_l),</span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">auc_e =</span> <span class="fu">c</span>(wt_fit<span class="sc">$</span>vals<span class="sc">$</span>auc_e, plasmid_fit<span class="sc">$</span>vals<span class="sc">$</span>auc_e)</span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>growth_results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 7
+  strain              k     r t_gen t_mid auc_l auc_e
+  &lt;chr&gt;           &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1 Wild type       0.527 0.556  1.25  7.15  8.87  8.86
+2 Plasmid-bearing 0.437 0.407  1.70  8.70  6.65  6.65</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>plasmid_fit<span class="sc">$</span>vals<span class="sc">$</span>r <span class="sc">/</span> wt_fit<span class="sc">$</span>vals<span class="sc">$</span>r</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.7323247</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>plasmid_fit<span class="sc">$</span>vals<span class="sc">$</span>auc_l <span class="sc">/</span> wt_fit<span class="sc">$</span>vals<span class="sc">$</span>auc_l</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.7500015</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 18%">
+<col style="width: 22%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Wild type</th>
+<th>Plasmid-bearing</th>
+<th>Plasmid ÷ wild type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Carrying capacity, k</td>
+<td>0.527</td>
+<td>0.437</td>
+<td>0.83</td>
+</tr>
+<tr class="even">
+<td>Growth rate, r (per hour)</td>
+<td>0.556</td>
+<td>0.407</td>
+<td>0.73</td>
+</tr>
+<tr class="odd">
+<td>Doubling time, t_gen (hours)</td>
+<td>1.25</td>
+<td>1.70</td>
+<td>1.37</td>
+</tr>
+<tr class="even">
+<td>Time of fastest growth, t_mid (hours)</td>
+<td>7.1</td>
+<td>8.7</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Area under the curve, auc_l</td>
+<td>8.87</td>
+<td>6.65</td>
+<td>0.75</td>
+</tr>
+</tbody>
+</table>
+<p>On every measure the plasmid-bearing strain does worse. It grows more slowly (a doubling time 37% longer), reaches its fastest growth about one and a half hours later, and levels off 17% lower. Its relative fitness is 0.73 by growth rate and 0.75 by area under the curve: carrying the plasmid costs about a quarter of the strain’s growth, in medium without the antibiotic.</p>
+<p>The two areas under the curve, <code>auc_l</code> and <code>auc_e</code>, agree closely for both strains (8.87 and 8.86; 6.65 and 6.65). That is a sign that the logistic curve fits well. When they disagree, the curve doesn’t describe the data, and <code>auc_e</code>, which doesn’t depend on the model, is the safer one to use.</p>
+</section>
+<section id="step-4-check-the-fit" class="level2">
+<h2 class="anchored" data-anchor-id="step-4-check-the-fit">Step 4: Check the fit</h2>
+<p>As for any fitted curve, draw it over the data and look at the residuals. The fit stores the data it used (after the background correction) in <code>$data</code>, as <code>t</code> and <code>N</code>, and <code>predict()</code> on its <code>$model</code> gives the fitted values:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>growth_check <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(<span class="at">strain =</span> <span class="st">"Wild type"</span>,</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">time =</span> wt_fit<span class="sc">$</span>data<span class="sc">$</span>t, <span class="at">od =</span> wt_fit<span class="sc">$</span>data<span class="sc">$</span>N,</span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">fitted =</span> <span class="fu">predict</span>(wt_fit<span class="sc">$</span>model)),</span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(<span class="at">strain =</span> <span class="st">"Plasmid-bearing"</span>,</span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a>         <span class="at">time =</span> plasmid_fit<span class="sc">$</span>data<span class="sc">$</span>t, <span class="at">od =</span> plasmid_fit<span class="sc">$</span>data<span class="sc">$</span>N,</span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a>         <span class="at">fitted =</span> <span class="fu">predict</span>(plasmid_fit<span class="sc">$</span>model))</span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb51-9"><a href="#cb51-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">residual =</span> od <span class="sc">-</span> fitted,</span>
+<span id="cb51-10"><a href="#cb51-10" aria-hidden="true" tabindex="-1"></a>         <span class="at">strain =</span> <span class="fu">factor</span>(strain, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Wild type"</span>, <span class="st">"Plasmid-bearing"</span>)))</span>
+<span id="cb51-11"><a href="#cb51-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-12"><a href="#cb51-12" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(growth_check, <span class="fu">aes</span>(<span class="at">x =</span> time)) <span class="sc">+</span></span>
+<span id="cb51-13"><a href="#cb51-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">y =</span> od), <span class="at">colour =</span> <span class="st">"#b48fe0"</span>) <span class="sc">+</span></span>
+<span id="cb51-14"><a href="#cb51-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> fitted), <span class="at">colour =</span> <span class="st">"#4b2479"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb51-15"><a href="#cb51-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> strain) <span class="sc">+</span></span>
+<span id="cb51-16"><a href="#cb51-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Logistic fits"</span>, <span class="at">x =</span> <span class="st">"Time (hours)"</span>,</span>
+<span id="cb51-17"><a href="#cb51-17" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"OD (lowest reading subtracted)"</span>) <span class="sc">+</span></span>
+<span id="cb51-18"><a href="#cb51-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="guide-2_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(growth_check, <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> residual)) <span class="sc">+</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#753bbd"</span>) <span class="sc">+</span></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> strain) <span class="sc">+</span></span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Residuals"</span>, <span class="at">x =</span> <span class="st">"Time (hours)"</span>, <span class="at">y =</span> <span class="st">"Observed - fitted OD"</span>) <span class="sc">+</span></span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="guide-2_files/figure-html/unnamed-chunk-20-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>wt_fit$data$t</code>, <code>wt_fit$data$N</code></td>
+<td>The times and the background-corrected ODs that the curve was fitted to.</td>
+</tr>
+<tr class="even">
+<td><code>predict(wt_fit$model)</code></td>
+<td>The fitted OD at each of those times.</td>
+</tr>
+<tr class="odd">
+<td><code>bind_rows()</code></td>
+<td>Stacks the two strains’ tibbles into one, so that ggplot can draw them side by side with <code>facet_wrap(~ strain)</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>For both strains the curve runs through the middle of the points from start to finish, and the residuals are scattered evenly on both sides of zero, with no long runs above or below the line. The largest residual is about 0.03 OD units, and the residual standard error is 0.015 for both strains. The logistic curve is a good description of both cultures. Real growth curves often fit less well, because many cultures have a longer lag phase than the logistic model allows, or keep growing slowly after the main rise: the residuals then run in long blocks of the same sign, as you’ll see in the workbook. growthcurver’s own <code>plot(wt_fit)</code> draws a quick version of the first plot in base R.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>One curve per strain is not enough for a test
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The standard errors and p-values in <code>vals</code> describe how well the curve fits one culture’s readings; they say nothing about how much the result would vary between cultures. To show that two strains really differ, grow several independent cultures of each (<strong>biological replicates</strong>), fit a curve to each, and compare the parameters between strains, for example with a t-test on the growth rates (week 4). The tetracycline data in the workbook have four replicates for this reason.</p>
+</div>
+</div>
+</section>
+<section id="step-5-report" class="level2">
+<h2 class="anchored" data-anchor-id="step-5-report">Step 5: Report</h2>
+<blockquote class="blockquote">
+<p>Logistic growth curves were fitted to OD<sub>600</sub> readings taken every 30 minutes for 24 hours, using the growthcurver package in R (lowest reading subtracted as background). The plasmid-bearing strain grew more slowly than the wild type (growth rate 0.41 vs 0.56 per hour; doubling time 1.70 vs 1.25 hours), reached its maximum growth rate later (8.7 vs 7.1 hours) and had a lower carrying capacity (OD 0.44 vs 0.53). Its relative fitness was 0.73 by growth rate and 0.75 by area under the curve, indicating a fitness cost of about 25% in antibiotic-free medium. The logistic model fitted both curves closely (residual standard error 0.015 OD units, with no systematic pattern in the residuals). As each strain was represented by a single culture, these differences could not be tested statistically.</p>
+</blockquote>
+</section>
+</section>
+<section id="when-nls-wont-fit" class="level1">
+<h1>When <code>nls()</code> won’t fit</h1>
+<p><code>nls()</code> can stop with an error instead of an answer. The common ones:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 35%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Message</th>
+<th>Usual cause</th>
+<th>What to try</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“singular gradient”</td>
+<td>Starting values too far from the answer, or a model with more parameters than the data can pin down</td>
+<td>Better starting values, read from the plot; a self-starting function; a simpler model</td>
+</tr>
+<tr class="even">
+<td>“step factor … reduced below ‘minFactor’”</td>
+<td>The search got lost</td>
+<td>Better starting values</td>
+</tr>
+<tr class="odd">
+<td>“number of iterations exceeded maximum”</td>
+<td>Slow convergence, often from poor starting values</td>
+<td>Better starting values; <code>control = nls.control(maxiter = 200)</code></td>
+</tr>
+<tr class="even">
+<td>“missing value or an infinity produced”</td>
+<td>The formula produced an impossible value, such as the log of 0 or of a negative number</td>
+<td>Check for zeros before taking logs; check the data for missing values</td>
+</tr>
+</tbody>
+</table>
+<p>If a model still won’t fit, ask whether it’s the right model: a Michaelis–Menten curve can’t be fitted to data that never level off, and a logistic curve can’t be fitted to a culture that never grew.</p>
+</section>
+<section id="choosing-a-curve" class="level1">
+<h1>Choosing a curve</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 30%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Model</th>
+<th>R</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>How does an enzyme’s rate depend on substrate concentration?</td>
+<td>Michaelis–Menten</td>
+<td><code>nls(y ~ SSmicmen(x, Vm, K))</code></td>
+</tr>
+<tr class="even">
+<td>What dose gives half the maximum response?</td>
+<td>Logistic on log dose (3 or 4 parameters)</td>
+<td><code>nls(y ~ SSlogis(log(x), Asym, xmid, scal))</code> or <code>SSfpl()</code></td>
+</tr>
+<tr class="odd">
+<td>What is a sample’s concentration in an assay?</td>
+<td>A standard curve, used backwards</td>
+<td>As above, then rearrange the equation</td>
+</tr>
+<tr class="even">
+<td>How fast does a culture grow, and how far?</td>
+<td>Logistic growth</td>
+<td>growthcurver’s <code>SummarizeGrowth()</code>, or <code>SSlogis()</code></td>
+</tr>
+<tr class="odd">
+<td>Does a measurement change steadily with another?</td>
+<td>Straight line</td>
+<td><code>lm()</code> (Guide to R 08)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="summary" class="level1">
+<h1>Summary</h1>
+<ul>
+<li>Fit the curve the biology predicts, so that its parameters mean something: V<sub>max</sub> and K<sub>m</sub>, an EC<sub>50</sub>, a carrying capacity and a growth rate.</li>
+<li><code>nls()</code> fits a curve by least squares, starting from guesses. Read starting values from a plot, or use a self-starting function (<code>SSmicmen()</code>, <code>SSlogis()</code>, <code>SSfpl()</code>).</li>
+<li>Give each parameter with a confidence interval from <code>confint()</code>.</li>
+<li>Always draw the fitted curve over the data, and plot the residuals: a curve can have small residuals and still be the wrong shape.</li>
+<li>Compare nested models (such as 3- and 4-parameter logistic curves) with <code>anova()</code>, and use the simpler one unless the extra parameter is needed.</li>
+<li>Fit dose–response curves to log dose, and read sample concentrations from a standard curve only within the range of the standards on the same plate.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../weeks/05-relationships/prep-2.html" class="pagination-link" aria-label="Session 2 · Before the session">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Session 2 · Before the session</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../weeks/05-relationships/workbook-2.html" class="pagination-link" aria-label="Session 2 · Workbook">
+        <span class="nav-page-text">Session 2 · Workbook</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>R for Biomedical Science · 2026/27</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

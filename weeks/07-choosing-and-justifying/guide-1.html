@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Guide to R 12: Choosing and justifying a test – R for Biomedical Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../weeks/07-choosing-and-justifying/workbook-1.html" rel="next">
+<link href="../../weeks/07-choosing-and-justifying/prep.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-a1f79b07cc658047d019327afef43822.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../weeks/07-choosing-and-justifying/index.html">Week 7 · Choosing and justifying (online)</a></li><li class="breadcrumb-item"><a href="../../weeks/07-choosing-and-justifying/guide-1.html">Workshop · Guide</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">R for Biomedical Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 1 · Getting started</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 2 · Getting data into shape</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 3 · When things go wrong (online)</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/prep.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before the workshop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/workbook.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/clinic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Drop-in clinic</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 4 · Comparing groups</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 5 · Relationships</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 6 · Categorical outcomes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 7 · Choosing and justifying (online)</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/prep.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before the workshop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/guide-1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Workshop · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workshop · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis plan · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis plan · Template</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 8 · Time to event, and the whole process</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/prep.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before session 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 9 · On your own</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/09-on-your-own/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/09-on-your-own/self-check.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Assessment self-check</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/09-on-your-own/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Common problems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/09-on-your-own/workbook.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Progress log</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true">
+ <span class="menu-text">Reference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/startup-troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Guide to R 00: Start-up and troubleshooting</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#packages-and-data" id="toc-packages-and-data" class="nav-link active" data-scroll-target="#packages-and-data">Packages and data</a></li>
+  <li><a href="#choosing-a-test" id="toc-choosing-a-test" class="nav-link" data-scroll-target="#choosing-a-test">Choosing a test</a>
+  <ul class="collapse">
+  <li><a href="#three-questions" id="toc-three-questions" class="nav-link" data-scroll-target="#three-questions">Three questions</a></li>
+  <li><a href="#checking-the-assumptions-and-deciding" id="toc-checking-the-assumptions-and-deciding" class="nav-link" data-scroll-target="#checking-the-assumptions-and-deciding">Checking the assumptions, and deciding</a></li>
+  </ul></li>
+  <li><a href="#effect-sizes" id="toc-effect-sizes" class="nav-link" data-scroll-target="#effect-sizes">Effect sizes</a></li>
+  <li><a href="#worked-example-lactate-and-sepsis" id="toc-worked-example-lactate-and-sepsis" class="nav-link" data-scroll-target="#worked-example-lactate-and-sepsis">Worked example: lactate and sepsis</a>
+  <ul class="collapse">
+  <li><a href="#step-1-the-question-and-the-hypotheses" id="toc-step-1-the-question-and-the-hypotheses" class="nav-link" data-scroll-target="#step-1-the-question-and-the-hypotheses">Step 1: The question and the hypotheses</a></li>
+  <li><a href="#step-2-import-and-check-the-data" id="toc-step-2-import-and-check-the-data" class="nav-link" data-scroll-target="#step-2-import-and-check-the-data">Step 2: Import and check the data</a></li>
+  <li><a href="#step-3-describe-the-groups" id="toc-step-3-describe-the-groups" class="nav-link" data-scroll-target="#step-3-describe-the-groups">Step 3: Describe the groups</a></li>
+  <li><a href="#step-4-plot-the-data" id="toc-step-4-plot-the-data" class="nav-link" data-scroll-target="#step-4-plot-the-data">Step 4: Plot the data</a></li>
+  <li><a href="#step-5-examine-the-assumptions" id="toc-step-5-examine-the-assumptions" class="nav-link" data-scroll-target="#step-5-examine-the-assumptions">Step 5: Examine the assumptions</a></li>
+  <li><a href="#step-6-choose-and-justify-the-test" id="toc-step-6-choose-and-justify-the-test" class="nav-link" data-scroll-target="#step-6-choose-and-justify-the-test">Step 6: Choose, and justify, the test</a></li>
+  <li><a href="#step-7-run-the-test-with-its-effect-size" id="toc-step-7-run-the-test-with-its-effect-size" class="nav-link" data-scroll-target="#step-7-run-the-test-with-its-effect-size">Step 7: Run the test, with its effect size</a></li>
+  <li><a href="#step-8-sensitivity-analysis" id="toc-step-8-sensitivity-analysis" class="nav-link" data-scroll-target="#step-8-sensitivity-analysis">Step 8: Sensitivity analysis</a></li>
+  <li><a href="#step-9-interpret-the-size-direction-and-uncertainty" id="toc-step-9-interpret-the-size-direction-and-uncertainty" class="nav-link" data-scroll-target="#step-9-interpret-the-size-direction-and-uncertainty">Step 9: Interpret the size, direction and uncertainty</a></li>
+  <li><a href="#step-10-report" id="toc-step-10-report" class="nav-link" data-scroll-target="#step-10-report">Step 10: Report</a></li>
+  </ul></li>
+  <li><a href="#a-second-example-birth-weight-and-smoking" id="toc-a-second-example-birth-weight-and-smoking" class="nav-link" data-scroll-target="#a-second-example-birth-weight-and-smoking">A second example: birth weight and smoking</a></li>
+  <li><a href="#errors-or-unusual-but-real" id="toc-errors-or-unusual-but-real" class="nav-link" data-scroll-target="#errors-or-unusual-but-real">Errors, or unusual but real?</a></li>
+  <li><a href="#common-mistakes" id="toc-common-mistakes" class="nav-link" data-scroll-target="#common-mistakes">Common mistakes</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="guide-1.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../weeks/07-choosing-and-justifying/index.html">Week 7 · Choosing and justifying (online)</a></li><li class="breadcrumb-item"><a href="../../weeks/07-choosing-and-justifying/guide-1.html">Workshop · Guide</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Guide to R 12: Choosing and justifying a test</h1>
+<p class="subtitle lead">R for Biomedical Science · Leeds Beckett University</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How to use this guide
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This guide is your reference for the week 7 workshop. It brings together the methods from Guides to R 06 to 11 and adds the two things that turn a test into an analysis: a <strong>justified choice</strong> of method, made after looking at the data but before looking at any p-values, and an <strong>effect size</strong> with a confidence interval, so that the reader knows how big the difference is, not just whether there is one. Both are what your data analysis assessment asks for. The guide works through one comparison from start to finish, then a shorter second one, and ends with how to tell data-entry errors from real but unusual values. Every piece of output on this page was produced by running the code when the page was built.</p>
+</div>
+</div>
+<section id="packages-and-data" class="level2">
+<h2 class="anchored" data-anchor-id="packages-and-data">Packages and data</h2>
+<p>This guide uses the tidyverse and <strong>car</strong> (for Levene’s test), which you installed in week 4.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(car)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The examples use <code>sepsis_data.csv</code> from week 6 (it’s in the week 7 student pack as well) and <code>birthwt</code>, a dataset that comes with the MASS package, which is installed with R.</p>
+</section>
+<section id="choosing-a-test" class="level1">
+<h1>Choosing a test</h1>
+<section id="three-questions" class="level2">
+<h2 class="anchored" data-anchor-id="three-questions">Three questions</h2>
+<ol type="1">
+<li><strong>What kind of question is it?</strong> A <strong>difference</strong> between groups, a <strong>relationship</strong> between two variables, or a <strong>prediction</strong> of an outcome from several variables? Write the question down, as precisely as you can, before you look at the data: “Does serum lactate differ between patients with and without sepsis?”</li>
+<li><strong>What type is the outcome?</strong> A <strong>measurement</strong> (roughly normal, or skewed), an <strong>ordinal</strong> score, or a <strong>category</strong>?</li>
+<li><strong>Are the observations independent or paired?</strong> Different individuals in each group, or the same individuals measured more than once?</li>
+</ol>
+<p>The answers point to a test:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 14%">
+<col style="width: 20%">
+<col style="width: 25%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Outcome</th>
+<th>Test</th>
+<th>R</th>
+<th>Effect size to report</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Two independent groups</td>
+<td>Roughly normal</td>
+<td>Welch’s t-test (Guide to R 06)</td>
+<td><code>t.test(y ~ group)</code></td>
+<td>Mean difference with 95% CI; Cohen’s d</td>
+</tr>
+<tr class="even">
+<td>Two independent groups</td>
+<td>Skewed, or ordinal</td>
+<td>Mann–Whitney U test</td>
+<td><code>wilcox.test(y ~ group, exact = FALSE, conf.int = TRUE)</code></td>
+<td>Medians (IQR); location shift with 95% CI</td>
+</tr>
+<tr class="odd">
+<td>Two paired measurements</td>
+<td>Differences roughly normal</td>
+<td>Paired t-test</td>
+<td><code>t.test(after, before, paired = TRUE)</code></td>
+<td>Mean change with 95% CI</td>
+</tr>
+<tr class="even">
+<td>Two paired measurements</td>
+<td>Differences skewed, or ordinal</td>
+<td>Wilcoxon signed-rank test</td>
+<td><code>wilcox.test(after, before, paired = TRUE, exact = FALSE, conf.int = TRUE)</code></td>
+<td>Median change; location shift with 95% CI</td>
+</tr>
+<tr class="odd">
+<td>Three or more independent groups</td>
+<td>Roughly normal</td>
+<td>One-way ANOVA, then Tukey (Guide to R 07)</td>
+<td><code>aov()</code>, <code>TukeyHSD()</code></td>
+<td>Pairwise differences with CIs</td>
+</tr>
+<tr class="even">
+<td>Three or more independent groups</td>
+<td>Skewed, or ordinal</td>
+<td>Kruskal–Wallis, then pairwise Wilcoxon</td>
+<td><code>kruskal.test()</code>, <code>pairwise.wilcox.test()</code></td>
+<td>Medians (IQR)</td>
+</tr>
+<tr class="odd">
+<td>Three or more time points, same individuals</td>
+<td>Roughly normal; skewed or ordinal</td>
+<td>Repeated-measures ANOVA; Friedman</td>
+<td><code>aov_ez()</code> (afex); <code>friedman.test()</code></td>
+<td>Mean changes with CIs</td>
+</tr>
+<tr class="even">
+<td>Two categorical variables</td>
+<td>Counts</td>
+<td>Chi-square or Fisher’s test (Guide to R 10)</td>
+<td><code>chisq.test()</code>, <code>fisher.test()</code></td>
+<td>Percentages; risk difference, relative risk or odds ratio with CI</td>
+</tr>
+<tr class="odd">
+<td>One categorical variable against expected proportions</td>
+<td>Counts</td>
+<td>Goodness-of-fit test</td>
+<td><code>chisq.test(counts, p = ...)</code></td>
+<td>Observed against expected counts</td>
+</tr>
+<tr class="even">
+<td>Relationship between two measurements</td>
+<td>Roughly normal; skewed or ordinal</td>
+<td>Pearson’s; Spearman’s or Kendall’s correlation (Guide to R 08)</td>
+<td><code>cor.test()</code></td>
+<td>r (with CI), ρ or τ</td>
+</tr>
+<tr class="odd">
+<td>A measurement predicted from one or more variables</td>
+<td>Roughly normal residuals</td>
+<td>Linear regression (Guide to R 08)</td>
+<td><code>lm()</code></td>
+<td>Slopes with CIs; R<sup>2</sup></td>
+</tr>
+<tr class="even">
+<td>A yes/no outcome predicted from one or more variables</td>
+<td>Yes/no</td>
+<td>Logistic regression (Guide to R 11)</td>
+<td><code>glm(..., family = binomial)</code></td>
+<td>Adjusted odds ratios with CIs; AUC; calibration</td>
+</tr>
+</tbody>
+</table>
+<p>Curves (enzyme kinetics, growth, dose–response) need non-linear regression (Guide to R 09), and time to an event, such as death or relapse, needs survival analysis (week 8).</p>
+</section>
+<section id="checking-the-assumptions-and-deciding" class="level2">
+<h2 class="anchored" data-anchor-id="checking-the-assumptions-and-deciding">Checking the assumptions, and deciding</h2>
+<p>The table gives the usual choice, but the final decision comes from looking at the data. The checks, and what to do if one fails:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Assumption</th>
+<th>How to check</th>
+<th>If it fails</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Independence</td>
+<td>The study design: one row per individual, unrelated individuals</td>
+<td>Use a paired or repeated-measures method, or a model that allows for the clustering</td>
+</tr>
+<tr class="even">
+<td>Roughly normal within each group (t-tests, ANOVA)</td>
+<td>Histograms or boxplots and Q–Q plots for each group; the Shapiro–Wilk test as a supporting check</td>
+<td>Use the rank-based equivalent (Mann–Whitney, Wilcoxon, Kruskal–Wallis), or transform the data (for example, take logs of a right-skewed measurement)</td>
+</tr>
+<tr class="odd">
+<td>Equal spread (Student’s t-test, ANOVA)</td>
+<td>Compare the SDs; Levene’s test</td>
+<td>Use Welch’s t-test (the default in <code>t.test()</code>) or Welch’s ANOVA (<code>oneway.test()</code>)</td>
+</tr>
+<tr class="even">
+<td>Large enough expected counts (chi-square)</td>
+<td><code>chisq.test(...)$expected</code></td>
+<td>Fisher’s exact test</td>
+</tr>
+<tr class="odd">
+<td>No dominating extreme values</td>
+<td>Boxplots; sorting the data</td>
+<td>First decide whether each is an error or real (see the last section). If real, use a rank-based method or report a sensitivity analysis</td>
+</tr>
+</tbody>
+</table>
+<p>Four points of judgement come up again and again:</p>
+<ul>
+<li><strong>The Shapiro–Wilk test is a guide, not a gatekeeper.</strong> With small groups it often misses real skew; with large groups it flags departures too small to matter. Look at the plots. With 30 or more in each group, t-tests cope well with moderate skew, because the sample means are close to normally distributed even when the data aren’t. Strong skew or a few extreme values are still a reason to prefer a rank-based test.</li>
+<li><strong>Choose the method before you see the p-value.</strong> If you run several tests and report the one that gives the answer you like, the p-value is meaningless. Decide from the question, the design and the plots, write down why, and then run the test. If a second reasonable method gives a different answer, report the one you chose and mention the other as a sensitivity analysis.</li>
+<li><strong>Paired or independent depends on the design, not on the data.</strong> If the same individuals were measured twice, the measurements are paired, and an independent-groups test is wrong however the numbers look (the pre-workshop page shows how badly).</li>
+<li><strong>Student’s or Welch’s t-test?</strong> Week 4 followed the traditional rule: Student’s t-test if Levene’s test is non-significant, Welch’s if it is significant. It also explained why many statisticians now use Welch’s every time: it loses almost nothing when the spreads are equal, and Levene’s test can miss real differences in spread. This guide follows that advice, so Levene’s test is reported as a description of the spread, not used to choose between the two. Either approach is acceptable if you say which you used and why.</li>
+</ul>
+</section>
+</section>
+<section id="effect-sizes" class="level1">
+<h1>Effect sizes</h1>
+<p>A p-value answers “is there evidence of a difference?”. It doesn’t answer “how big is the difference?”, which is usually the more important question, and a p-value of 0.04 can come from a trivial difference in a huge sample or a large one in a small sample. An <strong>effect size</strong> answers it, and its <strong>confidence interval</strong> shows how precisely it’s known.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 45%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kind of effect size</th>
+<th>What it is</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Mean difference</strong></td>
+<td>The difference between the group means, in the original units (mmHg, g, mmol/L)</td>
+<td>With a t-test. The clearest effect size: readers can judge whether it matters clinically.</td>
+</tr>
+<tr class="even">
+<td><strong>Cohen’s d</strong></td>
+<td>The mean difference divided by the pooled standard deviation</td>
+<td>Alongside the mean difference, to compare effects measured in different units. Rough markers: 0.2 small, 0.5 medium, 0.8 large.</td>
+</tr>
+<tr class="odd">
+<td><strong>Location shift</strong></td>
+<td>R’s estimate of how far one group’s values are shifted relative to the other’s, from <code>wilcox.test(..., conf.int = TRUE)</code></td>
+<td>With a Mann–Whitney or Wilcoxon test, together with the medians and IQRs.</td>
+</tr>
+<tr class="even">
+<td><strong>Probability of superiority</strong></td>
+<td>The probability that a randomly chosen individual from one group has a higher value than one from the other</td>
+<td>With a Mann–Whitney test: it’s easy to explain. 0.5 means no difference.</td>
+</tr>
+<tr class="odd">
+<td><strong>Risk difference, relative risk, odds ratio</strong></td>
+<td>Guide to R 10</td>
+<td>For yes/no outcomes in two groups.</td>
+</tr>
+<tr class="even">
+<td><strong>Correlation coefficient, regression slope, odds ratio from a model</strong></td>
+<td>Guides to R 08 and 11</td>
+<td>For relationships and predictions.</td>
+</tr>
+</tbody>
+</table>
+<p>A confidence interval that includes “no difference” (0 for a difference, 1 for a ratio) matches a non-significant test. But the interval says more than the test: a narrow interval around 0 is evidence that any difference is small, while a wide one that includes both 0 and large values means the study can’t tell.</p>
+</section>
+<section id="worked-example-lactate-and-sepsis" class="level1">
+<h1>Worked example: lactate and sepsis</h1>
+<p>This example follows the steps your assessment’s two-group question asks for: state the hypotheses, describe and plot the data, examine the assumptions, choose and justify a test, report the result with an effect size, and interpret its size, direction and uncertainty.</p>
+<section id="step-1-the-question-and-the-hypotheses" class="level2">
+<h2 class="anchored" data-anchor-id="step-1-the-question-and-the-hypotheses">Step 1: The question and the hypotheses</h2>
+<p><strong>Does serum lactate differ between patients with and without sepsis?</strong> The outcome, lactate (mmol/L), is a measurement; there are two independent groups of patients.</p>
+<ul>
+<li><strong>Null hypothesis (H<sub>0</sub>)</strong>: lactate does not differ between patients with and without sepsis.</li>
+<li><strong>Alternative hypothesis (H<sub>1</sub>)</strong>: lactate differs between the two groups (in either direction: the test is two-sided).</li>
+</ul>
+</section>
+<section id="step-2-import-and-check-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="step-2-import-and-check-the-data">Step 2: Import and check the data</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>sepsis <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/sepsis_data.csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Sepsis =</span> <span class="fu">factor</span>(Sepsis, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"No"</span>, <span class="st">"Yes"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 300 Columns: 4
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (1): Sepsis
+dbl (3): ID, WCC, Lactate
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sepsis <span class="sc">|&gt;</span> <span class="fu">count</span>(Sepsis)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  Sepsis     n
+  &lt;fct&gt;  &lt;int&gt;
+1 No        77
+2 Yes      223</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(sepsis<span class="sc">$</span>Lactate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  0.900   1.617   2.010   2.108   2.380   5.340 </code></pre>
+</div>
+</div>
+<p>There are 300 patients (223 with sepsis, 77 without) and no missing lactate values. The values run from 0.90 to 5.34 mmol/L, all physiologically plausible, so there’s nothing to correct.</p>
+</section>
+<section id="step-3-describe-the-groups" class="level2">
+<h2 class="anchored" data-anchor-id="step-3-describe-the-groups">Step 3: Describe the groups</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>sepsis <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Sepsis) <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">mean =</span> <span class="fu">mean</span>(Lactate),</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">sd =</span> <span class="fu">sd</span>(Lactate),</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>            <span class="at">median =</span> <span class="fu">median</span>(Lactate),</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">q1 =</span> <span class="fu">quantile</span>(Lactate, <span class="fl">0.25</span>),</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">q3 =</span> <span class="fu">quantile</span>(Lactate, <span class="fl">0.75</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 7
+  Sepsis     n  mean    sd median    q1    q3
+  &lt;fct&gt;  &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1 No        77  1.86 0.484   1.85  1.48  2.18
+2 Yes      223  2.19 0.744   2.05  1.69  2.46</code></pre>
+</div>
+</div>
+<p><code>quantile(Lactate, 0.25)</code> and <code>quantile(Lactate, 0.75)</code> are the lower and upper quartiles: half of each group’s values lie between them (the <strong>interquartile range</strong>, IQR).</p>
+<p>The patients with sepsis have a higher median lactate (2.05 mmol/L, IQR 1.69 to 2.46) than those without (1.85 mmol/L, IQR 1.48 to 2.18). In the sepsis group the mean (2.19) is well above the median, a sign of right skew.</p>
+</section>
+<section id="step-4-plot-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="step-4-plot-the-data">Step 4: Plot the data</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sepsis, <span class="fu">aes</span>(<span class="at">x =</span> Sepsis, <span class="at">y =</span> Lactate)) <span class="sc">+</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">"#e4d8f4"</span>, <span class="at">colour =</span> <span class="st">"#4b2479"</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">colour =</span> <span class="st">"#753bbd"</span>) <span class="sc">+</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Sepsis"</span>, <span class="at">y =</span> <span class="st">"Serum lactate (mmol/L)"</span>) <span class="sc">+</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="guide-1_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 62%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>geom_boxplot(outlier.shape = NA)</code></td>
+<td>Draws the boxes without their separate outlier points, because <code>geom_jitter()</code> draws every patient anyway (otherwise the outliers would appear twice).</td>
+</tr>
+<tr class="even">
+<td><code>geom_jitter(width = 0.15, alpha = 0.4)</code></td>
+<td>Every patient as a point, spread a little sideways so that they don’t overlap, and partly transparent.</td>
+</tr>
+</tbody>
+</table>
+<p>The two groups overlap heavily. The sepsis group has a long upper tail: a dozen patients have lactates above 3.6 mmol/L, up to 5.34.</p>
+</section>
+<section id="step-5-examine-the-assumptions" class="level2">
+<h2 class="anchored" data-anchor-id="step-5-examine-the-assumptions">Step 5: Examine the assumptions</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>sepsis <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Sepsis) <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">shapiro_p =</span> <span class="fu">shapiro.test</span>(Lactate)<span class="sc">$</span>p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  Sepsis shapiro_p
+  &lt;fct&gt;      &lt;dbl&gt;
+1 No      3.35e- 1
+2 Yes     2.62e-10</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sepsis, <span class="fu">aes</span>(<span class="at">sample =</span> Lactate)) <span class="sc">+</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>(<span class="at">colour =</span> <span class="st">"#753bbd"</span>) <span class="sc">+</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq_line</span>() <span class="sc">+</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Sepsis) <span class="sc">+</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="guide-1_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">leveneTest</span>(Lactate <span class="sc">~</span> Sepsis, <span class="at">data =</span> sepsis)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Levene's Test for Homogeneity of Variance (center = median)
+       Df F value  Pr(&gt;F)  
+group   1  5.3299 0.02165 *
+      298                  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<ul>
+<li><strong>Normality.</strong> The patients without sepsis are consistent with a normal distribution (Shapiro–Wilk <em>p</em> = 0.34), and their Q–Q plot is close to the line. The sepsis group is clearly right-skewed: the Q–Q plot curves upwards at the right, and the Shapiro–Wilk test is highly significant (<em>p</em> &lt; 0.001).</li>
+<li><strong>Spread.</strong> The SDs are 0.48 and 0.74 mmol/L, and Levene’s test is significant (<em>F</em>(1, 298) = 5.33, <em>p</em> = 0.022): the sepsis group is more variable.</li>
+<li><strong>Independence.</strong> Each patient appears once, and the groups are different patients.</li>
+</ul>
+</section>
+<section id="step-6-choose-and-justify-the-test" class="level2">
+<h2 class="anchored" data-anchor-id="step-6-choose-and-justify-the-test">Step 6: Choose, and justify, the test</h2>
+<p>The groups are independent, so the choice is between Welch’s t-test and the Mann–Whitney U test. <strong>The Mann–Whitney test is the better choice here</strong>: the sepsis group is clearly right-skewed with a long upper tail, the extreme values are plausible and must stay in, and the mean of a skewed distribution is pulled up by its tail, so a difference in medians and ranks describes “typical” patients better. Welch’s t-test would be a defensible alternative, because both groups are large and it doesn’t assume equal spread, so it’s reported below as a sensitivity analysis. (A justification like this one, written before the result, is what the assessment asks for.)</p>
+</section>
+<section id="step-7-run-the-test-with-its-effect-size" class="level2">
+<h2 class="anchored" data-anchor-id="step-7-run-the-test-with-its-effect-size">Step 7: Run the test, with its effect size</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wilcox.test</span>(Lactate <span class="sc">~</span> Sepsis, <span class="at">data =</span> sepsis, <span class="at">exact =</span> <span class="cn">FALSE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Wilcoxon rank sum test with continuity correction
+
+data:  Lactate by Sepsis
+W = 6422, p-value = 0.0009808
+alternative hypothesis: true location shift is not equal to 0
+95 percent confidence interval:
+ -0.3900166 -0.0999415
+sample estimates:
+difference in location 
+            -0.2400408 </code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 70%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Lactate ~ Sepsis</code></td>
+<td>Lactate compared between the levels of <code>Sepsis</code>. The first level, <code>No</code>, is the first group.</td>
+</tr>
+<tr class="even">
+<td><code>exact = FALSE</code></td>
+<td>Uses the normal approximation for the p-value, as R must when there are tied values (week 4).</td>
+</tr>
+<tr class="odd">
+<td><code>conf.int = TRUE</code></td>
+<td>Adds the location shift and its 95% confidence interval.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>W = 6422, p-value = 0.0009808</code></strong>: the test is significant (<em>p</em> &lt; 0.001).</li>
+<li><strong><code>difference in location -0.2400408</code></strong> with <strong><code>95 percent confidence interval -0.3900166 -0.0999415</code></strong>: the “No” group’s lactate is shifted about 0.24 mmol/L <em>below</em> the “Yes” group’s. It’s negative because the first group (<code>No</code>) is the one being compared. Turned the other way round: <strong>lactate is typically about 0.24 mmol/L higher in patients with sepsis (95% CI 0.10 to 0.39)</strong>.</li>
+</ul>
+<p>The <strong>probability of superiority</strong> comes from W, which counts the pairs of patients (one from each group) in which the patient <em>without</em> sepsis has the higher lactate (ties count a half):</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>n_no <span class="ot">&lt;-</span> <span class="fu">sum</span>(sepsis<span class="sc">$</span>Sepsis <span class="sc">==</span> <span class="st">"No"</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>n_yes <span class="ot">&lt;-</span> <span class="fu">sum</span>(sepsis<span class="sc">$</span>Sepsis <span class="sc">==</span> <span class="st">"Yes"</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="dv">6422</span> <span class="sc">/</span> (n_no <span class="sc">*</span> n_yes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.6259973</code></pre>
+</div>
+</div>
+<p>0.63: a randomly chosen patient with sepsis has a higher lactate than a randomly chosen patient without it 63% of the time. (No difference would be 0.5.) This is the same as the area under the ROC curve for lactate on its own, which links this comparison to week 6.</p>
+</section>
+<section id="step-8-sensitivity-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="step-8-sensitivity-analysis">Step 8: Sensitivity analysis</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(Lactate <span class="sc">~</span> Sepsis, <span class="at">data =</span> sepsis)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  Lactate by Sepsis
+t = -4.4649, df = 204.15, p-value = 1.325e-05
+alternative hypothesis: true difference in means between group No and group Yes is not equal to 0
+95 percent confidence interval:
+ -0.4780618 -0.1851797
+sample estimates:
+ mean in group No mean in group Yes 
+         1.861429          2.193049 </code></pre>
+</div>
+</div>
+<p>Welch’s t-test agrees: the mean lactate is 0.33 mmol/L higher with sepsis (95% CI 0.19 to 0.48), <em>t</em>(204.1) = −4.46, <em>p</em> &lt; 0.001. The difference in means is larger than the location shift because the long upper tail of the sepsis group pulls its mean up. The conclusion doesn’t depend on the choice of test.</p>
+</section>
+<section id="step-9-interpret-the-size-direction-and-uncertainty" class="level2">
+<h2 class="anchored" data-anchor-id="step-9-interpret-the-size-direction-and-uncertainty">Step 9: Interpret the size, direction and uncertainty</h2>
+<p>The <strong>direction</strong> is clear: lactate is higher with sepsis. The <strong>size</strong> is modest: about a quarter of a mmol/L in typical values, and a probability of superiority of 0.63, not far from the 0.5 of no difference. The <strong>uncertainty</strong> is small enough to rule out no difference (the interval excludes 0) but leaves room for anything from 0.10 to 0.39 mmol/L. The boxplot explains why lactate alone is a weak marker of sepsis in these patients, and why the week 6 model, which combined lactate with WCC, had only a modest AUC (0.73): the groups overlap so much that most individual values are compatible with either diagnosis. A significant difference between groups is not the same as a useful test for individuals.</p>
+</section>
+<section id="step-10-report" class="level2">
+<h2 class="anchored" data-anchor-id="step-10-report">Step 10: Report</h2>
+<blockquote class="blockquote">
+<p>Serum lactate was compared between patients with (n = 223) and without (n = 77) sepsis. Lactate was right-skewed in the sepsis group (Shapiro–Wilk <em>p</em> &lt; 0.001), with a long upper tail of plausible high values, so a Mann–Whitney U test was used. Values were also more spread out in the sepsis group (SD 0.74 against 0.48 mmol/L; Levene’s test <em>p</em> = 0.022). Lactate was significantly higher in patients with sepsis (median 2.05 mmol/L, IQR 1.69 to 2.46) than in those without (1.85 mmol/L, IQR 1.48 to 2.18; W = 6422, <em>p</em> &lt; 0.001). The estimated shift in location was 0.24 mmol/L (95% CI 0.10 to 0.39), and a randomly chosen patient with sepsis had a higher lactate than one without in 63% of pairs. Welch’s t-test gave the same conclusion (mean difference 0.33 mmol/L, 95% CI 0.19 to 0.48, <em>p</em> &lt; 0.001).</p>
+</blockquote>
+</section>
+</section>
+<section id="a-second-example-birth-weight-and-smoking" class="level1">
+<h1>A second example: birth weight and smoking</h1>
+<p>When both groups are roughly normal, the analysis is shorter, and the effect sizes are the mean difference and Cohen’s d.&nbsp;<strong>Did babies of mothers who smoked during pregnancy have lower birth weights?</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>births <span class="ot">&lt;-</span> MASS<span class="sc">::</span>birthwt <span class="sc">|&gt;</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">smoke =</span> <span class="fu">factor</span>(smoke, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Non-smoker"</span>, <span class="st">"Smoker"</span>)))</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>births <span class="sc">|&gt;</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(smoke) <span class="sc">|&gt;</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">mean =</span> <span class="fu">mean</span>(bwt), <span class="at">sd =</span> <span class="fu">sd</span>(bwt),</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">shapiro_p =</span> <span class="fu">shapiro.test</span>(bwt)<span class="sc">$</span>p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 5
+  smoke          n  mean    sd shapiro_p
+  &lt;fct&gt;      &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;
+1 Non-smoker   115 3056.  753.     0.334
+2 Smoker        74 2772.  660.     0.419</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">leveneTest</span>(bwt <span class="sc">~</span> smoke, <span class="at">data =</span> births)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Levene's Test for Homogeneity of Variance (center = median)
+       Df F value Pr(&gt;F)
+group   1  1.4564  0.229
+      187               </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(bwt <span class="sc">~</span> smoke, <span class="at">data =</span> births)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  bwt by smoke
+t = 2.7299, df = 170.1, p-value = 0.007003
+alternative hypothesis: true difference in means between group Non-smoker and group Smoker is not equal to 0
+95 percent confidence interval:
+  78.57486 488.97860
+sample estimates:
+mean in group Non-smoker     mean in group Smoker 
+                3055.696                 2771.919 </code></pre>
+</div>
+</div>
+<p><code>MASS::birthwt</code> uses the <code>birthwt</code> dataset from MASS without loading the package (loading it would hide dplyr’s <code>select()</code>). Birth weight (<code>bwt</code>) is in grams.</p>
+<p>Both groups are consistent with normal distributions (Shapiro–Wilk <em>p</em> = 0.33 and 0.42), with similar spread (SDs 753 and 660 g; Levene’s <em>p</em> = 0.23), and there are 115 and 74 babies, so a t-test is appropriate. <code>t.test()</code> uses Welch’s version by default, which doesn’t need equal variances, and is a sensible default. Babies of mothers who smoked were 284 g lighter on average (95% CI 79 to 489 g; <em>t</em>(170.1) = 2.73, <em>p</em> = 0.007).</p>
+<p>Cohen’s d divides that difference by the pooled standard deviation:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>bwt_stats <span class="ot">&lt;-</span> births <span class="sc">|&gt;</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(smoke) <span class="sc">|&gt;</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">mean =</span> <span class="fu">mean</span>(bwt), <span class="at">sd =</span> <span class="fu">sd</span>(bwt))</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>pooled_sd <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>((bwt_stats<span class="sc">$</span>n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> bwt_stats<span class="sc">$</span>sd<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> (<span class="fu">sum</span>(bwt_stats<span class="sc">$</span>n) <span class="sc">-</span> <span class="dv">2</span>))</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>(bwt_stats<span class="sc">$</span>mean[<span class="dv">1</span>] <span class="sc">-</span> bwt_stats<span class="sc">$</span>mean[<span class="dv">2</span>]) <span class="sc">/</span> pooled_sd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.3953538</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sum((bwt_stats$n - 1) * bwt_stats$sd^2)</code></td>
+<td>Each group’s variance (SD squared) weighted by its size minus 1, added together.</td>
+</tr>
+<tr class="even">
+<td><code>/ (sum(bwt_stats$n) - 2)</code> then <code>sqrt()</code></td>
+<td>Divides by the total degrees of freedom and takes the square root: the pooled SD, 718 g.</td>
+</tr>
+<tr class="odd">
+<td><code>bwt_stats$mean[1] - bwt_stats$mean[2]</code></td>
+<td>Non-smokers’ mean minus smokers’ mean (rows 1 and 2 of the table).</td>
+</tr>
+</tbody>
+</table>
+<p>d = 0.40: the groups are four-tenths of a standard deviation apart, between a small and a medium effect.</p>
+<blockquote class="blockquote">
+<p>Birth weight was approximately normally distributed in both groups. Babies of mothers who smoked during pregnancy (n = 74) weighed on average 2772 g (SD 660), and those of non-smokers (n = 115) 3056 g (SD 753): a difference of 284 g (95% CI 79 to 489; Welch’s <em>t</em>(170.1) = 2.73, <em>p</em> = 0.007; Cohen’s d = 0.40).</p>
+</blockquote>
+</section>
+<section id="errors-or-unusual-but-real" class="level1">
+<h1>Errors, or unusual but real?</h1>
+<p>Your assessment asks you to “distinguish data-entry errors from unusual but biologically plausible observations”, and not to remove an observation “solely because it is extreme or because it weakens a statistical result”. For each extreme or odd value, ask:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 55%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>If yes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Is it impossible? (A pain score of 11 on a 0–10 scale; a negative count; an adult weighing 8.9 kg; a date of death before the date of birth)</td>
+<td>It’s an error. Correct it from the source if you can; otherwise set it to <code>NA</code>, and report how many values you changed.</td>
+</tr>
+<tr class="even">
+<td>Is it inconsistent with the rest of the record? (A man recorded as pregnant; a discharge before the admission)</td>
+<td>Probably an error, as above.</td>
+</tr>
+<tr class="odd">
+<td>Is it in different units from the rest? (An HbA1c of 64 among values of 6 to 10: mmol/mol among percentages)</td>
+<td>Convert it, using the conversion from your laboratory’s documentation, and say so.</td>
+</tr>
+<tr class="even">
+<td>Is it non-standard text? (“&lt;5”, “high”, “not done” in a numeric column)</td>
+<td>Decide a rule in advance (for example, treat “&lt;5” as missing, or as half the detection limit), apply it to every case, and report it.</td>
+</tr>
+<tr class="odd">
+<td>Is it extreme but possible? (A CRP of 310 mg/L in sepsis; a 99-year-old patient)</td>
+<td>Keep it. Use a method that isn’t dominated by extremes, or a sensitivity analysis with and without it, and report both.</td>
+</tr>
+</tbody>
+</table>
+<p>In R, make each correction with <code>mutate()</code> and <code>case_when()</code> (or <code>if_else()</code>, <code>na_if()</code>) in your import code, never by editing the CSV file by hand, so that the changes are recorded and can be repeated. A small example, with a mixture of units in an HbA1c column:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>lab <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">hba1c =</span> <span class="fu">c</span>(<span class="fl">7.2</span>, <span class="fl">8.1</span>, <span class="dv">64</span>, <span class="fl">6.9</span>, <span class="dv">81</span>, <span class="fl">7.7</span>))</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>lab <span class="sc">|&gt;</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">hba1c_unit =</span> <span class="fu">if_else</span>(hba1c <span class="sc">&gt;</span> <span class="dv">20</span>, <span class="st">"mmol/mol"</span>, <span class="st">"%"</span>),</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>         <span class="at">hba1c_pct =</span> <span class="fu">if_else</span>(hba1c <span class="sc">&gt;</span> <span class="dv">20</span>, <span class="fl">0.0915</span> <span class="sc">*</span> hba1c <span class="sc">+</span> <span class="fl">2.15</span>, hba1c))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 4
+     id hba1c hba1c_unit hba1c_pct
+  &lt;int&gt; &lt;dbl&gt; &lt;chr&gt;          &lt;dbl&gt;
+1     1   7.2 %               7.2 
+2     2   8.1 %               8.1 
+3     3  64   mmol/mol        8.01
+4     4   6.9 %               6.9 
+5     5  81   mmol/mol        9.56
+6     6   7.7 %               7.7 </code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>if_else(hba1c &gt; 20, "mmol/mol", "%")</code></td>
+<td>Records which unit each value appears to be in. An HbA1c is practically never above 20%, and practically never below 20 mmol/mol (which is 4.0%), so 20 separates the two units in practice. Check any rule like this against the data and the laboratory’s documentation.</td>
+</tr>
+<tr class="even">
+<td><code>0.0915 * hba1c + 2.15</code></td>
+<td>Converts mmol/mol to a percentage, using the published conversion between the two units (64 mmol/mol is 8.0%).</td>
+</tr>
+</tbody>
+</table>
+<p>Keep a short <strong>cleaning log</strong> of every rule like this, and the number of values it affected: it belongs in your methods.</p>
+</section>
+<section id="common-mistakes" class="level1">
+<h1>Common mistakes</h1>
+<ul>
+<li>Reporting a p-value with no effect size or confidence interval.</li>
+<li>Describing a non-significant result as “no difference”: it usually means “can’t tell” (look at the confidence interval).</li>
+<li>Using an independent-groups test on paired data, or the other way round.</li>
+<li>Running several tests and reporting the one that worked.</li>
+<li>Deleting extreme values because they are extreme, or because they weaken the result.</li>
+<li>Treating a significant difference between groups as a useful test for individuals (Step 9).</li>
+<li>Concluding that one variable <em>causes</em> another from an observational comparison. A difference between groups may be due to a third variable (a confounder), as you saw in week 5.</li>
+<li>Comparing many groups with repeated t-tests instead of an ANOVA (week 4).</li>
+</ul>
+</section>
+<section id="summary" class="level1">
+<h1>Summary</h1>
+<ul>
+<li>Choose a test from three questions: the kind of question, the type of outcome, and whether the observations are independent or paired.</li>
+<li>Look at the data before choosing: plots first, with tests such as Shapiro–Wilk and Levene as supporting evidence. Choose before you see the result, and write down why.</li>
+<li>Always report an effect size with a confidence interval: a mean difference (and Cohen’s d) for a t-test; medians, a location shift and the probability of superiority for a Mann–Whitney test.</li>
+<li>Interpret the direction, the size and the uncertainty, and say whether the difference matters, not just whether it is significant.</li>
+<li>Separate data-entry errors (correct, or set to missing) from real extreme values (keep, and check their influence), make every change in code, and log it.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../weeks/07-choosing-and-justifying/prep.html" class="pagination-link" aria-label="Before the workshop">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Before the workshop</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../weeks/07-choosing-and-justifying/workbook-1.html" class="pagination-link" aria-label="Workshop · Workbook">
+        <span class="nav-page-text">Workshop · Workbook</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>R for Biomedical Science · 2026/27</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

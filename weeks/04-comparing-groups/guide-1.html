@@ -1,0 +1,2456 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Guide to R 06: t-tests and their non-parametric alternatives – R for Biomedical Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../weeks/04-comparing-groups/workbook-1.html" rel="next">
+<link href="../../weeks/04-comparing-groups/prep-1.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-a1f79b07cc658047d019327afef43822.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="../../site_libs/tabwid-1.1.3/tabwid.css" rel="stylesheet">
+
+<script src="../../site_libs/tabwid-1.1.3/tabwid.js"></script>
+
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../weeks/04-comparing-groups/index.html">Week 4 · Comparing groups</a></li><li class="breadcrumb-item"><a href="../../weeks/04-comparing-groups/guide-1.html">Session 1 · Guide</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">R for Biomedical Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 1 · Getting started</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 2 · Getting data into shape</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 3 · When things go wrong (online)</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/prep.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before the workshop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/workbook.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/clinic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Drop-in clinic</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 4 · Comparing groups</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/guide-1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 5 · Relationships</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 6 · Categorical outcomes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 7 · Choosing and justifying (online)</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/prep.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before the workshop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workshop · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workshop · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis plan · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis plan · Template</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 8 · Time to event, and the whole process</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/prep.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before session 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 9 · On your own</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/09-on-your-own/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/09-on-your-own/self-check.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Assessment self-check</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/09-on-your-own/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Common problems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/09-on-your-own/workbook.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Progress log</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true">
+ <span class="menu-text">Reference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/startup-troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Guide to R 00: Start-up and troubleshooting</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#packages-and-data" id="toc-packages-and-data" class="nav-link active" data-scroll-target="#packages-and-data">Packages and data</a></li>
+  <li><a href="#what-a-hypothesis-test-does" id="toc-what-a-hypothesis-test-does" class="nav-link" data-scroll-target="#what-a-hypothesis-test-does">What a hypothesis test does</a></li>
+  <li><a href="#which-t-test" id="toc-which-t-test" class="nav-link" data-scroll-target="#which-t-test">Which t-test?</a></li>
+  <li><a href="#the-independent-t-test" id="toc-the-independent-t-test" class="nav-link" data-scroll-target="#the-independent-t-test">The independent t-test</a>
+  <ul class="collapse">
+  <li><a href="#step-1-import-and-check-the-data" id="toc-step-1-import-and-check-the-data" class="nav-link" data-scroll-target="#step-1-import-and-check-the-data">Step 1: Import and check the data</a></li>
+  <li><a href="#step-2-describe-the-groups" id="toc-step-2-describe-the-groups" class="nav-link" data-scroll-target="#step-2-describe-the-groups">Step 2: Describe the groups</a></li>
+  <li><a href="#step-3-look-for-outliers" id="toc-step-3-look-for-outliers" class="nav-link" data-scroll-target="#step-3-look-for-outliers">Step 3: Look for outliers</a></li>
+  <li><a href="#step-4-check-normality-in-each-group" id="toc-step-4-check-normality-in-each-group" class="nav-link" data-scroll-target="#step-4-check-normality-in-each-group">Step 4: Check normality in each group</a></li>
+  <li><a href="#step-5-check-whether-the-variances-are-equal" id="toc-step-5-check-whether-the-variances-are-equal" class="nav-link" data-scroll-target="#step-5-check-whether-the-variances-are-equal">Step 5: Check whether the variances are equal</a></li>
+  <li><a href="#step-6-run-the-test" id="toc-step-6-run-the-test" class="nav-link" data-scroll-target="#step-6-run-the-test">Step 6: Run the test</a></li>
+  <li><a href="#step-7-interpret-the-result" id="toc-step-7-interpret-the-result" class="nav-link" data-scroll-target="#step-7-interpret-the-result">Step 7: Interpret the result</a></li>
+  <li><a href="#step-8-report-the-result" id="toc-step-8-report-the-result" class="nav-link" data-scroll-target="#step-8-report-the-result">Step 8: Report the result</a></li>
+  </ul></li>
+  <li><a href="#the-paired-t-test" id="toc-the-paired-t-test" class="nav-link" data-scroll-target="#the-paired-t-test">The paired t-test</a>
+  <ul class="collapse">
+  <li><a href="#step-1-import-the-data-and-calculate-the-differences" id="toc-step-1-import-the-data-and-calculate-the-differences" class="nav-link" data-scroll-target="#step-1-import-the-data-and-calculate-the-differences">Step 1: Import the data and calculate the differences</a></li>
+  <li><a href="#step-2-plot-the-data" id="toc-step-2-plot-the-data" class="nav-link" data-scroll-target="#step-2-plot-the-data">Step 2: Plot the data</a></li>
+  <li><a href="#step-3-check-the-differences-for-normality" id="toc-step-3-check-the-differences-for-normality" class="nav-link" data-scroll-target="#step-3-check-the-differences-for-normality">Step 3: Check the differences for normality</a></li>
+  <li><a href="#step-4-run-the-test" id="toc-step-4-run-the-test" class="nav-link" data-scroll-target="#step-4-run-the-test">Step 4: Run the test</a></li>
+  <li><a href="#step-5-interpret-and-report" id="toc-step-5-interpret-and-report" class="nav-link" data-scroll-target="#step-5-interpret-and-report">Step 5: Interpret and report</a></li>
+  <li><a href="#why-the-pairing-matters" id="toc-why-the-pairing-matters" class="nav-link" data-scroll-target="#why-the-pairing-matters">Why the pairing matters</a></li>
+  </ul></li>
+  <li><a href="#the-one-sample-t-test" id="toc-the-one-sample-t-test" class="nav-link" data-scroll-target="#the-one-sample-t-test">The one-sample t-test</a></li>
+  <li><a href="#non-parametric-alternatives" id="toc-non-parametric-alternatives" class="nav-link" data-scroll-target="#non-parametric-alternatives">Non-parametric alternatives</a>
+  <ul class="collapse">
+  <li><a href="#the-mannwhitney-u-test" id="toc-the-mannwhitney-u-test" class="nav-link" data-scroll-target="#the-mannwhitney-u-test">The Mann–Whitney U test</a>
+  <ul class="collapse">
+  <li><a href="#step-1-import-and-check-the-data-1" id="toc-step-1-import-and-check-the-data-1" class="nav-link" data-scroll-target="#step-1-import-and-check-the-data-1">Step 1: Import and check the data</a></li>
+  <li><a href="#step-2-describe-and-plot-the-groups" id="toc-step-2-describe-and-plot-the-groups" class="nav-link" data-scroll-target="#step-2-describe-and-plot-the-groups">Step 2: Describe and plot the groups</a></li>
+  <li><a href="#step-3-check-normality" id="toc-step-3-check-normality" class="nav-link" data-scroll-target="#step-3-check-normality">Step 3: Check normality</a></li>
+  <li><a href="#step-4-run-the-test-1" id="toc-step-4-run-the-test-1" class="nav-link" data-scroll-target="#step-4-run-the-test-1">Step 4: Run the test</a></li>
+  <li><a href="#step-5-report" id="toc-step-5-report" class="nav-link" data-scroll-target="#step-5-report">Step 5: Report</a></li>
+  </ul></li>
+  <li><a href="#the-wilcoxon-signed-rank-test" id="toc-the-wilcoxon-signed-rank-test" class="nav-link" data-scroll-target="#the-wilcoxon-signed-rank-test">The Wilcoxon signed-rank test</a></li>
+  </ul></li>
+  <li><a href="#choosing-and-reporting-a-test" id="toc-choosing-and-reporting-a-test" class="nav-link" data-scroll-target="#choosing-and-reporting-a-test">Choosing and reporting a test</a></li>
+  <li><a href="#putting-a-test-result-in-a-table" id="toc-putting-a-test-result-in-a-table" class="nav-link" data-scroll-target="#putting-a-test-result-in-a-table">Putting a test result in a table</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="guide-1.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../weeks/04-comparing-groups/index.html">Week 4 · Comparing groups</a></li><li class="breadcrumb-item"><a href="../../weeks/04-comparing-groups/guide-1.html">Session 1 · Guide</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Guide to R 06: t-tests and their non-parametric alternatives</h1>
+<p class="subtitle lead">R for Biomedical Science · Leeds Beckett University</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How to use this guide
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This guide is your reference for week 4, session 1. It explains what a hypothesis test does, then works through the three kinds of t-test and the two non-parametric tests that replace them when their assumptions aren’t met. Every test follows the same routine: look at the data, check the assumptions, run the test, then interpret and report it. Each example uses a small dataset so that you can see every step. The workbook then asks you to apply the same routine to data you already know from week 2. Every piece of output on this page was produced by running the code when the page was built.</p>
+</div>
+</div>
+<section id="packages-and-data" class="level2">
+<h2 class="anchored" data-anchor-id="packages-and-data">Packages and data</h2>
+<p>This session uses the tidyverse and one new package, <strong>car</strong>, for Levene’s test of equal variances. Install car once, in the Console:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"car"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(car)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>When you load car after the tidyverse, R prints a message saying that car’s <code>recode()</code> and <code>some()</code> “mask” functions of the same name in dplyr and purrr. That just means that, if you typed <code>recode()</code>, you’d now get car’s version. It doesn’t matter in this module, because we use <code>case_when()</code> instead. If you ever need a particular package’s version of a function, put the package name and two colons in front of it: <code>dplyr::recode()</code>.</p>
+<p>The examples use these files, which are in the week 4 student pack (put them in your project’s <code>data</code> folder), and one dataset that comes with R:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 50%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>What it contains</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>blood_pressure.csv</code></td>
+<td>Systolic blood pressure (SBP) of 10 female and 10 male patients</td>
+<td>Independent t-test</td>
+</tr>
+<tr class="even">
+<td><code>SBP_drug.csv</code></td>
+<td>SBP of 5 patients before and after a drug</td>
+<td>Paired t-test</td>
+</tr>
+<tr class="odd">
+<td><code>Heart_rate.csv</code></td>
+<td>Resting heart rate of 30 patients</td>
+<td>One-sample t-test</td>
+</tr>
+<tr class="even">
+<td><code>Pain_scores.csv</code></td>
+<td>Pain scores (0–10) of 60 patients given Drug A or Drug B</td>
+<td>Mann–Whitney U test</td>
+</tr>
+<tr class="odd">
+<td><code>sleep</code> (built into R)</td>
+<td>Extra hours of sleep of 10 patients on each of two drugs</td>
+<td>Wilcoxon signed-rank test</td>
+</tr>
+</tbody>
+</table>
+<p>The data in the CSV files are simulated.</p>
+</section>
+<section id="what-a-hypothesis-test-does" class="level1">
+<h1>What a hypothesis test does</h1>
+<p>Suppose you measure the blood pressure of ten women and ten men, and the men’s mean is higher. Does that tell you that men in general have higher blood pressure? Not on its own. Samples vary: if you measured ten different women and ten different men, you would get different means, and even if the two populations had exactly the same mean blood pressure, two small samples would almost never come out exactly equal. A <strong>hypothesis test</strong> asks whether a difference as big as the one you saw is likely to have arisen from that sampling variation alone.</p>
+<p>Every test starts with two competing statements about the <strong>population</strong>, the whole group the sample represents:</p>
+<ul>
+<li>the <strong>null hypothesis</strong> (H<sub>0</sub>): there is no difference (or no effect). For the blood pressure example, mean SBP is the same in women and men;</li>
+<li>the <strong>alternative hypothesis</strong> (H<sub>1</sub>): there is a difference. Mean SBP differs between women and men.</li>
+</ul>
+<p>The test then calculates a <strong>p-value</strong>: <em>if the null hypothesis were true</em>, how often would you get a difference at least as large as the one you observed, just by chance? A small p-value means your data would be surprising if there were really no difference.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 70%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Significance level (α)</strong></td>
+<td>The cut-off you choose <em>before</em> looking at the results, almost always 0.05. If p &lt; 0.05, the result is called <strong>statistically significant</strong> and you <strong>reject</strong> the null hypothesis.</td>
+</tr>
+<tr class="even">
+<td><strong>p ≥ 0.05</strong></td>
+<td>You <strong>fail to reject</strong> the null hypothesis. This does <em>not</em> show that there is no difference, only that this study hasn’t found good evidence of one. (“Absence of evidence is not evidence of absence.”)</td>
+</tr>
+<tr class="odd">
+<td><strong>95% confidence interval (CI)</strong></td>
+<td>A range of plausible values for the true difference in the population. If a 95% CI for a difference doesn’t include 0, the two-sided p-value is below 0.05. The CI is often more useful than the p-value, because it shows how big the difference might be.</td>
+</tr>
+<tr class="even">
+<td><strong>Type I error</strong></td>
+<td>Rejecting a null hypothesis that is actually true: a false positive. With α = 0.05, this happens in 5% of tests where there is really no difference.</td>
+</tr>
+<tr class="odd">
+<td><strong>Type II error</strong></td>
+<td>Failing to reject a null hypothesis that is actually false: a false negative. Small studies are prone to these, because they have little <strong>power</strong> to detect real differences.</td>
+</tr>
+<tr class="even">
+<td><strong>Two-sided test</strong></td>
+<td>A test of whether the groups differ in <em>either</em> direction. This is R’s default and the usual choice; use a one-sided test only if the study protocol said so in advance.</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Statistically significant is not the same as important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A p-value tells you how surprising the data would be if there were no difference. It says nothing about whether the difference matters. With a large enough sample, a fall in blood pressure of 0.5 mmHg can be “highly significant” and clinically irrelevant; with a small sample, a fall of 15 mmHg can fail to reach significance. Always report the size of the difference, with its confidence interval, alongside the p-value, and judge its importance in clinical or biological terms.</p>
+</div>
+</div>
+</section>
+<section id="which-t-test" class="level1">
+<h1>Which t-test?</h1>
+<p>A t-test compares means. There are three kinds, depending on how the data were collected. Each has a <strong>non-parametric</strong> alternative, which works on the ranks of the values rather than the values themselves and makes fewer assumptions.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 22%">
+<col style="width: 18%">
+<col style="width: 22%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Question</th>
+<th>Example</th>
+<th>R code</th>
+<th>Non-parametric alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Independent t-test</strong></td>
+<td>Do two separate groups have different means?</td>
+<td>SBP in women and men</td>
+<td><code>t.test(y ~ group, data = ...)</code></td>
+<td>Mann–Whitney U test: <code>wilcox.test(y ~ group, data = ...)</code></td>
+</tr>
+<tr class="even">
+<td><strong>Paired t-test</strong></td>
+<td>Has the mean changed between two measurements on the same people?</td>
+<td>SBP before and after a drug</td>
+<td><code>t.test(before, after, paired = TRUE)</code></td>
+<td>Wilcoxon signed-rank test: <code>wilcox.test(before, after, paired = TRUE)</code></td>
+</tr>
+<tr class="odd">
+<td><strong>One-sample t-test</strong></td>
+<td>Does the mean of one group differ from a fixed value?</td>
+<td>Heart rate compared with 70 bpm</td>
+<td><code>t.test(x, mu = 70)</code></td>
+<td>One-sample Wilcoxon test: <code>wilcox.test(x, mu = 70)</code></td>
+</tr>
+</tbody>
+</table>
+<p>The deciding question is whether the two sets of numbers are <strong>independent</strong> (different people in each group) or <strong>paired</strong> (the same people measured twice, or pairs of people deliberately matched). Get that wrong and the test is wrong, however carefully you run it.</p>
+</section>
+<section id="the-independent-t-test" class="level1">
+<h1>The independent t-test</h1>
+<p>The independent (or unpaired, or two-sample) t-test compares the means of two separate groups.</p>
+<p><strong>Assumptions</strong></p>
+<ol type="1">
+<li>The outcome (the <strong>dependent variable</strong>) is continuous, for example blood pressure or weight.</li>
+<li>There is one categorical variable (the <strong>independent variable</strong>) with exactly two groups, for example sex.</li>
+<li>The observations are independent: each person is in only one group and is measured once, and no one’s value affects anyone else’s.</li>
+<li>There are no extreme outliers.</li>
+<li>The outcome is approximately normally distributed within each group.</li>
+<li>For Student’s version of the test, the two groups have equal variances. Welch’s version, R’s default, doesn’t need this assumption.</li>
+</ol>
+<p>The first three are about the design of the study, so you check them by thinking about how the data were collected. The last three you check with graphs and tests.</p>
+<p><strong>Example.</strong> Is systolic blood pressure different in female and male patients? <code>blood_pressure.csv</code> has the SBP of 20 patients.</p>
+<section id="step-1-import-and-check-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="step-1-import-and-check-the-data">Step 1: Import and check the data</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>bp <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/blood_pressure.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 20 Columns: 3
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (1): Sex
+dbl (2): Patient_ID, SBP
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(bp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 20
+Columns: 3
+$ Patient_ID &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, …
+$ Sex        &lt;chr&gt; "Female", "Female", "Female", "Female", "Female", "Female",…
+$ SBP        &lt;dbl&gt; 121, 118, 122, 124, 120, 117, 120, 118, 116, 122, 134, 127,…</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>bp <span class="sc">|&gt;</span> <span class="fu">count</span>(Sex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  Sex        n
+  &lt;chr&gt;  &lt;int&gt;
+1 Female    10
+2 Male      10</code></pre>
+</div>
+</div>
+<p>There are 20 patients, ten of each sex. <code>SBP</code> is numeric and <code>Sex</code> is text. As in week 2, turn the grouping variable into a factor, so that R treats it as a set of categories:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>bp <span class="ot">&lt;-</span> bp <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Sex =</span> <span class="fu">factor</span>(Sex))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>factor()</code> puts the levels in alphabetical order (Female, then Male) unless you tell it otherwise. That order matters later, because R calculates the difference as <em>first level minus second level</em>.</p>
+<p>So far, assumptions 1 to 3 look fine: SBP is continuous, Sex has two groups, and each row is a different patient, measured once.</p>
+</section>
+<section id="step-2-describe-the-groups" class="level2">
+<h2 class="anchored" data-anchor-id="step-2-describe-the-groups">Step 2: Describe the groups</h2>
+<p>Before any test, describe what you have:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>bp <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Sex) <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(SBP)),</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(SBP),</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd =</span> <span class="fu">sd</span>(SBP),</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">median =</span> <span class="fu">median</span>(SBP)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 5
+  Sex        n  mean    sd median
+  &lt;fct&gt;  &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;
+1 Female    10  120.  2.53   120 
+2 Male      10  136.  6.03   136.</code></pre>
+</div>
+</div>
+<p>Mean SBP is 119.8 mmHg in the women and 136.2 mmHg in the men, a difference of 16.4 mmHg. Notice also that the men’s SD (6.0 mmHg) is more than twice the women’s (2.5 mmHg): their blood pressures are much more spread out. Keep that in mind for assumption 6.</p>
+</section>
+<section id="step-3-look-for-outliers" class="level2">
+<h2 class="anchored" data-anchor-id="step-3-look-for-outliers">Step 3: Look for outliers</h2>
+<p>A boxplot shows the spread of each group and marks potential outliers as separate points:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bp, <span class="fu">aes</span>(<span class="at">x =</span> Sex, <span class="at">y =</span> SBP, <span class="at">fill =</span> Sex)) <span class="sc">+</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Female"</span> <span class="ot">=</span> <span class="st">"#b48fe0"</span>, <span class="st">"Male"</span> <span class="ot">=</span> <span class="st">"#4b2479"</span>)) <span class="sc">+</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Systolic blood pressure by sex"</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Sex"</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Systolic blood pressure (mmHg)"</span>) <span class="sc">+</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="guide-1_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 62%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>aes(x = Sex, y = SBP, fill = Sex)</code></td>
+<td>Sex on the x axis, SBP on the y axis, and each box filled according to sex.</td>
+</tr>
+<tr class="even">
+<td><code>geom_boxplot()</code></td>
+<td>Draws a box for each group: the line is the median, the box covers the middle half of the values (the interquartile range), and the whiskers reach to the furthest values within 1.5 × IQR of the box. Anything beyond that is drawn as a separate point.</td>
+</tr>
+<tr class="odd">
+<td><code>scale_fill_manual(values = ...)</code></td>
+<td>Chooses the fill colour for each group, by name.</td>
+</tr>
+<tr class="even">
+<td><code>theme(legend.position = "none")</code></td>
+<td>Removes the legend, which would only repeat the x axis labels.</td>
+</tr>
+</tbody>
+</table>
+<p>The men’s box sits well above the women’s, and the two boxes don’t overlap at all. One man, with an SBP of 148 mmHg, is drawn as a separate point, just beyond the end of his group’s whisker. That is a perfectly plausible blood pressure, and it isn’t far from the rest, so it isn’t an <em>extreme</em> outlier. As in week 2: a value that is possible is kept, and a value that is impossible is treated as an error. Assumption 4 is met.</p>
+</section>
+<section id="step-4-check-normality-in-each-group" class="level2">
+<h2 class="anchored" data-anchor-id="step-4-check-normality-in-each-group">Step 4: Check normality in each group</h2>
+<p>There are two complementary ways to check whether a variable is approximately normally distributed: a test, and a graph.</p>
+<p>The <strong>Shapiro–Wilk test</strong> has the null hypothesis that the data come from a normal distribution, so a p-value <em>below</em> 0.05 is evidence that they don’t. <code>shapiro.test()</code> runs it on one set of numbers. Inside <code>summarise()</code>, it runs once for each group:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>bp <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Sex) <span class="sc">|&gt;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">W =</span> <span class="fu">shapiro.test</span>(SBP)<span class="sc">$</span>statistic,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">p_value =</span> <span class="fu">shapiro.test</span>(SBP)<span class="sc">$</span>p.value</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  Sex        W p_value
+  &lt;fct&gt;  &lt;dbl&gt;   &lt;dbl&gt;
+1 Female 0.966   0.854
+2 Male   0.969   0.877</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 65%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>shapiro.test(SBP)</code></td>
+<td>Runs the Shapiro–Wilk test on the SBP values, separately for each group because of <code>group_by()</code>.</td>
+</tr>
+<tr class="even">
+<td><code>$statistic</code>, <code>$p.value</code></td>
+<td>A test result in R is a list of parts. <code>$</code> picks out one part by name: here the test statistic (W) and the p-value, so that each fits in one column of the summary.</td>
+</tr>
+</tbody>
+</table>
+<p>Both p-values are well above 0.05 (0.854 for the women and 0.877 for the men), so there is no evidence that SBP is non-normal in either group.</p>
+<p>A <strong>normal Q–Q plot</strong> shows the same thing as a picture. It plots each value against where it would be expected to fall if the data were perfectly normal. If they are, the points lie close to the straight line:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bp, <span class="fu">aes</span>(<span class="at">sample =</span> SBP)) <span class="sc">+</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>(<span class="at">colour =</span> <span class="st">"#753bbd"</span>) <span class="sc">+</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq_line</span>() <span class="sc">+</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Sex) <span class="sc">+</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Normal Q-Q plots of SBP"</span>,</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Theoretical quantiles"</span>,</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Observed SBP (mmHg)"</span>) <span class="sc">+</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="guide-1_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 70%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>aes(sample = SBP)</code></td>
+<td>A Q–Q plot needs only the values to be checked, given as <code>sample</code>.</td>
+</tr>
+<tr class="even">
+<td><code>stat_qq()</code></td>
+<td>Plots the points.</td>
+</tr>
+<tr class="odd">
+<td><code>stat_qq_line()</code></td>
+<td>Adds the line the points would follow if the data were perfectly normal.</td>
+</tr>
+<tr class="even">
+<td><code>facet_wrap(~ Sex)</code></td>
+<td>Draws a separate panel for each sex.</td>
+</tr>
+</tbody>
+</table>
+<p>In the women’s panel the points lie close to the line. In the men’s, the two lowest values sit a little below it and the highest (148 mmHg) a little above it. With only ten points, wobbles of this size are common even in data drawn from a perfectly normal distribution; what would worry you is a clear, systematic curve, and there isn’t one. Together with the test, that is enough: assumption 5 is met.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Don’t rely on the Shapiro–Wilk test alone
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The test’s result depends heavily on the sample size. With ten values per group, as here, it has little power, and it will often miss quite marked departures from normality. With a few hundred values, it will flag departures far too small to matter. Use it together with a plot (a Q–Q plot or a histogram) and with what you know about the variable: blood pressure is usually close to normal; pain scores, counts and many biomarkers usually aren’t. Fortunately, t-tests are fairly robust to mild non-normality, especially when the groups are of similar size and not tiny.</p>
+</div>
+</div>
+</section>
+<section id="step-5-check-whether-the-variances-are-equal" class="level2">
+<h2 class="anchored" data-anchor-id="step-5-check-whether-the-variances-are-equal">Step 5: Check whether the variances are equal</h2>
+<p><strong>Levene’s test</strong> has the null hypothesis that the groups have equal variances (equal spread), so a p-value below 0.05 is evidence that they don’t. <code>leveneTest()</code> comes from the car package, and uses the same <code>outcome ~ group</code> formula as the t-test:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">leveneTest</span>(SBP <span class="sc">~</span> Sex, <span class="at">data =</span> bp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Levene's Test for Homogeneity of Variance (center = median)
+      Df F value Pr(&gt;F)  
+group  1   3.304 0.0858 .
+      18                 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<p>Read the first row of the table. The F statistic is 3.30 with 1 and 18 degrees of freedom, and the p-value, in the column <code>Pr(&gt;F)</code>, is 0.086. That is above 0.05, so there is no significant evidence that the variances differ, and by the usual rule assumption 6 is met.</p>
+<p>That said, remember the SDs: the men’s was more than twice the women’s. With only ten patients per group, Levene’s test has little power, so a non-significant result here is weak reassurance. Step 6 shows what to do about that.</p>
+</section>
+<section id="step-6-run-the-test" class="level2">
+<h2 class="anchored" data-anchor-id="step-6-run-the-test">Step 6: Run the test</h2>
+<p>All the assumptions for <strong>Student’s t-test</strong> are met, so add <code>var.equal = TRUE</code> to tell R to assume equal variances:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(SBP <span class="sc">~</span> Sex, <span class="at">data =</span> bp, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Two Sample t-test
+
+data:  SBP by Sex
+t = -7.9272, df = 18, p-value = 2.791e-07
+alternative hypothesis: true difference in means between group Female and group Male is not equal to 0
+95 percent confidence interval:
+ -20.74642 -12.05358
+sample estimates:
+mean in group Female   mean in group Male 
+               119.8                136.2 </code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 70%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SBP ~ Sex</code></td>
+<td>A <strong>formula</strong>: “SBP, split by Sex”. The outcome goes on the left of the <code>~</code> (tilde) and the grouping variable on the right.</td>
+</tr>
+<tr class="even">
+<td><code>data = bp</code></td>
+<td>The data frame the two columns come from.</td>
+</tr>
+<tr class="odd">
+<td><code>var.equal = TRUE</code></td>
+<td>Assume the two groups have equal variances (Student’s t-test). Leave it out, and R runs Welch’s t-test instead.</td>
+</tr>
+</tbody>
+</table>
+<p>The output has five parts:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 65%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Output</th>
+<th>Meaning here</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Two Sample t-test</code></td>
+<td>Which test was run (Student’s; Welch’s would say <code>Welch Two Sample t-test</code>).</td>
+</tr>
+<tr class="even">
+<td><code>t = -7.9272</code></td>
+<td>The <strong>t statistic</strong>: the difference between the means, divided by its standard error. The further it is from 0, in either direction, the stronger the evidence of a difference. It is negative because R subtracts the second group from the first: female minus male.</td>
+</tr>
+<tr class="odd">
+<td><code>df = 18</code></td>
+<td>The <strong>degrees of freedom</strong>: for Student’s t-test, the total number of observations minus 2.</td>
+</tr>
+<tr class="even">
+<td><code>p-value = 2.791e-07</code></td>
+<td>The p-value, in scientific notation: 2.791 × 10<sup>−7</sup>, or 0.0000002791. Far below 0.05.</td>
+</tr>
+<tr class="odd">
+<td><code>95 percent confidence interval: -20.74642 -12.05358</code></td>
+<td>The plausible range for the true difference (female minus male) in the population: women’s mean SBP is between about 12.1 and 20.7 mmHg lower than men’s. The interval doesn’t include 0.</td>
+</tr>
+<tr class="even">
+<td><code>sample estimates</code></td>
+<td>The mean of each group.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Welch’s t-test</strong> doesn’t assume equal variances. It is R’s default, so you get it by leaving out <code>var.equal</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(SBP <span class="sc">~</span> Sex, <span class="at">data =</span> bp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  SBP by Sex
+t = -7.9272, df = 12.07, p-value = 3.979e-06
+alternative hypothesis: true difference in means between group Female and group Male is not equal to 0
+95 percent confidence interval:
+ -20.90467 -11.89533
+sample estimates:
+mean in group Female   mean in group Male 
+               119.8                136.2 </code></pre>
+</div>
+</div>
+<p>The t statistic is identical (with equal group sizes, it always is). The degrees of freedom have dropped from 18 to about 12, which widens the confidence interval slightly and raises the p-value, to 3.979 × 10<sup>−6</sup>. That is the price of not assuming equal variances. The conclusion is exactly the same.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Student’s or Welch’s?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The traditional rule, followed in this guide, is: check Levene’s test; if p &gt; 0.05, use Student’s t-test (<code>var.equal = TRUE</code>); if p &lt; 0.05, use Welch’s. Many statisticians now recommend using Welch’s every time, because it is almost as powerful as Student’s when the variances are equal and much more trustworthy when they aren’t, and because a preliminary test such as Levene’s can miss real differences in small samples, exactly as here. If your research group or supervisor prefers one approach, follow it, and in any report say which version you used. (The Guide to R 12, in week 7, takes the second approach, and adds effect sizes such as Cohen’s d.)</p>
+</div>
+</div>
+</section>
+<section id="step-7-interpret-the-result" class="level2">
+<h2 class="anchored" data-anchor-id="step-7-interpret-the-result">Step 7: Interpret the result</h2>
+<p>The p-value is far below 0.05, so you reject the null hypothesis: there is strong evidence that mean SBP differs between female and male patients. The direction and size come from the means and the confidence interval: mean SBP was 16.4 mmHg higher in the men, and the true difference is plausibly between about 12 and 21 mmHg. A difference of that size would matter clinically.</p>
+</section>
+<section id="step-8-report-the-result" class="level2">
+<h2 class="anchored" data-anchor-id="step-8-report-the-result">Step 8: Report the result</h2>
+<p>A results section should say which test you used and why, give the descriptive statistics, then give the test result: the t statistic, the degrees of freedom and the p-value, plus the difference and its confidence interval. When you phrase a difference as “men minus women”, you can drop the minus signs.</p>
+<blockquote class="blockquote">
+<p>Systolic blood pressure was compared between female and male patients with an independent-samples (Student’s) t-test. SBP was approximately normally distributed in both groups (Shapiro–Wilk p &gt; 0.8), and Levene’s test showed no significant difference in variances (p = 0.086). Mean SBP was higher in men (136.2 mmHg, SD 6.0, n = 10) than in women (119.8 mmHg, SD 2.5, n = 10), a difference of 16.4 mmHg (95% CI 12.1 to 20.7 mmHg); <em>t</em>(18) = 7.93, <em>p</em> &lt; 0.001.</p>
+</blockquote>
+</section>
+</section>
+<section id="the-paired-t-test" class="level1">
+<h1>The paired t-test</h1>
+<p>The paired t-test compares two measurements of the same thing on the same individuals: before and after a treatment, say, or the left eye and the right eye. It works on the <strong>differences</strong> within each individual, which removes the variation <em>between</em> individuals from the comparison.</p>
+<p><strong>Assumptions</strong></p>
+<ol type="1">
+<li>The outcome is continuous and was measured twice on each individual (or once on each member of a deliberately matched pair).</li>
+<li>The differences between the two measurements contain no extreme outliers.</li>
+<li>The differences are approximately normally distributed. (The two sets of measurements themselves don’t need to be normal; only the differences do.)</li>
+</ol>
+<p><strong>Example.</strong> Five patients had their SBP measured before and after taking a drug. Did their blood pressure change?</p>
+<section id="step-1-import-the-data-and-calculate-the-differences" class="level2">
+<h2 class="anchored" data-anchor-id="step-1-import-the-data-and-calculate-the-differences">Step 1: Import the data and calculate the differences</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>sbp_drug <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/SBP_drug.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 5 Columns: 3
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+dbl (3): Patient, SBP_Before, SBP_After
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>sbp_drug</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 3
+  Patient SBP_Before SBP_After
+    &lt;dbl&gt;      &lt;dbl&gt;     &lt;dbl&gt;
+1       1        142       132
+2       2        145       134
+3       3        144       133
+4       4        140       131
+5       5        143       135</code></pre>
+</div>
+</div>
+<p>The data are in <strong>wide</strong> format: one row per patient, with the two measurements side by side in <code>SBP_Before</code> and <code>SBP_After</code>. Calculate each patient’s difference as a new column:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>sbp_drug <span class="ot">&lt;-</span> sbp_drug <span class="sc">|&gt;</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">SBP_Diff =</span> SBP_Before <span class="sc">-</span> SBP_After)</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>sbp_drug <span class="sc">|&gt;</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_before =</span> <span class="fu">mean</span>(SBP_Before),</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_after =</span> <span class="fu">mean</span>(SBP_After),</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_diff =</span> <span class="fu">mean</span>(SBP_Diff),</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_diff =</span> <span class="fu">sd</span>(SBP_Diff)</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 5
+      n mean_before mean_after mean_diff sd_diff
+  &lt;int&gt;       &lt;dbl&gt;      &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;
+1     5        143.        133       9.8    1.30</code></pre>
+</div>
+</div>
+<p>Because the difference is <em>before minus after</em>, a positive value means the blood pressure <strong>fell</strong>. Every patient’s difference is positive (between 8 and 11 mmHg), and the mean fall is 9.8 mmHg. Whichever way round you calculate the difference, write down what a positive value means: it is very easy to get the direction of a result back to front.</p>
+</section>
+<section id="step-2-plot-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="step-2-plot-the-data">Step 2: Plot the data</h2>
+<p>For paired data, the most informative graph shows each individual’s two values joined by a line. ggplot needs the data in long format for that, which you met in week 2:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>sbp_long <span class="ot">&lt;-</span> sbp_drug <span class="sc">|&gt;</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">c</span>(SBP_Before, SBP_After),</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"Time"</span>,</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"SBP"</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Time =</span> <span class="fu">factor</span>(Time,</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>                       <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"SBP_Before"</span>, <span class="st">"SBP_After"</span>),</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>                       <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Before"</span>, <span class="st">"After"</span>)))</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sbp_long, <span class="fu">aes</span>(<span class="at">x =</span> Time, <span class="at">y =</span> SBP, <span class="at">group =</span> Patient)) <span class="sc">+</span></span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#b48fe0"</span>) <span class="sc">+</span></span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#4b2479"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"SBP before and after the drug"</span>,</span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Systolic blood pressure (mmHg)"</span>) <span class="sc">+</span></span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="guide-1_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 62%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pivot_longer(...)</code></td>
+<td>Stacks the two SBP columns into one, with a new <code>Time</code> column saying which measurement each value is.</td>
+</tr>
+<tr class="even">
+<td><code>factor(Time, levels = ..., labels = ...)</code></td>
+<td>Puts “Before” first (alphabetically it would come second) and gives the levels short labels.</td>
+</tr>
+<tr class="odd">
+<td><code>group = Patient</code></td>
+<td>Tells <code>geom_line()</code> to join the points that belong to the same patient. Without it, ggplot wouldn’t know which points to connect.</td>
+</tr>
+<tr class="even">
+<td><code>x = NULL</code></td>
+<td>Removes the x axis title, which isn’t needed here.</td>
+</tr>
+</tbody>
+</table>
+<p>Every line slopes downwards, by a similar amount. A boxplot of the differences would show the same thing; this graph also shows that the patients started at different levels.</p>
+</section>
+<section id="step-3-check-the-differences-for-normality" class="level2">
+<h2 class="anchored" data-anchor-id="step-3-check-the-differences-for-normality">Step 3: Check the differences for normality</h2>
+<p>The assumption is about the differences, so test those:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(sbp_drug<span class="sc">$</span>SBP_Diff)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Shapiro-Wilk normality test
+
+data:  sbp_drug$SBP_Diff
+W = 0.90202, p-value = 0.4211</code></pre>
+</div>
+</div>
+<p><code>sbp_drug$SBP_Diff</code> picks out the <code>SBP_Diff</code> column of <code>sbp_drug</code> as a set of numbers, which is what <code>shapiro.test()</code> needs. W = 0.902 and p = 0.42, so there is no evidence of non-normality, and the plot showed no outliers. With only five patients, though, almost any data would pass this test, so the decision really rests on the plot and on blood pressure being a variable that is usually close to normal.</p>
+</section>
+<section id="step-4-run-the-test" class="level2">
+<h2 class="anchored" data-anchor-id="step-4-run-the-test">Step 4: Run the test</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(sbp_drug<span class="sc">$</span>SBP_Before, sbp_drug<span class="sc">$</span>SBP_After, <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Paired t-test
+
+data:  sbp_drug$SBP_Before and sbp_drug$SBP_After
+t = 16.807, df = 4, p-value = 7.346e-05
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+  8.181068 11.418932
+sample estimates:
+mean difference 
+            9.8 </code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sbp_drug$SBP_Before, sbp_drug$SBP_After</code></td>
+<td>The two sets of measurements, in the same patient order. R calculates first minus second, so the result is before minus after, matching <code>SBP_Diff</code>.</td>
+</tr>
+<tr class="even">
+<td><code>paired = TRUE</code></td>
+<td>Pair the first value of one with the first value of the other, and so on, and test the mean of the differences.</td>
+</tr>
+</tbody>
+</table>
+<p>The output follows the same pattern as before. The mean difference is 9.8 mmHg, with a 95% CI of 8.2 to 11.4 mmHg; <em>t</em> = 16.807 with 4 degrees of freedom (number of pairs minus 1); and <em>p</em> = 7.346 × 10<sup>−5</sup>.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Paired tests need the two-column form
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For an independent t-test you use a formula, <code>y ~ group</code>. For a paired test, give the two columns separately, as above. You’ll find older code online that combines a formula with <code>paired = TRUE</code>; recent versions of R refuse to run it, because a formula gives no guarantee that the values are in matching order. If your paired data are in long format, use <code>pivot_wider()</code> (or the original wide data) to get one column per measurement first.</p>
+</div>
+</div>
+</section>
+<section id="step-5-interpret-and-report" class="level2">
+<h2 class="anchored" data-anchor-id="step-5-interpret-and-report">Step 5: Interpret and report</h2>
+<blockquote class="blockquote">
+<p>A paired t-test was used to compare SBP before and after treatment in five patients. The differences showed no outliers and no evidence of non-normality (Shapiro–Wilk <em>p</em> = 0.42). SBP fell in every patient, by a mean of 9.8 mmHg (from 142.8 to 133.0 mmHg; 95% CI for the fall 8.2 to 11.4 mmHg); <em>t</em>(4) = 16.81, <em>p</em> &lt; 0.001.</p>
+</blockquote>
+<p>With five patients and no comparison group, this shows that the blood pressures fell, not that the drug caused the fall. Blood pressure readings often drop on a second visit anyway, as patients become used to the procedure.</p>
+</section>
+<section id="why-the-pairing-matters" class="level2">
+<h2 class="anchored" data-anchor-id="why-the-pairing-matters">Why the pairing matters</h2>
+<p>The <code>sleep</code> dataset that comes with R records the extra hours of sleep (compared with no drug) of ten patients, each of whom took two different sleeping drugs. The data were published by Cushny and Peebles in 1905 and analysed by “Student” (W. S. Gosset) in 1908, in the paper that introduced the t-test. Despite its name, the <code>group</code> column is the drug, and the same ten patients appear in both groups.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>sleep</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   extra group ID
+1    0.7     1  1
+2   -1.6     1  2
+3   -0.2     1  3
+4   -1.2     1  4
+5   -0.1     1  5
+6    3.4     1  6
+7    3.7     1  7
+8    0.8     1  8
+9    0.0     1  9
+10   2.0     1 10
+11   1.9     2  1
+12   0.8     2  2
+13   1.1     2  3
+14   0.1     2  4
+15  -0.1     2  5
+16   4.4     2  6
+17   5.5     2  7
+18   1.6     2  8
+19   4.6     2  9
+20   3.4     2 10</code></pre>
+</div>
+</div>
+<p>Pull out each drug’s ten values. They are in the same patient order (<code>ID</code> 1 to 10) in both:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>drug1 <span class="ot">&lt;-</span> sleep <span class="sc">|&gt;</span> <span class="fu">filter</span>(group <span class="sc">==</span> <span class="st">"1"</span>) <span class="sc">|&gt;</span> <span class="fu">pull</span>(extra)</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>drug2 <span class="ot">&lt;-</span> sleep <span class="sc">|&gt;</span> <span class="fu">filter</span>(group <span class="sc">==</span> <span class="st">"2"</span>) <span class="sc">|&gt;</span> <span class="fu">pull</span>(extra)</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>drug1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1]  0.7 -1.6 -0.2 -1.2 -0.1  3.4  3.7  0.8  0.0  2.0</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>drug2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1]  1.9  0.8  1.1  0.1 -0.1  4.4  5.5  1.6  4.6  3.4</code></pre>
+</div>
+</div>
+<p><code>pull()</code> takes one column out of a data frame as a plain set of numbers, the same as <code>$</code> does, but at the end of a pipe.</p>
+<p>Now compare the two drugs twice: once ignoring the pairing, and once using it.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(drug1, drug2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  drug1 and drug2
+t = -1.8608, df = 17.776, p-value = 0.07939
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ -3.3654832  0.2054832
+sample estimates:
+mean of x mean of y 
+     0.75      2.33 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(drug1, drug2, <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Paired t-test
+
+data:  drug1 and drug2
+t = -4.0621, df = 9, p-value = 0.002833
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ -2.4598858 -0.7001142
+sample estimates:
+mean difference 
+          -1.58 </code></pre>
+</div>
+</div>
+<p>Ignoring the pairing, p = 0.079: not significant. Using it, p = 0.0028. The difference is that patients vary a lot in how well they sleep anyway, and the unpaired test counts all that variation as noise. The paired test looks only at how much <em>each patient’s</em> sleep changed between the two drugs, and nine of the ten slept longer on drug 2 (the other slept the same on both). Using the wrong test throws that information away.</p>
+</section>
+</section>
+<section id="the-one-sample-t-test" class="level1">
+<h1>The one-sample t-test</h1>
+<p>The one-sample t-test compares the mean of a single group with a fixed value, decided in advance: a reference value, a target or a published population figure.</p>
+<p><strong>Assumptions</strong></p>
+<ol type="1">
+<li>The outcome is continuous.</li>
+<li>The observations are independent.</li>
+<li>The outcome is approximately normally distributed (less important with large samples).</li>
+</ol>
+<p><strong>Example.</strong> The resting heart rate of 30 patients was measured. Does their mean differ from a reference value of 70 beats per minute (bpm), the value chosen in the study protocol?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>hr <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/Heart_rate.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 30 Columns: 2
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+dbl (2): Patient_ID, Heart_Rate
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(hr<span class="sc">$</span>Heart_Rate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  60.00   69.25   73.50   72.40   75.75   81.00 </code></pre>
+</div>
+</div>
+<p>The mean is 72.4 bpm, so the question is whether 2.4 bpm above the reference value is more than chance would produce. Check the distribution with a histogram, adding a dashed line at the reference value:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(hr, <span class="fu">aes</span>(<span class="at">x =</span> Heart_Rate)) <span class="sc">+</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="dv">2</span>, <span class="at">fill =</span> <span class="st">"#753bbd"</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">70</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Resting heart rate"</span>,</span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Heart rate (bpm)"</span>,</span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Number of patients"</span>) <span class="sc">+</span></span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="guide-1_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(hr<span class="sc">$</span>Heart_Rate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Shapiro-Wilk normality test
+
+data:  hr$Heart_Rate
+W = 0.97298, p-value = 0.6235</code></pre>
+</div>
+</div>
+<p>The histogram is a little ragged, as histograms of 30 values usually are, but it has no strong skew and no extreme values (the lowest, 60 bpm, is only slightly apart from the rest). The Shapiro–Wilk test gives no evidence of non-normality (W = 0.973, p = 0.62). <code>geom_vline()</code> draws a vertical line at the value given by <code>xintercept</code>.</p>
+<p>Now the test. <code>mu</code> (the Greek letter μ, used for a population mean) is the value to compare with:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(hr<span class="sc">$</span>Heart_Rate, <span class="at">mu =</span> <span class="dv">70</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    One Sample t-test
+
+data:  hr$Heart_Rate
+t = 2.6433, df = 29, p-value = 0.0131
+alternative hypothesis: true mean is not equal to 70
+95 percent confidence interval:
+ 70.54304 74.25696
+sample estimates:
+mean of x 
+     72.4 </code></pre>
+</div>
+</div>
+<p><em>t</em>(29) = 2.643, <em>p</em> = 0.013: the mean heart rate is significantly higher than 70 bpm. The 95% confidence interval for the mean, 70.5 to 74.3 bpm, lies entirely above 70, but only just.</p>
+<blockquote class="blockquote">
+<p>A one-sample t-test was used to compare the mean resting heart rate of 30 patients with the reference value of 70 bpm. Heart rate was approximately normally distributed (Shapiro–Wilk <em>p</em> = 0.62). The mean heart rate, 72.4 bpm (SD 5.0; 95% CI 70.5 to 74.3 bpm), was significantly higher than the reference value; <em>t</em>(29) = 2.64, <em>p</em> = 0.013.</p>
+</blockquote>
+<p>A difference of 2.4 bpm is statistically significant, but small. Whether it matters depends on the clinical question, which is exactly the point of the box on significance and importance above.</p>
+</section>
+<section id="non-parametric-alternatives" class="level1">
+<h1>Non-parametric alternatives</h1>
+<p>Non-parametric tests replace the values with their <strong>ranks</strong> (1 for the smallest, 2 for the next, and so on) and test whether the values in one group, or after treatment, tend to be higher than in the other. Because they use only the order of the values, they don’t assume a normal distribution, and a single extreme value can’t dominate them.</p>
+<p>Use a non-parametric test when:</p>
+<ul>
+<li>the outcome is <strong>ordinal</strong>: categories in order, such as pain scores, Likert-scale ratings or tumour grades, where the gap between 3 and 4 isn’t necessarily the same as the gap between 7 and 8;</li>
+<li>the sample is small and clearly non-normal; or</li>
+<li>there are real, extreme outliers that would distort a mean.</li>
+</ul>
+<p>They have costs. When the data really are normal, they are a little less likely to detect a real difference than a t-test. And they answer a slightly different question: not “do the means differ?” but “do the values tend to be higher in one group?”. Report <strong>medians and interquartile ranges</strong> with them, not means and SDs.</p>
+<section id="the-mannwhitney-u-test" class="level2">
+<h2 class="anchored" data-anchor-id="the-mannwhitney-u-test">The Mann–Whitney U test</h2>
+<p>The Mann–Whitney U test (also called the <strong>Wilcoxon rank-sum test</strong>; they are the same test) is the non-parametric alternative to the independent t-test.</p>
+<p><strong>Assumptions</strong></p>
+<ol type="1">
+<li>Two independent groups.</li>
+<li>An ordinal or continuous outcome.</li>
+<li>If you want to describe the result as a difference in medians, the two distributions should have roughly the same shape.</li>
+</ol>
+<p><strong>Example.</strong> Sixty patients rated their pain on a scale from 0 (no pain) to 10 (worst pain imaginable) after receiving Drug A or Drug B. Does pain differ between the drugs?</p>
+<section id="step-1-import-and-check-the-data-1" class="level3">
+<h3 class="anchored" data-anchor-id="step-1-import-and-check-the-data-1">Step 1: Import and check the data</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>pain <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/Pain_scores.csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Group =</span> <span class="fu">factor</span>(Group))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 60 Columns: 3
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (1): Group
+dbl (2): Patient_ID, Pain_Score
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>pain <span class="sc">|&gt;</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Group) <span class="sc">|&gt;</span></span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">min =</span> <span class="fu">min</span>(Pain_Score), <span class="at">max =</span> <span class="fu">max</span>(Pain_Score))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 4
+  Group      n   min   max
+  &lt;fct&gt;  &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;
+1 Drug A    30     2    11
+2 Drug B    30     2     7</code></pre>
+</div>
+</div>
+<p>Check the range of every variable against what is possible. The scale runs from 0 to 10, but the largest Drug A score is 11. Find the rows responsible:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>pain <span class="sc">|&gt;</span> <span class="fu">filter</span>(Pain_Score <span class="sc">&gt;</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  Patient_ID Group  Pain_Score
+       &lt;dbl&gt; &lt;fct&gt;       &lt;dbl&gt;
+1          6 Drug A         11
+2         16 Drug A         11</code></pre>
+</div>
+</div>
+<p>Two patients have a score of 11, which can’t be a real result on this scale. In a real study you would query them with whoever collected the data. You would never guess a replacement: an 11 might have been a 10, or a 1. Here, treat them as missing, exactly as you treated the missing-value codes in week 2, and say so when you report the results:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>pain <span class="ot">&lt;-</span> pain <span class="sc">|&gt;</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Pain_Score =</span> <span class="fu">if_else</span>(Pain_Score <span class="sc">&gt;</span> <span class="dv">10</span>, <span class="cn">NA</span>, Pain_Score))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>if_else()</code> checks every row: where the score is above 10 it puts <code>NA</code>; everywhere else it keeps the original score.</p>
+</section>
+<section id="step-2-describe-and-plot-the-groups" class="level3">
+<h3 class="anchored" data-anchor-id="step-2-describe-and-plot-the-groups">Step 2: Describe and plot the groups</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>pain <span class="sc">|&gt;</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Group) <span class="sc">|&gt;</span></span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(Pain_Score)),</span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">median =</span> <span class="fu">median</span>(Pain_Score, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">q1 =</span> <span class="fu">quantile</span>(Pain_Score, <span class="fl">0.25</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">q3 =</span> <span class="fu">quantile</span>(Pain_Score, <span class="fl">0.75</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 5
+  Group      n median    q1    q3
+  &lt;fct&gt;  &lt;int&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1 Drug A    28      5     4  6.25
+2 Drug B    30      4     3  5   </code></pre>
+</div>
+</div>
+<p>The median pain score is 5 with Drug A (n = 28) and 4 with Drug B (n = 30). A pain score can only take whole-number values, so a bar chart of how many patients gave each score shows the distributions best:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>pain <span class="sc">|&gt;</span></span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Pain_Score)) <span class="sc">|&gt;</span></span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Pain_Score, <span class="at">fill =</span> Group)) <span class="sc">+</span></span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
+<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Group, <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb61-6"><a href="#cb61-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Drug A"</span> <span class="ot">=</span> <span class="st">"#b48fe0"</span>, <span class="st">"Drug B"</span> <span class="ot">=</span> <span class="st">"#4b2479"</span>)) <span class="sc">+</span></span>
+<span id="cb61-7"><a href="#cb61-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.5</span>, <span class="fl">10.5</span>)) <span class="sc">+</span></span>
+<span id="cb61-8"><a href="#cb61-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Pain scores by drug"</span>,</span>
+<span id="cb61-9"><a href="#cb61-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Pain score (0-10)"</span>,</span>
+<span id="cb61-10"><a href="#cb61-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Number of patients"</span>) <span class="sc">+</span></span>
+<span id="cb61-11"><a href="#cb61-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb61-12"><a href="#cb61-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="guide-1_files/figure-html/unnamed-chunk-27-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>filter(!is.na(Pain_Score))</code></td>
+<td>Leaves out the two missing scores before plotting. (ggplot would leave them out anyway, with a warning.)</td>
+</tr>
+<tr class="even">
+<td><code>geom_bar()</code></td>
+<td>Counts the rows with each value of x and draws a bar for each.</td>
+</tr>
+<tr class="odd">
+<td><code>facet_wrap(~ Group, ncol = 1)</code></td>
+<td>One panel per drug, stacked in a single column so the scales line up.</td>
+</tr>
+<tr class="even">
+<td><code>scale_x_continuous(breaks = 0:10, limits = ...)</code></td>
+<td>Labels every whole number from 0 to 10, and shows the full range of the scale.</td>
+</tr>
+</tbody>
+</table>
+<p>Both distributions are bunched at the lower scores and trail off to the right (they are <strong>right-skewed</strong>), and Drug A’s is shifted towards higher scores. Their shapes are similar enough for assumption 3.</p>
+</section>
+<section id="step-3-check-normality" class="level3">
+<h3 class="anchored" data-anchor-id="step-3-check-normality">Step 3: Check normality</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>pain <span class="sc">|&gt;</span></span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Group) <span class="sc">|&gt;</span></span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">p_value =</span> <span class="fu">shapiro.test</span>(Pain_Score)<span class="sc">$</span>p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  Group  p_value
+  &lt;fct&gt;    &lt;dbl&gt;
+1 Drug A 0.171  
+2 Drug B 0.00916</code></pre>
+</div>
+</div>
+<p>Drug A’s scores pass the Shapiro–Wilk test (p = 0.17), but Drug B’s fail it (p = 0.009). The skewed bar chart and the ordinal scale point the same way: a t-test isn’t appropriate, and the Mann–Whitney U test is.</p>
+</section>
+<section id="step-4-run-the-test-1" class="level3">
+<h3 class="anchored" data-anchor-id="step-4-run-the-test-1">Step 4: Run the test</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wilcox.test</span>(Pain_Score <span class="sc">~</span> Group, <span class="at">data =</span> pain, <span class="at">exact =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Wilcoxon rank sum test with continuity correction
+
+data:  Pain_Score by Group
+W = 603, p-value = 0.003674
+alternative hypothesis: true location shift is not equal to 0</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 62%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Pain_Score ~ Group, data = pain</code></td>
+<td>The same formula as an independent t-test. Rows with a missing score are left out automatically.</td>
+</tr>
+<tr class="even">
+<td><code>exact = FALSE</code></td>
+<td>Calculate the p-value from an approximation rather than exactly. With <strong>tied</strong> values (many patients with the same score), R can’t calculate an exact p-value, and would otherwise switch to the approximation anyway, with a warning. Setting it yourself avoids the warning.</td>
+</tr>
+</tbody>
+</table>
+<p>The test statistic is W = 603 and <em>p</em> = 0.0037. (R’s W is the same number as the Mann–Whitney U statistic for the first group.) Pain scores were significantly higher with Drug A.</p>
+</section>
+<section id="step-5-report" class="level3">
+<h3 class="anchored" data-anchor-id="step-5-report">Step 5: Report</h3>
+<blockquote class="blockquote">
+<p>Pain scores were compared between the two drugs with a Mann–Whitney U test, because the scores are ordinal and were not normally distributed in the Drug B group (Shapiro–Wilk <em>p</em> = 0.009). Two Drug A scores outside the 0–10 range of the scale were treated as missing. Pain scores were higher with Drug A (median 5, IQR 4 to 6.25, n = 28) than with Drug B (median 4, IQR 3 to 5, n = 30); <em>W</em> = 603, <em>p</em> = 0.004.</p>
+</blockquote>
+</section>
+</section>
+<section id="the-wilcoxon-signed-rank-test" class="level2">
+<h2 class="anchored" data-anchor-id="the-wilcoxon-signed-rank-test">The Wilcoxon signed-rank test</h2>
+<p>The Wilcoxon signed-rank test is the non-parametric alternative to the paired t-test. It ranks the sizes of the differences, then compares the total rank of the positive differences with the total rank of the negative ones.</p>
+<p><strong>Assumptions</strong></p>
+<ol type="1">
+<li>Paired observations.</li>
+<li>An ordinal or continuous outcome.</li>
+<li>The differences are roughly symmetric around their median.</li>
+</ol>
+<p><strong>Example.</strong> Back to the <code>sleep</code> data, with the <code>drug1</code> and <code>drug2</code> vectors you made above. Look at the differences first:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>sleep_diff <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">difference =</span> drug2 <span class="sc">-</span> drug1)</span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>sleep_diff<span class="sc">$</span>difference</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 1.2 2.4 1.3 1.3 0.0 1.0 1.8 0.8 4.6 1.4</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sleep_diff, <span class="fu">aes</span>(<span class="at">x =</span> difference)) <span class="sc">+</span></span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="fl">0.5</span>, <span class="at">fill =</span> <span class="st">"#753bbd"</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Extra sleep on drug 2 compared with drug 1"</span>,</span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Difference (hours)"</span>,</span>
+<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Number of patients"</span>) <span class="sc">+</span></span>
+<span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="guide-1_files/figure-html/unnamed-chunk-30-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(sleep_diff<span class="sc">$</span>difference)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Shapiro-Wilk normality test
+
+data:  sleep_diff$difference
+W = 0.82987, p-value = 0.03334</code></pre>
+</div>
+</div>
+<p><code>tibble()</code> makes a small data frame from the differences, because ggplot needs a data frame. Most differences are between 0.8 and 2.4 hours, but one patient slept 4.6 hours longer on drug 2, far more than anyone else. With that one value, the differences fail the Shapiro–Wilk test (p = 0.033). In a sample of ten, one unusual patient can make a mean unreliable, so the signed-rank test is a sensible choice.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wilcox.test</span>(drug1, drug2, <span class="at">paired =</span> <span class="cn">TRUE</span>, <span class="at">exact =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Wilcoxon signed rank test with continuity correction
+
+data:  drug1 and drug2
+V = 0, p-value = 0.009091
+alternative hypothesis: true location shift is not equal to 0</code></pre>
+</div>
+</div>
+<p>V is the total rank of the positive differences (drug 1 minus drug 2). It is 0 here, because no patient slept longer on drug 1. The test leaves out the one patient whose difference was exactly 0, so it is based on nine patients. <em>p</em> = 0.009.</p>
+<p>Medians describe the result:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="fu">median</span>(drug1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.35</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="fu">median</span>(drug2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.75</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="fu">median</span>(drug2 <span class="sc">-</span> drug1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.3</code></pre>
+</div>
+</div>
+<blockquote class="blockquote">
+<p>Extra sleep on the two drugs was compared with a Wilcoxon signed-rank test, because the differences were not normally distributed (Shapiro–Wilk <em>p</em> = 0.033). Patients gained a median of 1.75 hours of extra sleep on drug 2 and 0.35 hours on drug 1 (median difference 1.3 hours); nine of the ten slept longer on drug 2, and one slept the same on both. The difference was significant; <em>V</em> = 0, <em>p</em> = 0.009.</p>
+</blockquote>
+</section>
+</section>
+<section id="choosing-and-reporting-a-test" class="level1">
+<h1>Choosing and reporting a test</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 24%">
+<col style="width: 22%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Your data</th>
+<th>Assumptions met?</th>
+<th>Test</th>
+<th>R</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Two independent groups</td>
+<td>Yes, equal variances</td>
+<td>Student’s t-test</td>
+<td><code>t.test(y ~ group, data = d, var.equal = TRUE)</code></td>
+</tr>
+<tr class="even">
+<td>Two independent groups</td>
+<td>Yes, variances unequal (or not sure)</td>
+<td>Welch’s t-test</td>
+<td><code>t.test(y ~ group, data = d)</code></td>
+</tr>
+<tr class="odd">
+<td>Two independent groups</td>
+<td>No, or ordinal outcome</td>
+<td>Mann–Whitney U test</td>
+<td><code>wilcox.test(y ~ group, data = d, exact = FALSE)</code></td>
+</tr>
+<tr class="even">
+<td>Paired measurements</td>
+<td>Yes (differences normal)</td>
+<td>Paired t-test</td>
+<td><code>t.test(d$before, d$after, paired = TRUE)</code></td>
+</tr>
+<tr class="odd">
+<td>Paired measurements</td>
+<td>No, or ordinal outcome</td>
+<td>Wilcoxon signed-rank test</td>
+<td><code>wilcox.test(d$before, d$after, paired = TRUE, exact = FALSE)</code></td>
+</tr>
+<tr class="even">
+<td>One group vs a fixed value</td>
+<td>Yes</td>
+<td>One-sample t-test</td>
+<td><code>t.test(d$y, mu = value)</code></td>
+</tr>
+<tr class="odd">
+<td>One group vs a fixed value</td>
+<td>No, or ordinal outcome</td>
+<td>One-sample Wilcoxon test</td>
+<td><code>wilcox.test(d$y, mu = value, exact = FALSE)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Decide which test you will use from the design of the study, the type of outcome and the assumption checks, <strong>before</strong> you look at the p-value. Running several tests and reporting the one that gives p &lt; 0.05 is a form of <em>p-hacking</em>: it makes false positives much more likely, and it is research misconduct if it is hidden.</p>
+<p>A good report of a test includes:</p>
+<ol type="1">
+<li>the test, and why you chose it (including the assumption checks, briefly);</li>
+<li>descriptive statistics for each group: mean and SD (or median and IQR), and n;</li>
+<li>the size and direction of the difference, ideally with a 95% confidence interval;</li>
+<li>the test statistic with its degrees of freedom, and the p-value: <em>t</em>(18) = 7.93, <em>p</em> &lt; 0.001.</li>
+</ol>
+<p>Give p-values to two or three significant figures (<em>p</em> = 0.013, <em>p</em> = 0.0037). For very small values write <em>p</em> &lt; 0.001, never <em>p</em> = 0.000: a p-value is never exactly zero.</p>
+</section>
+<section id="putting-a-test-result-in-a-table" class="level1">
+<h1>Putting a test result in a table</h1>
+<p>The output of <code>t.test()</code> is designed for the Console, not for a report. The <strong>broom</strong> package, installed with the tidyverse but not loaded by <code>library(tidyverse)</code>, turns a test result into a one-row tibble, which you can then format with flextable, as in week 2:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)</span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(flextable)</span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a>bp_test <span class="ot">&lt;-</span> <span class="fu">t.test</span>(SBP <span class="sc">~</span> Sex, <span class="at">data =</span> bp, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(bp_test)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 10
+  estimate estimate1 estimate2 statistic    p.value parameter conf.low conf.high
+     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;      &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1    -16.4      120.      136.     -7.93    2.79e-7        18    -20.7     -12.1
+# ℹ 2 more variables: method &lt;chr&gt;, alternative &lt;chr&gt;</code></pre>
+</div>
+</div>
+<p><code>tidy()</code> gives the difference (<code>estimate</code>), the two means (<code>estimate1</code> and <code>estimate2</code>), the t statistic (<code>statistic</code>), the p-value, the degrees of freedom (<code>parameter</code>) and the confidence limits (<code>conf.low</code> and <code>conf.high</code>). Keep the columns you want, in the order you want, format the p-value, and build the table:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(bp_test) <span class="sc">|&gt;</span></span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">p.value =</span> <span class="fu">format.pval</span>(p.value, <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">eps =</span> <span class="fl">0.001</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(estimate1, estimate2, estimate, conf.low, conf.high,</span>
+<span id="cb81-4"><a href="#cb81-4" aria-hidden="true" tabindex="-1"></a>         statistic, parameter, p.value) <span class="sc">|&gt;</span></span>
+<span id="cb81-5"><a href="#cb81-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">flextable</span>() <span class="sc">|&gt;</span></span>
+<span id="cb81-6"><a href="#cb81-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_header_labels</span>(</span>
+<span id="cb81-7"><a href="#cb81-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">estimate1 =</span> <span class="st">"Mean, female (mmHg)"</span>,</span>
+<span id="cb81-8"><a href="#cb81-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">estimate2 =</span> <span class="st">"Mean, male (mmHg)"</span>,</span>
+<span id="cb81-9"><a href="#cb81-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">estimate =</span> <span class="st">"Difference (mmHg)"</span>,</span>
+<span id="cb81-10"><a href="#cb81-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">conf.low =</span> <span class="st">"95% CI, lower"</span>,</span>
+<span id="cb81-11"><a href="#cb81-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">conf.high =</span> <span class="st">"95% CI, upper"</span>,</span>
+<span id="cb81-12"><a href="#cb81-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">statistic =</span> <span class="st">"t"</span>,</span>
+<span id="cb81-13"><a href="#cb81-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">parameter =</span> <span class="st">"df"</span>,</span>
+<span id="cb81-14"><a href="#cb81-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">p.value =</span> <span class="st">"p"</span></span>
+<span id="cb81-15"><a href="#cb81-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb81-16"><a href="#cb81-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">colformat_double</span>(<span class="at">digits =</span> <span class="dv">2</span>) <span class="sc">|&gt;</span></span>
+<span id="cb81-17"><a href="#cb81-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">colformat_double</span>(<span class="at">j =</span> <span class="st">"parameter"</span>, <span class="at">digits =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb81-18"><a href="#cb81-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">autofit</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="tabwid"><style>.cl-d8bad469{}.cl-9f1c1ce9{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-23f6e2f7{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-0f1762d3{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-2b0a5f63{width:1.805in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-7c7b6df2{width:1.677in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-38816464{width:1.576in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-aad7b423{width:1.236in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-7aee1532{width:1.262in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-c2121d56{width:0.633in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-46f8ed24{width:0.455in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-2f6f3bb2{width:0.757in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-483e3c4f{width:1.805in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-022a1cec{width:1.677in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-ca10f617{width:1.576in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-56a3db3a{width:1.236in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-9d93fc7e{width:1.262in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-40c952d4{width:0.633in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-080c77b6{width:0.455in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-ef4a51f2{width:0.757in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-2b0a5f63"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">Mean, female (mmHg)</span></p></th><th class="cl-7c7b6df2"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">Mean, male (mmHg)</span></p></th><th class="cl-38816464"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">Difference (mmHg)</span></p></th><th class="cl-aad7b423"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">95% CI, lower</span></p></th><th class="cl-7aee1532"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">95% CI, upper</span></p></th><th class="cl-c2121d56"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">t</span></p></th><th class="cl-46f8ed24"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">df</span></p></th><th class="cl-2f6f3bb2"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">p</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-483e3c4f"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">119.80</span></p></td><td class="cl-022a1cec"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">136.20</span></p></td><td class="cl-ca10f617"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">-16.40</span></p></td><td class="cl-56a3db3a"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">-20.75</span></p></td><td class="cl-9d93fc7e"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">-12.05</span></p></td><td class="cl-40c952d4"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">-7.93</span></p></td><td class="cl-080c77b6"><p class="cl-23f6e2f7"><span class="cl-9f1c1ce9">18</span></p></td><td class="cl-ef4a51f2"><p class="cl-0f1762d3"><span class="cl-9f1c1ce9">&lt;0.001</span></p></td></tr></tbody></table></div>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>bp_test &lt;- t.test(...)</code></td>
+<td>Stores the test result, so you can use it more than once.</td>
+</tr>
+<tr class="even">
+<td><code>colformat_double(j = "parameter", digits = 0)</code></td>
+<td>Overrides the two decimal places for one column (<code>j</code> means column), so the degrees of freedom show as 18, not 18.00.</td>
+</tr>
+<tr class="odd">
+<td><code>format.pval(p.value, digits = 2, eps = 0.001)</code></td>
+<td>Turns the p-value into text with two significant figures, writing anything below 0.001 as “&lt;0.001”.</td>
+</tr>
+<tr class="even">
+<td><code>select(...)</code></td>
+<td>Keeps only the columns for the table, in this order.</td>
+</tr>
+<tr class="odd">
+<td><code>set_header_labels(...)</code>, <code>colformat_double()</code>, <code>autofit()</code></td>
+<td>As in week 2: readable headings, two decimal places, and columns sized to fit.</td>
+</tr>
+</tbody>
+</table>
+<p><code>save_as_docx()</code> saves the table as a Word document, as you saw in week 2.</p>
+</section>
+<section id="summary" class="level1">
+<h1>Summary</h1>
+<ul>
+<li>A hypothesis test asks how surprising your data would be if there were no difference in the population. A small p-value is evidence against “no difference”; a large one is not evidence <em>for</em> it.</li>
+<li>Report the size of a difference with its 95% confidence interval, not just the p-value.</li>
+<li>Choose the test from the design: <strong>independent</strong> groups, <strong>paired</strong> measurements, or <strong>one group against a fixed value</strong>.</li>
+<li>Check the assumptions with graphs and tests together: boxplots or Q–Q plots and the Shapiro–Wilk test for normality, Levene’s test for equal variances. Check the differences, not the raw values, for paired data.</li>
+<li>If the assumptions aren’t met, or the outcome is ordinal, use the non-parametric alternative and report medians and IQRs.</li>
+<li>Always check the range of your data before testing: impossible values, like a pain score of 11 on a 0–10 scale, have to be dealt with first.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../weeks/04-comparing-groups/prep-1.html" class="pagination-link" aria-label="Session 1 · Before the session">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Session 1 · Before the session</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../weeks/04-comparing-groups/workbook-1.html" class="pagination-link" aria-label="Session 1 · Workbook">
+        <span class="nav-page-text">Session 1 · Workbook</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>R for Biomedical Science · 2026/27</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

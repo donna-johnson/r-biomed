@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Guide to R 05: Debugging, getting help and adapting code – R for Biomedical Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../weeks/03-when-things-go-wrong/workbook.html" rel="next">
+<link href="../../weeks/03-when-things-go-wrong/prep.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-a1f79b07cc658047d019327afef43822.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../weeks/03-when-things-go-wrong/index.html">Week 3 · When things go wrong (online)</a></li><li class="breadcrumb-item"><a href="../../weeks/03-when-things-go-wrong/guide.html">Guide</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">R for Biomedical Science</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 1 · Getting started</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/01-getting-started/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 2 · Getting data into shape</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/02-data-into-shape/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 3 · When things go wrong (online)</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/prep.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before the workshop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/guide.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/workbook.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/03-when-things-go-wrong/clinic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Drop-in clinic</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 4 · Comparing groups</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/04-comparing-groups/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 5 · Relationships</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/05-relationships/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 6 · Categorical outcomes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/prep-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/prep-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Before the session</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/06-categorical-outcomes/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 7 · Choosing and justifying (online)</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/prep.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before the workshop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workshop · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Workshop · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis plan · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/07-choosing-and-justifying/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis plan · Template</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 8 · Time to event, and the whole process</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/prep.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before session 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/guide-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/workbook-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Workbook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/guide-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/08-time-to-event/workbook-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Workbook</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true">
+ <span class="menu-text">Week 9 · On your own</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/09-on-your-own/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/09-on-your-own/self-check.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Assessment self-check</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/09-on-your-own/problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Common problems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../weeks/09-on-your-own/workbook.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Progress log</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true">
+ <span class="menu-text">Reference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/startup-troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Guide to R 00: Start-up and troubleshooting</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#when-r-talks-back" id="toc-when-r-talks-back" class="nav-link active" data-scroll-target="#when-r-talks-back">When R talks back</a>
+  <ul class="collapse">
+  <li><a href="#errors-warnings-and-messages" id="toc-errors-warnings-and-messages" class="nav-link" data-scroll-target="#errors-warnings-and-messages">Errors, warnings and messages</a></li>
+  <li><a href="#how-to-read-an-error-message" id="toc-how-to-read-an-error-message" class="nav-link" data-scroll-target="#how-to-read-an-error-message">How to read an error message</a></li>
+  </ul></li>
+  <li><a href="#the-errors-youll-meet-most-often" id="toc-the-errors-youll-meet-most-often" class="nav-link" data-scroll-target="#the-errors-youll-meet-most-often">The errors you’ll meet most often</a>
+  <ul class="collapse">
+  <li><a href="#object-not-found" id="toc-object-not-found" class="nav-link" data-scroll-target="#object-not-found">“object not found”</a></li>
+  <li><a href="#could-not-find-function" id="toc-could-not-find-function" class="nav-link" data-scroll-target="#could-not-find-function">“could not find function”</a></li>
+  <li><a href="#there-is-no-package-called" id="toc-there-is-no-package-called" class="nav-link" data-scroll-target="#there-is-no-package-called">“there is no package called …”</a></li>
+  <li><a href="#unexpected-symbol-unexpected-string-constant-unexpected" id="toc-unexpected-symbol-unexpected-string-constant-unexpected" class="nav-link" data-scroll-target="#unexpected-symbol-unexpected-string-constant-unexpected">“unexpected symbol”, “unexpected string constant”, “unexpected ‘)’”</a></li>
+  <li><a href="#the-prompt-r-is-waiting" id="toc-the-prompt-r-is-waiting" class="nav-link" data-scroll-target="#the-prompt-r-is-waiting">The <code>+</code> prompt: R is waiting</a></li>
+  <li><a href="#does-not-exist-in-current-working-directory" id="toc-does-not-exist-in-current-working-directory" class="nav-link" data-scroll-target="#does-not-exist-in-current-working-directory">“does not exist in current working directory”</a></li>
+  <li><a href="#cant-select-columns-that-dont-exist" id="toc-cant-select-columns-that-dont-exist" class="nav-link" data-scroll-target="#cant-select-columns-that-dont-exist">“Can’t select columns that don’t exist”</a></li>
+  <li><a href="#we-detected-a-named-input" id="toc-we-detected-a-named-input" class="nav-link" data-scroll-target="#we-detected-a-named-input">“We detected a named input”</a></li>
+  <li><a href="#ggplot-instead-of-or-in-the-wrong-place" id="toc-ggplot-instead-of-or-in-the-wrong-place" class="nav-link" data-scroll-target="#ggplot-instead-of-or-in-the-wrong-place">ggplot: <code>|&gt;</code> instead of <code>+</code>, or <code>+</code> in the wrong place</a></li>
+  <li><a href="#non-numeric-argument-to-binary-operator" id="toc-non-numeric-argument-to-binary-operator" class="nav-link" data-scroll-target="#non-numeric-argument-to-binary-operator">“non-numeric argument to binary operator”</a></li>
+  <li><a href="#insufficient-values-in-manual-scale" id="toc-insufficient-values-in-manual-scale" class="nav-link" data-scroll-target="#insufficient-values-in-manual-scale">“Insufficient values in manual scale”</a></li>
+  </ul></li>
+  <li><a href="#bugs-that-dont-produce-an-error" id="toc-bugs-that-dont-produce-an-error" class="nav-link" data-scroll-target="#bugs-that-dont-produce-an-error">Bugs that don’t produce an error</a>
+  <ul class="collapse">
+  <li><a href="#the-change-wasnt-saved" id="toc-the-change-wasnt-saved" class="nav-link" data-scroll-target="#the-change-wasnt-saved">The change wasn’t saved</a></li>
+  <li><a href="#a-value-that-doesnt-match-exactly" id="toc-a-value-that-doesnt-match-exactly" class="nav-link" data-scroll-target="#a-value-that-doesnt-match-exactly">A value that doesn’t match exactly</a></li>
+  <li><a href="#with-more-than-one-value" id="toc-with-more-than-one-value" class="nav-link" data-scroll-target="#with-more-than-one-value"><code>==</code> with more than one value</a></li>
+  <li><a href="#missing-values" id="toc-missing-values" class="nav-link" data-scroll-target="#missing-values">Missing values</a></li>
+  <li><a href="#numbers-that-are-really-text" id="toc-numbers-that-are-really-text" class="nav-link" data-scroll-target="#numbers-that-are-really-text">Numbers that are really text</a></li>
+  <li><a href="#colours-that-dont-appear" id="toc-colours-that-dont-appear" class="nav-link" data-scroll-target="#colours-that-dont-appear">Colours that don’t appear</a></li>
+  </ul></li>
+  <li><a href="#a-routine-for-fixing-any-error" id="toc-a-routine-for-fixing-any-error" class="nav-link" data-scroll-target="#a-routine-for-fixing-any-error">A routine for fixing any error</a>
+  <ul class="collapse">
+  <li><a href="#rstudio-can-help" id="toc-rstudio-can-help" class="nav-link" data-scroll-target="#rstudio-can-help">RStudio can help</a></li>
+  </ul></li>
+  <li><a href="#getting-help" id="toc-getting-help" class="nav-link" data-scroll-target="#getting-help">Getting help</a>
+  <ul class="collapse">
+  <li><a href="#rs-own-help-pages" id="toc-rs-own-help-pages" class="nav-link" data-scroll-target="#rs-own-help-pages">R’s own help pages</a></li>
+  <li><a href="#cheat-sheets-and-books" id="toc-cheat-sheets-and-books" class="nav-link" data-scroll-target="#cheat-sheets-and-books">Cheat sheets and books</a></li>
+  <li><a href="#searching-the-web" id="toc-searching-the-web" class="nav-link" data-scroll-target="#searching-the-web">Searching the web</a></li>
+  <li><a href="#asking-a-person" id="toc-asking-a-person" class="nav-link" data-scroll-target="#asking-a-person">Asking a person</a></li>
+  <li><a href="#ai-chat-assistants" id="toc-ai-chat-assistants" class="nav-link" data-scroll-target="#ai-chat-assistants">AI chat assistants</a></li>
+  </ul></li>
+  <li><a href="#adapting-code-to-a-new-dataset" id="toc-adapting-code-to-a-new-dataset" class="nav-link" data-scroll-target="#adapting-code-to-a-new-dataset">Adapting code to a new dataset</a>
+  <ul class="collapse">
+  <li><a href="#fixed-parts-and-flexible-parts" id="toc-fixed-parts-and-flexible-parts" class="nav-link" data-scroll-target="#fixed-parts-and-flexible-parts">Fixed parts and flexible parts</a></li>
+  <li><a href="#the-first-checks-to-run-on-any-new-dataset" id="toc-the-first-checks-to-run-on-any-new-dataset" class="nav-link" data-scroll-target="#the-first-checks-to-run-on-any-new-dataset">The first checks to run on any new dataset</a></li>
+  <li><a href="#change-one-thing-at-a-time" id="toc-change-one-thing-at-a-time" class="nav-link" data-scroll-target="#change-one-thing-at-a-time">Change one thing at a time</a></li>
+  <li><a href="#a-worked-example" id="toc-a-worked-example" class="nav-link" data-scroll-target="#a-worked-example">A worked example</a></li>
+  <li><a href="#editing-ggplot-code-safely" id="toc-editing-ggplot-code-safely" class="nav-link" data-scroll-target="#editing-ggplot-code-safely">Editing ggplot code safely</a></li>
+  <li><a href="#a-routine-for-adapting-code" id="toc-a-routine-for-adapting-code" class="nav-link" data-scroll-target="#a-routine-for-adapting-code">A routine for adapting code</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="guide.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../weeks/03-when-things-go-wrong/index.html">Week 3 · When things go wrong (online)</a></li><li class="breadcrumb-item"><a href="../../weeks/03-when-things-go-wrong/guide.html">Guide</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Guide to R 05: Debugging, getting help and adapting code</h1>
+<p class="subtitle lead">R for Biomedical Science · Leeds Beckett University</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How to use this guide
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This guide is your reference for week 3. It covers what to do when code goes wrong: how to read R’s error messages, the errors beginners meet most often, the bugs that produce no error at all, a routine for fixing any problem, where to find help, and how to adapt working code to a new dataset without breaking it. The <a href="../../reference/startup-troubleshooting.html">start-up and troubleshooting guide</a> has a quick-reference table of errors and fixes; this guide explains the thinking behind it. Every error message on this page was produced by running the code when the page was built, so it is exactly what you’ll see.</p>
+</div>
+</div>
+<p>The examples use the tidyverse, the <code>covid_stats.csv</code> data from week 2, and some of the datasets that come with R.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>covid <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/covid_stats.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="when-r-talks-back" class="level1">
+<h1>When R talks back</h1>
+<section id="errors-warnings-and-messages" class="level2">
+<h2 class="anchored" data-anchor-id="errors-warnings-and-messages">Errors, warnings and messages</h2>
+<p>R gives three kinds of feedback, and they mean very different things.</p>
+<p>An <strong>error</strong> means R has stopped. It couldn’t do what you asked, so there is no result, and any code that depends on this line will fail too.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sqrt</span>(<span class="st">"nine"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `sqrt()`:
+! non-numeric argument to mathematical function</code></pre>
+</div>
+</div>
+<p>A <strong>warning</strong> means R <em>has</em> done something and given you a result, but it’s telling you that the result may not be what you intended:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as.numeric</span>(<span class="fu">c</span>(<span class="st">"4.2"</span>, <span class="st">"5.1"</span>, <span class="st">"High"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: NAs introduced by coercion</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4.2 5.1  NA</code></pre>
+</div>
+</div>
+<p>A <strong>message</strong> is information. Nothing has gone wrong; <code>read_csv()</code>’s report of the columns it imported is a message.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">message</span>(<span class="st">"Data imported: 60 rows and 8 columns"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Data imported: 60 rows and 8 columns</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 40%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>R says</th>
+<th>It means</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Error</strong></td>
+<td>R has stopped, and there is no result.</td>
+<td>Fix it before going any further.</td>
+</tr>
+<tr class="even">
+<td><strong>Warning</strong></td>
+<td>There <em>is</em> a result, but something about it may be wrong.</td>
+<td>Read it, and decide whether what it describes is acceptable. Never ignore a warning you don’t understand.</td>
+</tr>
+<tr class="odd">
+<td><strong>Message</strong></td>
+<td>Information only.</td>
+<td>Read it, then carry on.</td>
+</tr>
+</tbody>
+</table>
+<p>Warnings are the easiest to ignore and the most dangerous. “NAs introduced by coercion” means some of your data has just quietly become missing; “Removed 8 rows containing missing values” means a plot is based on fewer observations than you think. Both may be fine, but only you can decide.</p>
+</section>
+<section id="how-to-read-an-error-message" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-read-an-error-message">How to read an error message</h2>
+<p>Error messages look intimidating, but they have a structure. In base R the message is short: it sometimes names the function where things went wrong, and then states the problem.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(Age)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error:
+! object 'Age' not found</code></pre>
+</div>
+</div>
+<p>There’s no object called <code>Age</code>: it’s a <em>column</em> inside <code>covid</code>, and R doesn’t look inside data frames unless you tell it to (with <code>covid$Age</code>, or inside a tidyverse function such as <code>summarise()</code>).</p>
+<p>Tidyverse error messages are longer, but more helpful, because they tell you <em>where</em> as well as <em>what</em>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>covid <span class="sc">|&gt;</span> <span class="fu">filter</span>(age <span class="sc">&gt;</span> <span class="dv">50</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `filter()`:
+ℹ In argument: `age &gt; 50`.
+Caused by error:
+! object 'age' not found</code></pre>
+</div>
+</div>
+<ul>
+<li>The first line names the <strong>function</strong> that failed: <code>filter()</code>.</li>
+<li>The line starting <strong>ℹ</strong> says <strong>where</strong> in that function: the argument <code>age &gt; 50</code>.</li>
+<li>The line starting <strong>!</strong> under “Caused by error” says <strong>what</strong> went wrong: object ‘age’ not found.</li>
+</ul>
+<p>So the problem is the name <code>age</code>: the column is called <code>Age</code>, with a capital A. Some tidyverse messages go further and suggest a fix on a line starting ℹ, or list what R found on lines starting ✖. Read to the end before you start changing things.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>R reports where it <em>noticed</em> the problem, not where you <em>made</em> it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A missing bracket on one line may only cause an error several lines later, when R finally realises something is wrong. If the line in the error looks fine, look at the lines just before it.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="the-errors-youll-meet-most-often" class="level1">
+<h1>The errors you’ll meet most often</h1>
+<section id="object-not-found" class="level2">
+<h2 class="anchored" data-anchor-id="object-not-found">“object not found”</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(Covid)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error:
+! object 'Covid' not found</code></pre>
+</div>
+</div>
+<p>R can’t find anything called <code>Covid</code>. It almost always means one of three things: the name is <strong>misspelled</strong>, the <strong>capitals</strong> are different (<code>covid</code> and <code>Covid</code> are different names), or the object hasn’t been <strong>created yet</strong> in this session (the line that makes it hasn’t been run). Check the Environment pane, which lists every object that exists right now.</p>
+</section>
+<section id="could-not-find-function" class="level2">
+<h2 class="anchored" data-anchor-id="could-not-find-function">“could not find function”</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">clean_nmes</span>(covid)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `clean_nmes()`:
+! could not find function "clean_nmes"</code></pre>
+</div>
+</div>
+<p>R doesn’t know a function by this name. Either it’s <strong>misspelled</strong> (here, <code>clean_names</code>), or it comes from a <strong>package that hasn’t been loaded</strong> in this session. <code>clean_names()</code> is in janitor, so it also needs <code>library(janitor)</code>.</p>
+</section>
+<section id="there-is-no-package-called" class="level2">
+<h2 class="anchored" data-anchor-id="there-is-no-package-called">“there is no package called …”</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitorr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `library()`:
+! there is no package called 'janitorr'</code></pre>
+</div>
+</div>
+<p>The package isn’t installed on this computer, or (as here) its name is misspelled. If the name is right, install it once in the Console with <code>install.packages("janitor")</code>, then load it with <code>library()</code>.</p>
+</section>
+<section id="unexpected-symbol-unexpected-string-constant-unexpected" class="level2">
+<h2 class="anchored" data-anchor-id="unexpected-symbol-unexpected-string-constant-unexpected">“unexpected symbol”, “unexpected string constant”, “unexpected ‘)’”</h2>
+<p>These are <strong>syntax errors</strong>: R couldn’t make sense of the code at all, so it didn’t try to run any of it. They nearly always come from a missing or extra comma, bracket or quotation mark. Syntax errors stop a Quarto document from rendering, so the examples below aren’t run; the comment underneath each one shows the error R gives.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Age (years)"</span> <span class="at">y =</span> <span class="st">"WBC"</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Error: unexpected symbol in "labs(x = "Age (years)" y"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A comma is missing between the two arguments, so R finds <code>y</code> where it expected a comma or a closing bracket.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">c</span>(<span class="fl">5.2</span>, <span class="fl">6.1</span>, <span class="fl">7.4</span>))<span class="er">)</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Error: unexpected ')' in "mean(c(5.2, 6.1, 7.4)))"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>One closing bracket too many.</p>
+</section>
+<section id="the-prompt-r-is-waiting" class="level2">
+<h2 class="anchored" data-anchor-id="the-prompt-r-is-waiting">The <code>+</code> prompt: R is waiting</h2>
+<p>If you run code with an <strong>unclosed</strong> bracket or quotation mark, there is often no error at all. Instead, the Console prompt changes from <code>&gt;</code> to <code>+</code>: R thinks you haven’t finished typing and is waiting for the rest.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>covid <span class="sc">|&gt;</span> <span class="fu">filter</span>(Sex <span class="sc">==</span> <span class="st">"Male)</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="st">+</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Press <strong>Esc</strong> to cancel, then find the missing <code>)</code> or <code>"</code>. In the script editor, a missing quotation mark usually shows up because everything after it turns the colour of text.</p>
+</section>
+<section id="does-not-exist-in-current-working-directory" class="level2">
+<h2 class="anchored" data-anchor-id="does-not-exist-in-current-working-directory">“does not exist in current working directory”</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>covid <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/covid_stat.csv"</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Error: 'data/covid_stat.csv' does not exist in current working directory ('C:/Users/yourname/OneDrive/R_module').</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>R looked for the file and it wasn’t there. Check, in this order: that the project is open (its name shows at the top right of RStudio); that the file is really in the <code>data</code> folder (<code>list.files("data")</code> lists what’s there); and that the name in your code matches exactly, including the extension. Here the file is <code>covid_stats.csv</code>, with an “s”.</p>
+</section>
+<section id="cant-select-columns-that-dont-exist" class="level2">
+<h2 class="anchored" data-anchor-id="cant-select-columns-that-dont-exist">“Can’t select columns that don’t exist”</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>covid <span class="sc">|&gt;</span> <span class="fu">select</span>(Patient_ID, crp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `select()`:
+! Can't select columns that don't exist.
+✖ Column `crp` doesn't exist.</code></pre>
+</div>
+</div>
+<p>A column name is wrong. The ✖ line names the one R couldn’t find. <code>names(covid)</code> lists the real names; this one is <code>CRP_mg.L</code>.</p>
+</section>
+<section id="we-detected-a-named-input" class="level2">
+<h2 class="anchored" data-anchor-id="we-detected-a-named-input">“We detected a named input”</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>covid <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="at">COVID_Result =</span> <span class="st">"Positive"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `filter()`:
+! We detected a named input.
+ℹ This usually means that you've used `=` instead of `==`.
+ℹ Did you mean `COVID_Result == "Positive"`?</code></pre>
+</div>
+</div>
+<p>One equals sign instead of two inside <code>filter()</code>. <code>=</code> names an argument; <code>==</code> asks “is it equal to?”. The message even suggests the fix.</p>
+</section>
+<section id="ggplot-instead-of-or-in-the-wrong-place" class="level2">
+<h2 class="anchored" data-anchor-id="ggplot-instead-of-or-in-the-wrong-place">ggplot: <code>|&gt;</code> instead of <code>+</code>, or <code>+</code> in the wrong place</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(covid, <span class="fu">aes</span>(<span class="at">x =</span> COVID_Result, <span class="at">y =</span> CRP_mg.L)) <span class="sc">|&gt;</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `geom_boxplot()`:
+! `mapping` must be created by `aes()`.
+✖ You've supplied a &lt;ggplot2::ggplot&gt; object.
+ℹ Did you use `%&gt;%` or `|&gt;` instead of `+`?</code></pre>
+</div>
+</div>
+<p>The layers of a ggplot are joined with <code>+</code>, not the pipe. A related slip is putting the <code>+</code> at the <em>start</em> of a line instead of the end:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(covid, <span class="fu">aes</span>(<span class="at">x =</span> Age, <span class="at">y =</span> WBC))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="guide_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>  <span class="sc">+</span> <span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error:
+! Cannot use `+` with a single argument.
+ℹ Did you accidentally put `+` on a new line?</code></pre>
+</div>
+</div>
+<p>R treats the first line as complete, draws an empty plot, and then can’t make sense of a line that begins with <code>+</code>. The <code>+</code> must go at the <strong>end</strong> of a line, so R knows more is coming.</p>
+</section>
+<section id="non-numeric-argument-to-binary-operator" class="level2">
+<h2 class="anchored" data-anchor-id="non-numeric-argument-to-binary-operator">“non-numeric argument to binary operator”</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="st">"5"</span> <span class="sc">+</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `"5" + 1`:
+! non-numeric argument to binary operator</code></pre>
+</div>
+</div>
+<p>You’ve tried to do arithmetic with text. Usually it means a column you expected to be numeric has been read as character (week 1’s “High” in the CRP column); check with <code>glimpse()</code>.</p>
+</section>
+<section id="insufficient-values-in-manual-scale" class="level2">
+<h2 class="anchored" data-anchor-id="insufficient-values-in-manual-scale">“Insufficient values in manual scale”</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ToothGrowth, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(dose), <span class="at">y =</span> len, <span class="at">fill =</span> <span class="fu">factor</span>(dose))) <span class="sc">+</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#b48fe0"</span>, <span class="st">"#4b2479"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `palette()`:
+! Insufficient values in manual scale. 3 needed but only 2 provided.</code></pre>
+</div>
+</div>
+<p>There are three doses but only two colours. <code>scale_fill_manual()</code> needs one colour for every group. This is one of the commonest errors when you adapt plotting code to new data.</p>
+</section>
+</section>
+<section id="bugs-that-dont-produce-an-error" class="level1">
+<h1>Bugs that don’t produce an error</h1>
+<p>The hardest bugs to find are the ones where R runs happily and gives you the wrong answer. Learn to be suspicious of results that are surprising: an empty table, an <code>NA</code>, or a number far bigger or smaller than you expected.</p>
+<section id="the-change-wasnt-saved" class="level2">
+<h2 class="anchored" data-anchor-id="the-change-wasnt-saved">The change wasn’t saved</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>covid <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">Sex =</span> <span class="fu">factor</span>(Sex))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 60 × 8
+   Patient_ID   Age Sex    COVID_Result   WBC CRP_mg.L BP_Sys Cholesterol
+   &lt;chr&gt;      &lt;dbl&gt; &lt;fct&gt;  &lt;chr&gt;        &lt;dbl&gt;    &lt;dbl&gt;  &lt;dbl&gt;       &lt;dbl&gt;
+ 1 P001          66 Male   Positive       5.8     14.6    132         4.3
+ 2 P002          56 Male   Positive       5.4     18.6    123         4.9
+ 3 P003          69 Female Negative       6.2     27.4    157         5.3
+ 4 P004          78 Female Positive       4.5     15.4    125         4.2
+ 5 P005          62 Female Positive       7.5      3.5    115         4.2
+ 6 P006          52 Female Positive       6.9      4.7    122         5.1
+ 7 P007          62 Female Negative       4.5     15.6    145         6.7
+ 8 P008          54 Male   Positive       6.9     13.5    138         2.7
+ 9 P009          49 Female Negative       3.9    310       97         4.4
+10 P010          68 Male   Negative       6.8      8.2    164         6.1
+# ℹ 50 more rows</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(covid<span class="sc">$</span>Sex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "character"</code></pre>
+</div>
+</div>
+<p><code>mutate()</code> worked, and printed the result, but <code>Sex</code> is still character, because the result wasn’t assigned. dplyr functions never change the original object. To keep a change, write <code>covid &lt;- covid |&gt; mutate(...)</code>.</p>
+</section>
+<section id="a-value-that-doesnt-match-exactly" class="level2">
+<h2 class="anchored" data-anchor-id="a-value-that-doesnt-match-exactly">A value that doesn’t match exactly</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>covid <span class="sc">|&gt;</span> <span class="fu">filter</span>(Sex <span class="sc">==</span> <span class="st">"male"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 0 × 8
+# ℹ 8 variables: Patient_ID &lt;chr&gt;, Age &lt;dbl&gt;, Sex &lt;chr&gt;, COVID_Result &lt;chr&gt;,
+#   WBC &lt;dbl&gt;, CRP_mg.L &lt;dbl&gt;, BP_Sys &lt;dbl&gt;, Cholesterol &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<p>No rows, and no error: there are no patients whose sex is “male” in lower case. Text must match exactly, including capitals and spaces. <code>count(Sex)</code> shows how the values are really written.</p>
+</section>
+<section id="with-more-than-one-value" class="level2">
+<h2 class="anchored" data-anchor-id="with-more-than-one-value"><code>==</code> with more than one value</h2>
+<p>Suppose you want every patient who is male or female (which is everyone):</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>covid <span class="sc">|&gt;</span> <span class="fu">filter</span>(Sex <span class="sc">==</span> <span class="fu">c</span>(<span class="st">"Male"</span>, <span class="st">"Female"</span>)) <span class="sc">|&gt;</span> <span class="fu">nrow</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 27</code></pre>
+</div>
+</div>
+<p>Only 27 of the 60 patients come back, and there’s no warning. <code>==</code> compares the values one by one, <em>in pairs</em>: the first patient with “Male”, the second with “Female”, the third with “Male” again, and so on, so a patient is kept only if their sex happens to match the position they’re in. To ask “is the value one of these?”, use <code>%in%</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>covid <span class="sc">|&gt;</span> <span class="fu">filter</span>(Sex <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Male"</span>, <span class="st">"Female"</span>)) <span class="sc">|&gt;</span> <span class="fu">nrow</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 60</code></pre>
+</div>
+</div>
+</section>
+<section id="missing-values" class="level2">
+<h2 class="anchored" data-anchor-id="missing-values">Missing values</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>covid <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="at">mean_wbc =</span> <span class="fu">mean</span>(WBC))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 1
+  mean_wbc
+     &lt;dbl&gt;
+1       NA</code></pre>
+</div>
+</div>
+<p><code>NA</code>, because three patients have no WBC result. Add <code>na.rm = TRUE</code>, and report how many values the mean is based on.</p>
+</section>
+<section id="numbers-that-are-really-text" class="level2">
+<h2 class="anchored" data-anchor-id="numbers-that-are-really-text">Numbers that are really text</h2>
+<p>You met this in week 1: if a numeric column contains even one piece of text, R reads the whole column as text, and comparisons such as <code>CRP &gt; 10</code> then compare alphabetically. No error, wrong answer. Always check the column types with <code>glimpse()</code> after importing.</p>
+</section>
+<section id="colours-that-dont-appear" class="level2">
+<h2 class="anchored" data-anchor-id="colours-that-dont-appear">Colours that don’t appear</h2>
+<p>If the names in <code>scale_fill_manual(values = c(...))</code> don’t match the groups in your data exactly (say, <code>"positive"</code> when the data say <code>"Positive"</code>), the unmatched groups are drawn in grey. ggplot may give a warning, but it’s easy to miss. Check the groups with <code>count()</code> and copy their names exactly.</p>
+</section>
+</section>
+<section id="a-routine-for-fixing-any-error" class="level1">
+<h1>A routine for fixing any error</h1>
+<p>When something goes wrong, work through these steps in order. Most problems are solved by step 3.</p>
+<ol type="1">
+<li><strong>Read the whole message.</strong> Which function failed, where, and what does the last line say?</li>
+<li><strong>Find the line.</strong> In a workbook, it’s the first chunk that fails; in a pipeline, it’s the function named in the message. Fix the <em>first</em> error first: later errors are often just knock-on effects.</li>
+<li><strong>Check the usual suspects.</strong> Spelling and capital letters; commas; brackets and quotation marks in pairs; <code>==</code> not <code>=</code>; <code>+</code> not <code>|&gt;</code> in ggplot; <code>&lt;-</code> if a change needs to be kept.</li>
+<li><strong>Look at the object.</strong> Is it what you think it is? <code>names()</code> lists the columns, <code>glimpse()</code> shows their types and values, and <code>count()</code> shows the categories.</li>
+<li><strong>Run a pipeline one step at a time.</strong> Select the code from the start of the pipeline up to (but not including) the <code>|&gt;</code> at the end of a line, and press <strong>Ctrl + Enter</strong> to run just that part. Check the result, then add the next step. The step where the output stops making sense is where the bug is.</li>
+<li><strong>Start from a clean slate.</strong> <em>Session › Restart R</em> (Ctrl + Shift + F10), then <em>Run › Run All</em> (Ctrl + Alt + R). Code that only worked because of something typed in the Console, or chunks run out of order, fails here. Rendering does the same thing, which is why a workbook can fail to render even though every chunk “worked”.</li>
+<li><strong>Make it smaller.</strong> Cut the problem down to the fewest lines, and the smallest data, that still show it. Often the cause becomes obvious while you do this; if not, you now have exactly what you need to ask for help.</li>
+<li><strong>Ask for help</strong> (see below).</li>
+</ol>
+<p>Here is step 5 in action. This pipeline is meant to give the percentage of patients in each group with a CRP above 10 mg/L, but it fails:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>covid <span class="sc">|&gt;</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(CRP_mg.L)) <span class="sc">|&gt;</span></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">crp_high =</span> CRP_mg.L <span class="sc">&gt;</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(COVID_Result) <span class="sc">|&gt;</span></span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">percent_high =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(crp_hihg))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `summarise()`:
+ℹ In argument: `percent_high = 100 * mean(crp_hihg)`.
+ℹ In group 1: `COVID_Result = "Negative"`.
+Caused by error:
+! object 'crp_hihg' not found</code></pre>
+</div>
+</div>
+<p>Running it one step at a time, up to the end of the <code>mutate()</code> line, shows what the data look like before <code>group_by()</code> and <code>summarise()</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>covid <span class="sc">|&gt;</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(CRP_mg.L)) <span class="sc">|&gt;</span></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">crp_high =</span> CRP_mg.L <span class="sc">&gt;</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Patient_ID, CRP_mg.L, crp_high) <span class="sc">|&gt;</span></span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 3
+  Patient_ID CRP_mg.L crp_high
+  &lt;chr&gt;         &lt;dbl&gt; &lt;lgl&gt;   
+1 P001           14.6 TRUE    
+2 P002           18.6 TRUE    
+3 P003           27.4 TRUE    
+4 P004           15.4 TRUE    
+5 P005            3.5 FALSE   
+6 P006            4.7 FALSE   </code></pre>
+</div>
+</div>
+<p>The new column is called <code>crp_high</code>, so <code>crp_hihg</code> in <code>summarise()</code> is a typing slip. Fixed:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>covid <span class="sc">|&gt;</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(CRP_mg.L)) <span class="sc">|&gt;</span></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">crp_high =</span> CRP_mg.L <span class="sc">&gt;</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(COVID_Result) <span class="sc">|&gt;</span></span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">percent_high =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(crp_high))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  COVID_Result     n percent_high
+  &lt;chr&gt;        &lt;int&gt;        &lt;dbl&gt;
+1 Negative        30         63.3
+2 Positive        25         60  </code></pre>
+</div>
+</div>
+<p>(<code>mean()</code> of <code>TRUE</code>/<code>FALSE</code> values gives the proportion that are <code>TRUE</code>, as in week 2.)</p>
+<section id="rstudio-can-help" class="level2">
+<h2 class="anchored" data-anchor-id="rstudio-can-help">RStudio can help</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 65%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Red crosses and wavy underlines in the script editor</td>
+<td>RStudio has spotted a syntax problem (a missing bracket, say) before you’ve even run the line. Hover over the cross to see what it thinks is wrong.</td>
+</tr>
+<tr class="even">
+<td>Bracket matching</td>
+<td>Put the cursor next to a bracket and its partner is highlighted. <em>Tools › Global Options › Code › Display › Use rainbow parentheses</em> colours each pair differently.</td>
+</tr>
+<tr class="odd">
+<td>Ctrl + I</td>
+<td>Re-indents the selected code. If the indentation suddenly looks wrong, a bracket or comma is probably missing just above.</td>
+</tr>
+<tr class="even">
+<td>Ctrl + Shift + A</td>
+<td>Reformats the selected code with consistent spacing, which can make problems easier to see.</td>
+</tr>
+<tr class="odd">
+<td>Environment pane</td>
+<td>Lists every object that exists right now, so you can check whether something has been created.</td>
+</tr>
+<tr class="even">
+<td>Ctrl + Shift + F10, then Ctrl + Alt + R</td>
+<td>Restart R, then run every chunk from the top, just as rendering does.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="getting-help" class="level1">
+<h1>Getting help</h1>
+<section id="rs-own-help-pages" class="level2">
+<h2 class="anchored" data-anchor-id="rs-own-help-pages">R’s own help pages</h2>
+<p>Every function has a help page. Type <code>?</code> and the function name in the Console, and it opens in the Help pane:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>?read_csv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Help pages all follow the same layout. <strong>Description</strong> says what the function does. <strong>Usage</strong> shows every argument with its default value. <strong>Arguments</strong> explains each one. <strong>Value</strong> describes what you get back. And <strong>Examples</strong>, at the bottom, has code you can copy and run, which is often the quickest way to understand a function.</p>
+<p>The defaults matter, because they’re what you get when you don’t say otherwise. <code>args()</code> shows them without opening the full page:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">args</span>(sd)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>function (x, na.rm = FALSE) 
+NULL</code></pre>
+</div>
+</div>
+<p><code>na.rm = FALSE</code> is why <code>sd()</code> gives <code>NA</code> when a value is missing, unless you change it to <code>TRUE</code>.</p>
+<p>If you don’t know a function’s name, <code>??</code> searches every help page for a word, for example <code>??histogram</code>. Many packages also have longer tutorials called <strong>vignettes</strong>: <code>vignette(package = "dplyr")</code> lists dplyr’s.</p>
+</section>
+<section id="cheat-sheets-and-books" class="level2">
+<h2 class="anchored" data-anchor-id="cheat-sheets-and-books">Cheat sheets and books</h2>
+<ul>
+<li><strong>RStudio cheat sheets</strong>: <em>Help › Cheat Sheets</em> has one-page summaries of dplyr, ggplot2 and more. They’re very good for finding the function you need when you don’t know its name.</li>
+<li><strong>R for Data Science</strong>, 2nd edition, by Hadley Wickham, Mine Çetinkaya-Rundel and Garrett Grolemund, is free online at <a href="https://r4ds.hadley.nz">r4ds.hadley.nz</a>. It uses the same tidyverse approach as this module.</li>
+<li>The package websites, such as <a href="https://dplyr.tidyverse.org">dplyr.tidyverse.org</a> and <a href="https://ggplot2.tidyverse.org">ggplot2.tidyverse.org</a>, have every help page, with the examples already run.</li>
+</ul>
+</section>
+<section id="searching-the-web" class="level2">
+<h2 class="anchored" data-anchor-id="searching-the-web">Searching the web</h2>
+<p>Someone has almost certainly had your error before. Copy the general part of the message, leave out anything specific to you (your object and column names, your file paths), and add “R” and the package name: for example, <em>R dplyr “Can’t select columns that don’t exist”</em>. Answers on sites such as Stack Overflow and the <a href="https://forum.posit.co">Posit Community forum</a> are often excellent, but check the date: R and its packages change, and an answer from ten years ago may use functions that have since been replaced.</p>
+</section>
+<section id="asking-a-person" class="level2">
+<h2 class="anchored" data-anchor-id="asking-a-person">Asking a person</h2>
+<p>Your tutors, demonstrators and classmates are happy to help, and you’ll get a faster, better answer if you give them what they need. A good help request has four parts:</p>
+<ol type="1">
+<li><strong>what you’re trying to do</strong> (“I want the mean CRP in each COVID group”);</li>
+<li><strong>the code</strong> that doesn’t work, copied as text rather than a screenshot;</li>
+<li><strong>the full error message</strong>, copied exactly; and</li>
+<li><strong>what you’ve already tried</strong>.</li>
+</ol>
+<p>Better still, send a <strong>minimal reproducible example</strong> (often called a <em>reprex</em>): the smallest piece of code that someone else can run on their own computer and see the same problem. It starts with the <code>library()</code> calls it needs, and uses a dataset that comes with R or a tiny one made with <code>tibble()</code> rather than a file only you have:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a><span class="co"># I expected 30 rows here, but I get none, and no error</span></span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>ToothGrowth <span class="sc">|&gt;</span> <span class="fu">filter</span>(supp <span class="sc">==</span> <span class="st">"oj"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Making a reprex often solves the problem by itself, because cutting the code down forces you to look at each part. (The <strong>reprex</strong> package, installed with the tidyverse, can format one for you: copy your code and run <code>reprex::reprex()</code> in the Console.)</p>
+</section>
+<section id="ai-chat-assistants" class="level2">
+<h2 class="anchored" data-anchor-id="ai-chat-assistants">AI chat assistants</h2>
+<p>Generative AI tools can be useful for explaining an error message or suggesting code. They can also be confidently wrong: they invent functions and arguments that don’t exist, mix up packages, and write code that runs but answers a different question. If you use one:</p>
+<ul>
+<li>make sure you understand <strong>every line</strong> of what it suggests before you use it, and test it on a small example where you know what the answer should be;</li>
+<li>check unfamiliar functions on their help pages;</li>
+<li><strong>never</strong> paste in confidential data, such as patient records; and</li>
+<li>follow the university’s and your module’s rules on using generative AI in assessed work.</li>
+</ul>
+</section>
+</section>
+<section id="adapting-code-to-a-new-dataset" class="level1">
+<h1>Adapting code to a new dataset</h1>
+<p>Much of your R work, in this module and beyond, will be adapting code that already works (from a guide, a workbook, or an earlier analysis) to new data. Done carelessly, this is where most errors come from. Done methodically, it is quick and reliable.</p>
+<section id="fixed-parts-and-flexible-parts" class="level2">
+<h2 class="anchored" data-anchor-id="fixed-parts-and-flexible-parts">Fixed parts and flexible parts</h2>
+<p>Every piece of code has <strong>fixed</strong> parts, which stay the same whatever the data (function names, brackets, commas, the overall structure), and <strong>flexible</strong> parts, which refer to the particular dataset (object names, column names, group names, labels, colours). Adapting code means finding every flexible part and changing it, and nothing else.</p>
+<p>A useful habit is to think of the flexible parts as placeholders in capital letters. Here is the general pattern for a grouped summary and a boxplot:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>MY_DATA <span class="sc">|&gt;</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(GROUP) <span class="sc">|&gt;</span></span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(OUTCOME)),</span>
+<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(OUTCOME, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">median =</span> <span class="fu">median</span>(OUTCOME, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb58-7"><a href="#cb58-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb58-8"><a href="#cb58-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-9"><a href="#cb58-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(MY_DATA, <span class="fu">aes</span>(<span class="at">x =</span> GROUP, <span class="at">y =</span> OUTCOME, <span class="at">fill =</span> GROUP)) <span class="sc">+</span></span>
+<span id="cb58-10"><a href="#cb58-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb58-11"><a href="#cb58-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"TITLE"</span>, <span class="at">x =</span> <span class="st">"GROUP LABEL"</span>, <span class="at">y =</span> <span class="st">"OUTCOME LABEL (UNITS)"</span>) <span class="sc">+</span></span>
+<span id="cb58-12"><a href="#cb58-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>() <span class="sc">+</span></span>
+<span id="cb58-13"><a href="#cb58-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 70%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Placeholder</th>
+<th>Replace it with</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>MY_DATA</code></td>
+<td>The name of your data object.</td>
+</tr>
+<tr class="even">
+<td><code>GROUP</code></td>
+<td>The column that defines the groups (categorical).</td>
+</tr>
+<tr class="odd">
+<td><code>OUTCOME</code></td>
+<td>The column you want to summarise (numeric).</td>
+</tr>
+<tr class="even">
+<td><code>TITLE</code>, <code>... LABEL</code></td>
+<td>Words describing <em>your</em> variables, with units.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-first-checks-to-run-on-any-new-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="the-first-checks-to-run-on-any-new-dataset">The first checks to run on any new dataset</h2>
+<p>Before adapting anything, check that the new data is what you think it is. The same few lines work for any dataset:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>MY_DATA <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/MY_FILE.csv"</span>)</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(MY_DATA) <span class="co"># the exact column names, and their types</span></span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(MY_DATA) <span class="co"># ranges, missing values, impossible values</span></span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a>MY_DATA <span class="sc">|&gt;</span> <span class="fu">count</span>(GROUP) <span class="co"># the exact group names, and how many in each</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>These answer the questions that decide whether the adapted code will work: Are the column names what I think? Are the numbers stored as numbers? Is the grouping variable categorical? How are the groups spelled? Are there missing values?</p>
+</section>
+<section id="change-one-thing-at-a-time" class="level2">
+<h2 class="anchored" data-anchor-id="change-one-thing-at-a-time">Change one thing at a time</h2>
+<p>Change the dataset name first and run the code. Then the variable names, and run it again. Then the labels and colours. If something breaks, you know it was the change you just made. Changing everything at once and running it all together leaves you with several errors and no idea which change caused which.</p>
+</section>
+<section id="a-worked-example" class="level2">
+<h2 class="anchored" data-anchor-id="a-worked-example">A worked example</h2>
+<p>This code, from week 2, summarises CRP in each COVID group and draws boxplots:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>covid <span class="sc">|&gt;</span></span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(COVID_Result) <span class="sc">|&gt;</span></span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(CRP_mg.L)),</span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(CRP_mg.L, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">median =</span> <span class="fu">median</span>(CRP_mg.L, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb60-7"><a href="#cb60-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 4
+  COVID_Result     n  mean median
+  &lt;chr&gt;        &lt;int&gt; &lt;dbl&gt;  &lt;dbl&gt;
+1 Negative        30  33.8   12  
+2 Positive        25  11.9   12.4</code></pre>
+</div>
+</div>
+<p>Now adapt it to <code>airquality</code>, a dataset that comes with R: daily air-quality readings in New York from May to September 1973. The question is how ozone (<code>Ozone</code>, in parts per billion) varies by month (<code>Month</code>). First, the checks:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(airquality)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 153
+Columns: 6
+$ Ozone   &lt;int&gt; 41, 36, 12, 18, NA, 28, 23, 19, 8, NA, 7, 16, 11, 14, 18, 14, …
+$ Solar.R &lt;int&gt; 190, 118, 149, 313, NA, NA, 299, 99, 19, 194, NA, 256, 290, 27…
+$ Wind    &lt;dbl&gt; 7.4, 8.0, 12.6, 11.5, 14.3, 14.9, 8.6, 13.8, 20.1, 8.6, 6.9, 9…
+$ Temp    &lt;int&gt; 67, 72, 74, 62, 56, 66, 65, 59, 61, 69, 74, 69, 66, 68, 58, 64…
+$ Month   &lt;int&gt; 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,…
+$ Day     &lt;int&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,…</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>airquality <span class="sc">|&gt;</span> <span class="fu">count</span>(Month)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Month  n
+1     5 31
+2     6 30
+3     7 31
+4     8 31
+5     9 30</code></pre>
+</div>
+</div>
+<p>The checks reveal three things that will matter. <code>Month</code> is stored as a number (<code>&lt;int&gt;</code>), not as categories; <code>Ozone</code> has missing values (<code>NA</code> in the first few rows); and the months are coded 5 to 9. Swapping the names in:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>airquality <span class="sc">|&gt;</span></span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Month) <span class="sc">|&gt;</span></span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(Ozone)),</span>
+<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(Ozone, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">median =</span> <span class="fu">median</span>(Ozone, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 4
+  Month     n  mean median
+  &lt;int&gt; &lt;int&gt; &lt;dbl&gt;  &lt;dbl&gt;
+1     5    26  23.6     18
+2     6     9  29.4     23
+3     7    26  59.1     60
+4     8    26  60.0     52
+5     9    29  31.4     23</code></pre>
+</div>
+</div>
+<p>The summary works, because <code>group_by()</code> is happy to group by numbers, and keeping <code>na.rm = TRUE</code> and the <code>n</code> column turns out to be important: June has ozone readings on only 9 of its 30 days, so its mean is much less certain than the others. For the plot, <code>Month</code> needs <code>factor()</code>, or ggplot treats it as a continuous number and draws one box for all five months. With five months, a manual colour scale would need five colours, so the fill is fixed instead:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(airquality, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(Month), <span class="at">y =</span> Ozone)) <span class="sc">+</span></span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">"#b48fe0"</span>) <span class="sc">+</span></span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Ozone by month, New York, 1973"</span>,</span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Month (5 = May, 9 = September)"</span>,</span>
+<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Ozone (parts per billion)"</span>) <span class="sc">+</span></span>
+<span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Removed 37 rows containing non-finite outside the scale range
+(`stat_boxplot()`).</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="guide_files/figure-html/unnamed-chunk-30-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>(The warning about removed rows refers to the 37 days with no ozone reading.) Ozone is highest in July and August, as you’d expect, because ozone forms in strong sunlight.</p>
+</section>
+<section id="editing-ggplot-code-safely" class="level2">
+<h2 class="anchored" data-anchor-id="editing-ggplot-code-safely">Editing ggplot code safely</h2>
+<p>A few things trip people up again and again when adapting plots:</p>
+<ul>
+<li><strong>Change the mappings, not just the labels.</strong> It’s easy to update the title to “Ozone by month” while <code>aes()</code> still says <code>x = COVID_Result</code>. Check <code>aes()</code> first, then <code>labs()</code>.</li>
+<li><strong>Inside or outside <code>aes()</code>.</strong> Anything inside <code>aes()</code> is linked to a column (<code>fill = GROUP</code>: each group gets its own colour). Anything outside is fixed (<code>fill = "#b48fe0"</code>: every box is the same colour). <code>aes(fill = "purple")</code> doesn’t make the boxes purple; it makes a group called “purple”.</li>
+<li><strong>Manual colours must match the groups.</strong> <code>scale_fill_manual()</code> needs one colour per group, and if you name them, the names must match the groups exactly. Check with <code>count(GROUP)</code>.</li>
+<li><strong>Numbers that are really groups need <code>factor()</code>.</strong> Doses, months, diet numbers and so on are stored as numbers but are often meant as categories.</li>
+<li><strong>Units and scales change.</strong> A bin width or axis limit that suited one variable may be meaningless for another.</li>
+</ul>
+</section>
+<section id="a-routine-for-adapting-code" class="level2">
+<h2 class="anchored" data-anchor-id="a-routine-for-adapting-code">A routine for adapting code</h2>
+<ol type="1">
+<li>Import the new data and run the first checks.</li>
+<li>Clean anything that needs it: names, types, categories, missing values (week 2).</li>
+<li>Change the dataset name, and run.</li>
+<li>Change the variable names, and run.</li>
+<li>Check the group names, and change factor levels, colours and labels to match.</li>
+<li>Check the output makes sense: the right number of groups, sensible values, sample sizes that add up.</li>
+<li>Restart R and run everything from the top.</li>
+</ol>
+</section>
+</section>
+<section id="summary" class="level1">
+<h1>Summary</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 65%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>An error</td>
+<td>Read the whole message: which function, where, what. Fix the first error first.</td>
+</tr>
+<tr class="even">
+<td>A warning</td>
+<td>Read it and decide whether it matters. Never ignore one you don’t understand.</td>
+</tr>
+<tr class="odd">
+<td>“object not found”</td>
+<td>Check spelling and capitals; run the line that creates the object.</td>
+</tr>
+<tr class="even">
+<td>“could not find function”</td>
+<td>Check spelling; load the package with <code>library()</code>.</td>
+</tr>
+<tr class="odd">
+<td>“unexpected …”</td>
+<td>A missing or extra comma, bracket or quotation mark, usually just before the point shown.</td>
+</tr>
+<tr class="even">
+<td>The Console shows <code>+</code></td>
+<td>R is waiting for a closing bracket or quotation mark. Press Esc and fix it.</td>
+</tr>
+<tr class="odd">
+<td>A file “does not exist”</td>
+<td>Is the project open? Is the file in <code>data</code>? Does the name match exactly?</td>
+</tr>
+<tr class="even">
+<td>A surprising result with no error</td>
+<td>Suspect a silent bug: unsaved change, mismatched text, <code>==</code> with several values, <code>NA</code>, text stored as numbers.</td>
+</tr>
+<tr class="odd">
+<td>You can’t find the problem</td>
+<td>Run the pipeline one step at a time; restart R and run all; cut it down to a small example.</td>
+</tr>
+<tr class="even">
+<td>You need help</td>
+<td><code>?function</code>, cheat sheets, a web search of the general error message, or a person, with a minimal reproducible example.</td>
+</tr>
+<tr class="odd">
+<td>Adapting code</td>
+<td>First checks; change one thing at a time; check mappings, groups, colours and labels.</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../weeks/03-when-things-go-wrong/prep.html" class="pagination-link" aria-label="Before the workshop">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Before the workshop</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../weeks/03-when-things-go-wrong/workbook.html" class="pagination-link" aria-label="Workbook">
+        <span class="nav-page-text">Workbook</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>R for Biomedical Science · 2026/27</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
